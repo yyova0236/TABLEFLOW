@@ -1,0 +1,34 @@
+import express from "express";
+import logger from "morgan";
+import path from "path";
+import cookieParser from "cookie-parser";
+import dotenv from "dotenv";
+import cors from "cors";
+
+// routes
+import router from "@/router";
+
+// utils
+import {setApiVersion} from "@/utils/envConsts";
+
+dotenv.config();
+
+const API_VERSION:string = setApiVersion();
+
+const app = express();
+
+// dev cors setup
+app.use(cors({
+  origin: "*",
+  credentials: false
+}));
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use(API_VERSION, router);
+
+export default app;
