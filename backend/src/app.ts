@@ -9,11 +9,11 @@ import cors from "cors";
 import router from "@/router";
 
 // utils
-import {setApiVersion} from "@/utils/envConsts";
+import {getApiVersion} from "@/utils/envConsts";
 
 dotenv.config();
 
-const API_VERSION:string = setApiVersion();
+const API_VERSION:string = getApiVersion();
 
 const app = express();
 
