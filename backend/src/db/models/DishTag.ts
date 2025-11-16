@@ -8,4 +8,4 @@ const DishTagSchema = new Schema<IDishTag>({
   name: { type: String, required: true },
 })
 
-export const DishTag = model<IDishTag>("DishTag", DishTagSchema);
+export const DishTagModel = model<IDishTag>("DishTag", DishTagSchema);

@@ -10,4 +10,4 @@ const menuCategorySchema = new Schema<IMenuCategory>({
   sort_order: {type: Number, required: true},
 })
 
-export const GuestCategoryModel = model<IMenuCategory>("MenuCategory", menuCategorySchema);
+export const MenuCategoryModel = model<IMenuCategory>("MenuCategory", menuCategorySchema);

@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "start": "node src/bin/www.ts",
-    "dev": "nodemon --watch src --ext ts --exec \"ts-node -r tsconfig-paths/register --project tsconfig.json\" src/bin/www.ts",
-    "seed_db": "ts-node src/db/scripts/seed.ts",
-    "clear_db": "ts-node src/db/scripts/clear.ts",
+    "start": "ts-node -r tsconfig-paths/register src/bin/www.ts",
+    "dev": "nodemon --watch src --ext ts --exec ts-node -r tsconfig-paths/register --project tsconfig.json src/bin/www.ts",
+    "seed_db": "ts-node -r tsconfig-paths/register src/db/scripts/seed.ts",
+    "clear_db": "ts-node -r tsconfig-paths/register src/db/scripts/clear.ts",
     "reset_db": "npm run clear_db && npm run seed_db"
   },
   "dependencies": {
