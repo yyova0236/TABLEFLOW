@@ -1,3 +1,6 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
 export const getApiVersion = (): string => {
   if (!process.env.API_VERSION) {
     console.error("ENV error: Missing API_VERSION. The application may not function correctly.");
@@ -12,4 +15,12 @@ export const getPort = (): string => {
     return "3000";
   }
   return process.env.PORT;
+}
+
+export const getDatabase = (): string => {
+  if (!process.env.DATABASE) {
+    console.error("ENV error: Missing DATABASE. The application may not function correctly.");
+    return "mongodb://mongo:27017/tableflow";
+  }
+  return process.env.DATABASE;
 }
