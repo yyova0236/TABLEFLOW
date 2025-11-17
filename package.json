@@ -5,7 +5,9 @@
     "install": "npm install --prefix backend && npm install --prefix frontend",
     "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
     "build": "concurrently \"npm run build --prefix backend\" \"npm run build --prefix frontend\"",
-    "start": "concurrently \"npm run start --prefix backend\" \"npm run start --prefix frontend\""
+    "start": "concurrently \"npm run start --prefix backend\" \"npm run start --prefix frontend\"",
+    "mailhog_linux": "./MailHog -smtp-bind-addr 0.0.0.0:1025 -ui-bind-addr 0.0.0.0:8025",
+    "mailhog_windows": "start MailHog.exe -smtp-bind-addr \"0.0.0.0:1025\" -ui-bind-addr \"0.0.0.0:8025\""
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
