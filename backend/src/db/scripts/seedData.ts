@@ -2,8 +2,8 @@ import { IStaff } from "@/db";
 import { IMenuCategory} from "@/db";
 import {DayOfWeek, StaffRole} from "../enums";
 import {ITable} from "@/db";
-import {IDishTag} from "../models/DishTag";
-import {IOpeningHours} from "../models/OpeningHours";
+import {IDishTag} from "@/db";
+import {IOpeningHours} from "@/db";
 
 // --- Categories data ---
 export const categories: Partial<IMenuCategory>[] = [

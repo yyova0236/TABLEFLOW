@@ -1,7 +1,11 @@
 export * from "@/db/connection";
 export * from "@/db/models/Bookings";
+export * from "@/db/models/Dish_DishTags";
+export * from "@/db/models/Dishes";
+export * from "@/db/models/DishTag";
 export * from "@/db/models/Guests";
 export * from "@/db/models/MenuCategories";
+export * from "@/db/models/OpeningHours";
+export * from "@/db/models/OrderItems";
 export * from "@/db/models/Staff";
 export * from "@/db/models/Tables";
-
