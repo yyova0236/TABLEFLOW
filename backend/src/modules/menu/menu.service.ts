@@ -1,6 +1,6 @@
 import {IDish} from "@/db";
 import {MenuRepo} from './menu.repo';
-import {DishDTO} from "./menu.types";
+import {DishDetailsDTO, DishDTO} from "./menu.types";
 
 export class MenuService {
   private repo = new MenuRepo();
@@ -49,5 +49,11 @@ export class MenuService {
     return await Promise.all(dishData.map(async dish => {
      return await this.mapDishToDto(dish, categoryName);
     }));
+  }
+
+  async getDishesDetails(id: string): Promise<DishDetailsDTO> {
+    const dish = await this.repo.getDishById(id);
+    if (!dish) throw new Error('Dish not found');
+    return {description: dish.description};
   }
 }

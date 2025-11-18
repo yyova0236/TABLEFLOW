@@ -33,4 +33,8 @@ export class MenuRepo {
   async getTag(tagId: string): Promise<IDishTag | null> {
     return DishTagModel.findOne({_id: tagId}).exec();
   }
+
+  async getDishById(id: string): Promise<IDish | null> {
+    return DishModel.findOne({_id: id}).exec();
+  }
 }

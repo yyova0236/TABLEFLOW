@@ -7,3 +7,7 @@ export type DishDTO = {
   tags: string[];
   preparationTime: number;
 }
+
+export type DishDetailsDTO = {
+  description: string;
+}
