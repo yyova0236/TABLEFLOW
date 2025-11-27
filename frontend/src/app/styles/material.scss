@@ -1,0 +1,36 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Jost', sans-serif;
+}
+
+$custom-theme: mat.define-theme(
+    (
+        color: (
+            use-system-variables: true,
+        ),
+        typography: (
+            plain-family: 'Jost'
+        )
+    )
+);
+
+html {
+    @include mat.all-component-themes($custom-theme);
+}
+
+.mdc-notched-outline__notch {
+    border-style: none;
+}
+
+.mat-mdc-icon-button {
+    line-height: normal;
+}

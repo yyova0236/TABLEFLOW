@@ -1,0 +1,98 @@
+<div class="flex max-w-[1200px] min-h-[calc(100vh-160px)] mx-auto gap-20 items-center">
+
+  <!-- Left -->
+  <div class="py-8 w-2/5">
+    <img 
+      src="/images/restaurant.jpg" 
+      alt="Restaurant photo"
+      class="w-full h-auto object-cover rounded-xl"
+    />
+  </div>
+
+  <!-- Right -->
+  <div class="w-1/2">
+    <section class="min-w-[420px] text-g600">
+
+      <h1 class="text-2xl font-semibold mb-1">Check your reservation details</h1>
+      <p class="text-medium text-g500 font-regular mb-6">
+        Please review your booking information before confirming.
+      </p>
+
+      <!-- Booking details -->
+      <div class="mb-6">
+        <div class="flex flex-col gap-4">
+            
+          <!-- Table -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">table_restaurant</span>
+            <div>
+              <p class="text-sm text-g500">Table</p>
+              <p class="font-medium text-g600">Table #{{ reservation?.tableNumber }}</p>
+            </div>
+          </div>
+
+          <!-- Seats -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">chair_alt</span>
+            <div>
+              <p class="text-sm text-g500">Seats</p>
+              <p class="font-medium text-g600">{{ reservation?.seats }} guests</p>
+            </div>
+          </div>
+
+          <!-- Date -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">event</span>
+            <div>
+              <p class="text-sm text-g500">Date</p>
+              <p class="font-medium text-g600">{{ reservation?.date }}</p>
+            </div>
+          </div>
+
+          <!-- Time -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">schedule</span>
+            <div>
+              <p class="text-sm text-g500">Time</p>
+              <p class="font-medium text-g600">{{ reservation?.time }}</p>
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">article</span>
+            <div>
+              <p class="text-sm text-g500">Details</p>
+              <p class="font-medium text-g600">{{ reservation?.tableDetails }}</p>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">email</span>
+            <div>
+              <p class="text-sm text-g500">Email</p>
+              <p class="font-medium text-g600">{{ reservation?.email }}</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-3">
+        <button 
+          (click)="goBack()"
+          class="flex-1 bg-g100 text-g600 py-3 font-regular rounded hover:bg-hover transition-colors">
+          Back
+        </button>
+        <button 
+          (click)="confirmBooking()"
+          class="flex-1 bg-g600 text-white py-3 font-regular rounded hover:bg-g500 transition-colors">
+          Confirm booking
+        </button>
+      </div>
+
+    </section>
+  </div>
+</div>

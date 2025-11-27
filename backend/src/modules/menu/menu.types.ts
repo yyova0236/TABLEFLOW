@@ -5,9 +5,10 @@ export type DishDTO = {
   photoUrl: string;
   category: string;
   tags: string[];
-  preparationTime: number;
+  description: string;
 }
 
 export type DishDetailsDTO = {
+  preparationTime: number;
   description: string;
 }

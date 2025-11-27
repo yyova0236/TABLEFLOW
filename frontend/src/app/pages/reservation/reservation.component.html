@@ -1,0 +1,176 @@
+<div class="flex max-w-[1200px] min-h-[calc(100vh-160px)] text-g600 mx-auto items-center grid justify-items-stretch">
+  <section>
+    <div class="h-full flex gap-12 items-center">
+      
+      <!-- Left -->
+      <div class="flex-1 w-1/2 py-8">
+        <div class="flex flex-col gap-1">
+          <h1 class="text-2xl font-semibold">Book your table</h1>
+          <p class="text-middle text-g500 font-regular mb-4">
+            Fill in the details below to reserve your table.
+          </p>
+          
+          <div class="flex flex-col gap-1">
+            <label class="text-medium font-regular text-g600">Email</label>
+            <input 
+              type="email" 
+              placeholder="Enter email"
+              [(ngModel)]="email"
+              (input)="checkFormComplete()"
+              class="px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-medium font-regular text-g600">Number of guests</label>
+            <input 
+              type="number" 
+              placeholder="0"
+              [(ngModel)]="guests"
+              (input)="checkFormComplete()"
+              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-medium font-regular text-g600">Date</label>
+            <input 
+              type="date"
+              [(ngModel)]="date"
+              [min]="minDate"
+              (change)="checkFormComplete()"
+              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 transition-colors">
+            </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-medium font-regular text-g600">Time</label>
+            <input 
+              type="time"
+              [(ngModel)]="time"
+              [min]="minTime"
+              [max]="maxTime"
+              lang="de-DE"
+              step="1800"
+              (change)="checkFormComplete()"
+              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 transition-colors">
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical divider -->
+      <div class="w-px bg-stroke flex-shrink-0 self-stretch" style="width: 0.6px;"></div>
+
+      <!-- Right -->
+      <div class="w-1/2 py-8">
+        <h2 class="text-xl font-semibold mb-1">Available tables list</h2>
+        <p class="text-medium text-g500 mb-6">Choose the table below</p>
+
+        <!-- Container with fixed height and scroll -->
+        <div class="mb-6 h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+          
+          <!-- Placeholder with icon -->
+          <div *ngIf="!showTables" class="flex flex-col items-center justify-center h-full">
+            <span class="material-icons-outlined text-g200 animate-float" style="font-size: 120px;">
+              restaurant_menu
+            </span>
+            <p class="text-g400 text-center mt-4">Fill in the details to see available tables</p>
+          </div>
+
+          <!-- Tables list-->
+          <div *ngIf="showTables" class="flex flex-col gap-3 animate-fadeIn">
+            <div 
+              *ngFor="let table of availableTables; let i = index"
+              (click)="selectTable(table)"
+              [ngClass]="{
+                'bg-g600 border-g600': selectedTable?.number === table.number,
+                'border-stroke hover:bg-hover hover:shadow-sm': selectedTable?.number !== table.number
+              }"
+              [style.animation-delay]="i * 50 + 'ms'"
+              class="border rounded p-4 cursor-pointer transition-all duration-200 transform hover:scale-[1.01] animate-slideIn"
+              matRipple>
+              
+              <h3 
+                [ngClass]="{
+                  'text-white': selectedTable?.number === table.number,
+                  'text-g600': selectedTable?.number !== table.number
+                }"
+                class="font-medium mb-2">
+                Table #{{ table.number }}
+              </h3>
+              
+              <div 
+                [ngClass]="{
+                  'text-white': selectedTable?.number === table.number,
+                  'text-g500': selectedTable?.number !== table.number
+                }"
+                class="flex items-center gap-4 text-sm">
+                <span class="flex items-center gap-1">
+                  <span class="material-icons-outlined text-base">chair_alt</span>
+                  Seats: {{ table.seats }}
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="material-icons-outlined text-base">article</span>
+                  {{ table.details }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button 
+          (click)="continue()"
+          [disabled]="!selectedTable"
+          [class.opacity-50]="!selectedTable"
+          [class.cursor-not-allowed]="!selectedTable"
+          class="w-80 bg-g600 text-white py-3 font-regular rounded hover:bg-g500 transition-all duration-200 disabled:hover:bg-g600 hover:shadow-lg"
+          matRipple>
+          Continue
+        </button>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<style>
+/* Float animation for icon */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out forwards;
+  opacity: 0;
+}
+</style>

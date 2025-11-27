@@ -36,7 +36,7 @@ export class MenuService {
       photoUrl: dish.photo_url,
       category: categoryName,
       tags,
-      preparationTime: dish.prep_time_minutes
+      description: dish.description,
     };
   }
 
@@ -54,6 +54,9 @@ export class MenuService {
   async getDishesDetails(id: string): Promise<DishDetailsDTO> {
     const dish = await this.repo.getDishById(id);
     if (!dish) throw new Error('Dish not found');
-    return {description: dish.description};
+    return {
+      preparationTime: dish.prep_time_minutes,
+      description: dish.description
+    };
   }
 }

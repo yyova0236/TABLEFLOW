@@ -1,0 +1,25 @@
+@import "./app/styles/material.scss";
+
+@import "./app/styles/colors.scss";
+
+@import "./app/styles/custom.scss";
+
+@import "./app/styles/tailwind.scss";
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Jost, "Helvetica Neue", sans-serif;
+}
+
+* {
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
