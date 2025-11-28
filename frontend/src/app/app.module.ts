@@ -1,9 +1,11 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatRippleModule } from '@angular/material/core';
 import { FormsModule } from '@angular/forms';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
@@ -12,7 +14,9 @@ import { FooterComponent } from './components/footer/footer.component';
 import { HomeComponent } from './pages/home/home.component';
 import { MenuComponent } from './pages/menu/menu.component';
 import { ReservationComponent } from './pages/reservation/reservation.component';
-import { ConfirmationComponent } from './pages/confirmation/confirmation.component';
+import { ReviewComponent } from './pages/review/review.component';
+import { SuccessComponent } from './pages/success/success.component';
+import { CancelReservationComponent } from './pages/cancel-reservation/cancel-reservation.component';
 
 @NgModule({
   declarations: [
@@ -22,14 +26,18 @@ import { ConfirmationComponent } from './pages/confirmation/confirmation.compone
     HomeComponent,
     MenuComponent,
     ReservationComponent,
-    ConfirmationComponent
+    ReviewComponent,
+    SuccessComponent,
+    CancelReservationComponent
   ],
   imports: [
     BrowserModule,
+    CommonModule, 
     AppRoutingModule,
     FormsModule,  
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule,
+    MatRippleModule
   ],
   providers: [
     provideHttpClient(withInterceptorsFromDi())

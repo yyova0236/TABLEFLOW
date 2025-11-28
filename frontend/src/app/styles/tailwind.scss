@@ -10,3 +10,14 @@
 .mat-mdc-icon-button {
     line-height: normal;
 }
+
+
+@layer utilities {
+  ::selection {
+    background-color: rgba(251, 216, 176, 0.50);
+  }
+
+  ::-moz-selection {
+    background-color: rgba(251, 216, 176, 0.50);
+  }
+}

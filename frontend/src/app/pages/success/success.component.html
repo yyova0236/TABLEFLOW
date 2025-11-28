@@ -1,0 +1,138 @@
+<div class="flex max-w-[1200px] min-h-[calc(100vh-160px)] mx-auto gap-20 items-center justify-center">
+
+  <div class="w-1/2 py-6">
+    <section class="min-w-[420px] text-g600">
+
+      <!-- Success Icon -->
+      <div class="flex justify-center mb-6">
+        <div class="w-20 h-20 bg-bg-success rounded-full flex items-center justify-center">
+          <span class="material-icons-outlined text-accent-success" style="font-size: 46px;">
+            check_circle
+          </span>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 class="text-2xl font-semibold mb-2 text-center">Your table is booked!</h1>
+      <p class="text-medium text-g500 font-regular mb-6 text-center">
+        We've sent a confirmation email with your booking code to: 
+        <span class="font-medium text-g600">{{ email }}</span>. 
+        <br> Please show this code when you arrive at the restaurant.
+      </p>
+
+      <!-- Booking Code -->
+      <div class="mb-6 rounded-lg p-6 border border-stroke">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">lock</span>
+            <div>
+              <p class="text-sm text-g500">Booking code</p>
+              <p class="text-xl font-semibold text-g600 tracking-wider">{{ bookingCode }}</p>
+            </div>
+          </div>
+          <button 
+            (click)="copyBookingCode()"
+            class="px-4 py-2 border border-stroke rounded hover:bg-hover transition-colors text-sm"
+            matRipple>
+            <span class="material-icons-outlined text-base align-middle">content_copy</span>
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- Reservation Details -->
+      <h2 class="text-lg font-semibold mb-3">Reservation details</h2>
+      <div class="mb-6">
+        <div class="flex flex-col gap-4">
+            
+          <!-- Table -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">table_restaurant</span>
+            <div>
+              <p class="text-sm text-g500">Table</p>
+              <p class="font-medium text-g600">Table {{ tableNumber }}</p>
+            </div>
+          </div>
+
+          <!-- Seats -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">chair_alt</span>
+            <div>
+              <p class="text-sm text-g500">Seats</p>
+              <p class="font-medium text-g600">{{ guests }} {{ guests === 1 ? 'person' : 'people' }}</p>
+            </div>
+          </div>
+
+          <!-- Date -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">event</span>
+            <div>
+              <p class="text-sm text-g500">Date</p>
+              <p class="font-medium text-g600">{{ date }}</p>
+            </div>
+          </div>
+
+          <!-- Time -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">schedule</span>
+            <div>
+              <p class="text-sm text-g500">Time</p>
+              <p class="font-medium text-g600">{{ time }}</p>
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div class="flex items-center gap-3" *ngIf="tableDetails">
+            <span class="material-icons-outlined text-2xl text-g600">article</span>
+            <div>
+              <p class="text-sm text-g500">Details</p>
+              <p class="font-medium text-g600">{{ tableDetails }}</p>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="flex items-center gap-3">
+            <span class="material-icons-outlined text-2xl text-g600">location_on</span>
+            <div>
+              <p class="text-sm text-g500">Address</p>
+              <p class="font-medium text-g600">123 Restaurant Street, Cologne, 50667, Germany</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Important Information -->
+      <div class="mb-6 bg-bg-warning rounded-lg p-4">
+        <h3 class="font-semibold text-lg text-g600 mb-2 flex items-center gap-3">
+          <span class="material-icons-outlined text-accent-warning">info</span>
+          Important Information
+        </h3>
+        <ul class="text-md text-g600 space-y-1 ml-6">
+          <li class="list-disc">Your table is held for 15 minutes after the reserved time</li>
+          <li class="list-disc">Please have your booking code ready at arrival</li>
+          <li class="list-disc">If you're late, the booking may be released</li>
+        </ul>
+      </div>
+
+      <!-- Button -->
+      <button 
+        (click)="goToHome()"
+        class="w-full bg-g600 text-white py-3 font-regular rounded hover:bg-g500 transition-colors"
+        matRipple>
+        Back to Home
+      </button>
+
+    </section>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div 
+  *ngIf="showToast"
+  class="fixed bottom-6 right-6 bg-bg-success text-g600 px-6 py-4 rounded-lg flex items-center gap-3 animate-slide-in">
+  <span class="material-icons-outlined text-accent-success">check_circle</span>
+  <span style="font-family: Jost; font-size: 16px; font-weight: 400; line-height: normal;">
+    Booking code copied to clipboard!
+  </span>
+</div>

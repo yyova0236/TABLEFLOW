@@ -102,6 +102,6 @@ export class ReservationComponent implements OnInit {
       seats: this.selectedTable.seats
     });
 
-    this.router.navigate(['/reservation/confirmation']);
+    this.router.navigate(['/reservation/review']);
   }
 }

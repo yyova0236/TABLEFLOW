@@ -3,8 +3,10 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
 import { MenuComponent } from './pages/menu/menu.component';
 import { ReservationComponent } from './pages/reservation/reservation.component';
-import { ConfirmationComponent } from './pages/confirmation/confirmation.component';
 import { CancelReservationComponent } from './pages/cancel-reservation/cancel-reservation.component';
+
+import { ReviewComponent } from './pages/review/review.component';
+import { SuccessComponent } from './pages/success/success.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -14,7 +16,8 @@ const routes: Routes = [
     path: 'reservation', 
     children: [
       { path: '', component: ReservationComponent },
-      { path: 'confirmation', component: ConfirmationComponent }
+      { path: 'review', component: ReviewComponent },
+      { path: 'success', component: SuccessComponent }
     ]
   },
   { path: 'cancel-reservation', component: CancelReservationComponent }

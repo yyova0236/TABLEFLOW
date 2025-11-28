@@ -15,7 +15,13 @@ module.exports = {
         g100: "var(--grey-100)",
         g000: "var(--grey-000)",
         stroke: "var(--stroke)",
-        hover: "var(--item-hover)"
+        hover: "var(--item-hover)",
+        "bg-success": "var(--bg-success)",
+        "accent-success": "var(--accent-success)",
+        "bg-error": "var(--bg-error)",
+        "accent-error": "var(--accent-error)",
+        "bg-warning": "var(--bg-warning)",
+        "accent-warning": "var(--accent-warning)"
       },
     },
   },
