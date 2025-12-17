@@ -17,7 +17,6 @@ connectDatabase().then();
 
 const API_VERSION:string = getApiVersion();
 const CLIENT: string = getClientAddress();
-console.log(`CLIENT: ${CLIENT}`);
 
 const app = express();
 
