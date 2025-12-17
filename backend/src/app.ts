@@ -26,6 +26,7 @@ const app = express();
 //   credentials: false
 // }));
 
+console.log('CLIENT =', CLIENT);
 // dev cors setup
 app.use(cors({
   origin: CLIENT,
