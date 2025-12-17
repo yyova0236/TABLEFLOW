@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '@/environments/environment';
 
 export interface DishDTO {
   id: string;
@@ -20,7 +21,7 @@ export interface DishDetailsDTO {
   providedIn: 'root'
 })
 export class MenuService {
-  private baseUrl = '/api/menu';
+  private baseUrl = `${environment.apiUrl}/menu`;  // environment.apiUrl вже має /api
 
   constructor(private http: HttpClient) {}
 
