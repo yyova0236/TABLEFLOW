@@ -24,3 +24,11 @@ export const getDatabase = (): string => {
   }
   return process.env.DATABASE;
 }
+
+export const getClientAddress = (): string => {
+  if (!process.env.CLIENT) {
+    console.error("ENV error: Missing CLIENT ADDRESS. The application may not function correctly.");
+    return "http://localhost:4200";
+  }
+  return process.env.CLIENT;
+}
