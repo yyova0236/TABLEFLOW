@@ -4,9 +4,9 @@ dotenv.config();
 export const getApiVersion = (): string => {
   if (!process.env.API_VERSION) {
     console.error("ENV error: Missing API_VERSION. The application may not function correctly.");
-    return "api/v1";
+    return "/api/v1";
   }
-  return process.env.API_VERSION;
+  return `/api/v${process.env.API_VERSION}`;
 }
 
 export const getPort = (): string => {
