@@ -1,18 +1,13 @@
 import {Schema, model, Document} from "mongoose";
 import {OrderItemStatus} from "@/db/enums";
+import {OrderItem} from "@/db";
 
-export interface IOrderItem extends Document {
-  booking_id: string;
-  dish_id: string;
-  guest_id: string;
-  quantity: number;
-  status: OrderItemStatus;
-}
+export interface IOrderItem extends OrderItem, Document {}
 
 const orderItemSchema = new Schema<IOrderItem>({
-  booking_id: { type: String, required: true },
-  dish_id: { type: String, required: true },
-  guest_id: { type: String, required: true },
+  bookingId: { type: String, required: true },
+  dishId: { type: String, required: true },
+  guestId: { type: String, required: true },
   quantity: { type: Number, required: true, default: 1 },
   status: { type: String, enum: OrderItemStatus, required: true },
 })

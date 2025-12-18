@@ -1,21 +1,15 @@
-import {Schema, model, Document, Types} from "mongoose";
+import {Dish} from "@/db";
+import {Schema, model, Document} from "mongoose";
 
-export interface IDish extends Document {
-  name: string;
-  description: string;
-  photo_url: string;
-  price: number;
-  prep_time_minutes: number;
-  category_id: Types.ObjectId;
-}
+export interface IDish extends Dish, Document {}
 
 const dishSchema = new Schema<IDish>({
   name: { type: String, required: true },
   description: { type: String, required: true },
-  photo_url: { type: String, required: true },
+  photoUrl: { type: String, required: true },
   price: { type: Number, required: true },
-  prep_time_minutes: { type: Number, required: true },
-  category_id: { type: Schema.Types.ObjectId, ref: "Category" },
+  prepTimeMinutes: { type: Number, required: true },
+  categoryId: { type: Schema.Types.ObjectId, ref: "Category" },
 })
 
 export const DishModel = model<IDish>("Dish", dishSchema);

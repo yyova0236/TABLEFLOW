@@ -1,15 +1,12 @@
 import {Schema, model, Document} from "mongoose";
 import {DayOfWeek} from "@/db/enums";
+import {OpeningHours} from "@/db";
 
 
-export interface IOpeningHours extends Document {
-  day_of_week: DayOfWeek;
-  openTime: Date;
-  closeTime: Date;
-}
+export interface IOpeningHours extends OpeningHours, Document {}
 
 const OpeningHoursSchema = new Schema<IOpeningHours>({
-  day_of_week: {type: String, enum: DayOfWeek, required: true},
+  dayOfWeek: {type: String, enum: DayOfWeek, required: true},
   openTime: {type: Date, required: true},
   closeTime: {type: Date, required: true},
 })

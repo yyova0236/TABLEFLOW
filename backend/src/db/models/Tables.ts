@@ -1,10 +1,7 @@
+import { Table } from "@/db"
 import { Schema, model, Document } from "mongoose";
 
-export interface ITable extends Document {
-  name: string;
-  seats: number;
-  label?: string;
-}
+export interface ITable extends Table, Document {}
 
 const tableSchema = new Schema<ITable>({
   name: { type: String, required: true, unique: true },
