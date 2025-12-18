@@ -1,40 +1,60 @@
+import {Dish as DishDTO, DishTag as DishTagDTO, Dish_DishTag as Dish_DishTagDTO, MenuCategory as MenuCategoryDTO} from "@/types";
 import {
-  IDish,
-  IMenuCategory,
-  MenuCategoryModel,
-  DishModel,
   Dish_DishTagModel,
-  IDish_DishTag,
-  IDishTag,
-  DishTagModel
+  DishModel,
+  DishTagModel,
+  MenuCategoryModel
 } from '@/db';
 
 
 export class MenuRepo {
-  async getCategories(): Promise<IMenuCategory[]> {
-    return MenuCategoryModel.find().exec();
+  async getCategories(): Promise<MenuCategoryDTO[]> {
+    const result = await MenuCategoryModel.find().lean().exec();
+    return result.map(r => ({
+      ...r,
+      id: r._id.toString()
+    }));
   }
 
-  async getCategoryByName(categoryName: string): Promise<IMenuCategory | null> {
+  async getCategoryByName(categoryName: string): Promise<MenuCategoryDTO | null> {
     // finds a category by an exact name match, case-insensitive
-    return MenuCategoryModel.findOne({
+    const result = await MenuCategoryModel.findOne({
       name: { $regex: new RegExp(`^${categoryName}$`, 'i') }
-    }).exec();
+    }).lean().exec();
+    if (!result) return null;
+    return {...result, id: result._id.toString()}
   }
 
-  async getDishesByCategory(categoryId: string): Promise<IDish[]> {
-    return DishModel.find({category_id: categoryId}).exec();
+  async getDishesByCategory(categoryId: string): Promise<DishDTO[]> {
+    const result = await DishModel.find({categoryId: categoryId}).lean().exec();
+    return result.map(r => ({
+      ...r,
+      id: r._id.toString(),
+      categoryId: r.categoryId.toString()
+    }))
   }
 
-  async getDishTagsByDish(dishId: string): Promise<IDish_DishTag[]> {
-    return Dish_DishTagModel.find({dish_id: dishId}).exec();
+  async getDishTagsByDish(dishId: string): Promise<Dish_DishTagDTO[]> {
+    const result = await Dish_DishTagModel.find({dishId: dishId}).lean().exec();
+    return result.map(r => ({
+      ...r,
+      id: r._id.toString()
+    }))
   }
 
-  async getTag(tagId: string): Promise<IDishTag | null> {
-    return DishTagModel.findOne({_id: tagId}).exec();
+  async getTag(id: string): Promise<DishTagDTO | null> {
+    const result = await DishTagModel.findById(id).lean().exec();
+    if (!result) return null;
+    return {...result, id: result._id.toString()}
   }
 
-  async getDishById(id: string): Promise<IDish | null> {
-    return DishModel.findOne({_id: id}).exec();
+  async getDishById(id: string): Promise<DishDTO | null> {
+    const result = await DishModel.findById(id).lean().exec();
+    if (!result) return null;
+    return {
+      ...result,
+      id: result._id.toString(),
+      categoryId: result.categoryId.toString()
+    }
   }
 }

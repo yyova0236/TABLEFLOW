@@ -1,22 +1,23 @@
 import {IDish} from "@/db";
 import {MenuRepo} from './menu.repo';
 import {DishDetailsDTO, DishDTO} from "./menu.types";
+import {Dish, Dish_DishTag, MenuCategory} from "@/types";
 
 export class MenuService {
   private repo = new MenuRepo();
 
   async getCategories(): Promise<string[]> {
-    const categories = await this.repo.getCategories();
-    categories.sort((a, b) => a.sort_order - b.sort_order);
+    const categories: MenuCategory[] = await this.repo.getCategories();
+    categories.sort((a, b) => a.sortOrder - b.sortOrder);
     return categories.map(category => category.name);
   }
 
   private async getDishTags(dishId: string): Promise<string[]> {
-    const dishTags = await this.repo.getDishTagsByDish(dishId);
+    const dishTags: Dish_DishTag[] = await this.repo.getDishTagsByDish(dishId);
 
     const tags = await Promise.all(
       dishTags.map(async t => {
-        const tag = await this.repo.getTag(t._id as string);
+        const tag = await this.repo.getTag(t.tagId);
         return tag?.name || "";
       })
     );
@@ -26,14 +27,14 @@ export class MenuService {
   }
 
   // Convert internal DB model to a client-friendly DTO format
-  private async mapDishToDto(dish: IDish, categoryName: string): Promise<DishDTO> {
-    const tags = await this.getDishTags(dish._id as string);
+  private async mapDishToDto(dish: Dish, categoryName: string): Promise<DishDTO> {
+    const tags = await this.getDishTags(dish.id);
 
     return {
-      id: dish._id as string,
+      id: dish.id,
       name: dish.name,
       price: dish.price,
-      photoUrl: dish.photo_url,
+      photoUrl: dish.photoUrl,
       category: categoryName,
       tags,
       description: dish.description,
@@ -45,7 +46,7 @@ export class MenuService {
     const category = await this.repo.getCategoryByName(categoryName);
     if (!category) throw new Error('Category not found');
 
-    const dishData = await this.repo.getDishesByCategory(category._id as string) || [];
+    const dishData = await this.repo.getDishesByCategory(category.id) || [];
     return await Promise.all(dishData.map(async dish => {
      return await this.mapDishToDto(dish, categoryName);
     }));
@@ -55,7 +56,7 @@ export class MenuService {
     const dish = await this.repo.getDishById(id);
     if (!dish) throw new Error('Dish not found');
     return {
-      preparationTime: dish.prep_time_minutes,
+      preparationTime: dish.prepTimeMinutes,
       description: dish.description
     };
   }
