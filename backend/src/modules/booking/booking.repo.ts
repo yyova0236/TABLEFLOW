@@ -1,31 +1,48 @@
-import {BookingDTO, TableDTO} from "@/types";
+import {Booking as BookingDTO, Table as TableDTO} from "@/types";
 import {TableModel, BookingModel} from "@/db";
+import {BookingStatus} from "@/db/enums";
+import {CreateBookingPayload} from "./booking.types";
+import {Types} from "mongoose";
 
 export class BookingRepo {
   async getTables(): Promise<TableDTO[]> {
     const result = await TableModel.find().lean().exec();
     return result.map(r => ({
+      ...r,
       id: r._id.toString(),
-      name: r.name,
-      seats: r.seats,
-      label: r.label
     }));
   }
 
   async getBookingsFrom(date: Date): Promise<BookingDTO[]> {
     const result = await BookingModel.find({reservation_end_time: { $gt: date }}).lean().exec();
     return result.map(r => ({
+      ...r,
       id: r._id.toString(),
-      bookingCode: r.booking_code,
-      guestName: r.guest_name,
-      guestEmail: r.guest_email,
-      guestCount: r.guest_count,
-      start: r.reservation_time,
-      end: r.reservation_end_time,
-      status: r.status,
-      tableId: r.table_id.toString(),
-      staffId: r.staff_id?.toString(),
-      createdAt: r.created_at
+      tableId: r.tableId.toString(),
+      staffId: r.staffId?.toString(),
     }));
+  }
+
+  async getTableById(id: string): Promise<TableDTO> {
+    const result = await TableModel.findById(id).lean().exec();
+    if (!result) throw new Error("Table not found");
+    return {...result, id: result._id.toString()};
+  }
+
+  async createBooking(data: CreateBookingPayload ): Promise<BookingDTO> {
+    const result = await BookingModel.create({
+      ...data,
+      status: BookingStatus.availablePending,
+      tableId: new Types.ObjectId(data.tableId),
+    });
+
+    if (!result) throw new Error("Booking was not created");
+
+    return {
+      ...result,
+      id: result._id.toString(),
+      tableId: result.tableId.toString(),
+      staffId: result.staffId?.toString(),
+    };
   }
 }

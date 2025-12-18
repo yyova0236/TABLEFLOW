@@ -1,8 +1,8 @@
-import { Schema, model, Document } from "mongoose";
+import {Schema, model, Document, Types} from "mongoose";
 import {StaffRole} from "@/db/enums";
 import {Staff} from "@/db";
 
-export interface IStaff extends Staff, Document {}
+export interface IStaff extends Staff, Document<Types.ObjectId> {}
 
 const staffSchema = new Schema<IStaff>({
   name: { type: String, required: true },

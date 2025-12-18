@@ -1,7 +1,7 @@
-import {Schema, model, Document} from "mongoose";
+import {Schema, model, Document, Types} from "mongoose";
 import {Guest} from "@/db";
 
-export interface IGuest extends Guest, Document {}
+export interface IGuest extends Guest, Document<Types.ObjectId> {}
 
 const guestSchema = new Schema({
   name: {type: String, required: true},

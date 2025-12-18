@@ -1,8 +1,8 @@
-import {Schema, model, Document} from "mongoose";
+import {Schema, model, Document, Types} from "mongoose";
 import {OrderItemStatus} from "@/db/enums";
 import {OrderItem} from "@/db";
 
-export interface IOrderItem extends OrderItem, Document {}
+export interface IOrderItem extends OrderItem, Document<Types.ObjectId> {}
 
 const orderItemSchema = new Schema<IOrderItem>({
   bookingId: { type: String, required: true },

@@ -1,7 +1,7 @@
 import {Dish} from "@/db";
-import {Schema, model, Document} from "mongoose";
+import {Schema, model, Document, Types} from "mongoose";
 
-export interface IDish extends Dish, Document {}
+export interface IDish extends Dish, Document<Types.ObjectId> {}
 
 const dishSchema = new Schema<IDish>({
   name: { type: String, required: true },

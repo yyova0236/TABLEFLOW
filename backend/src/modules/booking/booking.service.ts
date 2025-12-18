@@ -1,42 +1,76 @@
+import {Booking, Table} from "@/types";
 import {BookingRepo} from "./booking.repo";
-import {AvailabilityWindow} from "./booking.types";
+import {
+  AvailabilityWindow,
+  CreateBookingRequestDTO,
+  CreateBookingResponseDTO,
+  GetBookingsRequestDTO
+} from "./booking.types";
 
 // TODO: optimisieren
 export class BookingService {
   private repo = new BookingRepo();
 
-  async getAvailableBookings(params: { datetime: string | undefined }): Promise<AvailabilityWindow[]> {
-    const startDate = params.datetime ? new Date(params.datetime) : new Date();
+  private generateBookingCode(length = 8): string {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let result = "";
 
-    const tables = await this.repo.getTables();
-    const bookings = await this.repo.getBookingsFrom(startDate);
+    for (let i = 0; i < length; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    return result;
+  }
+
+  async getAvailableBookings(params: GetBookingsRequestDTO): Promise<AvailabilityWindow[]> {
+    const startDate: Date = params.datetime ? new Date(params.datetime) : new Date();
+    const tables: Table[] = await this.repo.getTables();
+    const bookings: Booking[] = await this.repo.getBookingsFrom(startDate);
     const windows: AvailabilityWindow[] = [];
 
     for (const table of tables) {
       let current = new Date(startDate);
 
       while (windows.length < 10) {
-        const isBusy = bookings.some(
-          b =>
-            b.tableId === table.id &&
-            current >= b.start &&
-            current < b.end
-        );
-
-        if (!isBusy) {
-          windows.push({
-            tableId: table.id,
-            tableName: table.name,
-            seats: table.seats,
-            datetime: current.toISOString()
-          });
-        }
-
+        const isBusy = bookings.some(b => b.tableId === table.id && current >= b.start && current < b.end);
+        if (!isBusy) windows.push({...table, nextAvailable: current.toISOString()});
         // 30 minutes
         current = new Date(current.getTime() + 30 * 60 * 1000);
       }
     }
 
     return windows.slice(0, 10);
+  }
+
+  async createBooking(request: CreateBookingRequestDTO): Promise<CreateBookingResponseDTO> {
+    // Date
+    const start = new Date(request.datetime);
+    if (isNaN(start.getTime())) throw new Error("Invalid datetime");
+
+    // Table
+    const table = await this.repo.getTableById(request.tableId);
+    if (!table) throw new Error("Table not found");
+    if (request.numberOfGuests > table.seats)
+      throw new Error(`Number of guests exceeds table capacity. This table can accommodate only ${table.seats} people.`);
+
+    const end = new Date(start.getTime() + 30 * 60 * 1000);
+
+    const bookingCode = this.generateBookingCode();
+
+    const booking = await this.repo.createBooking({
+      tableId: request.tableId,
+      guestName: request.mainGuestName,
+      guestEmail: request.mainGuestEmail,
+      guestCount: request.numberOfGuests,
+      start,
+      end,
+      bookingCode,
+    });
+
+    return {
+      bookingCode: booking.bookingCode,
+      bookingId: booking.id,
+      bookingTimeTo: booking.end.toISOString(),
+    };
   }
 }

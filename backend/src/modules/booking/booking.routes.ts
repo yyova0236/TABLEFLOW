@@ -8,5 +8,6 @@ const controller = new BookingController();
 const router = Router();
 
 router.get("/", controller.getAvailableBookings.bind(controller));
+router.post("/", controller.createBooking.bind(controller));
 
 export default router;
