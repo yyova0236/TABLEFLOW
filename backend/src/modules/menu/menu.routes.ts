@@ -1,7 +1,7 @@
 import { Router } from 'express';
 
 // controllers
-import {MenuController} from "@/modules/menu/menu.controller";
+import {MenuController} from "./menu.controller";
 
 const controller = new MenuController();
 
