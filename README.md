@@ -31,20 +31,20 @@ Before running the project, make sure you have the following installed on your m
 
 ## Quick Start
 
-1. Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone <repo-url>
 cd tableflow
 ```
 
-2. Install dependencies
+### 2. Install dependencies
 Install dependencies for both backend and frontend simultaneously:
 ```bash
 npm install
 ```
 
-3. Set up MailHog (intercept outgoing emails)
+### 3. Set up MailHog (intercept outgoing emails)
 During development, it's recommended to use MailHog to intercept all outgoing emails to avoid sending real emails.
 
 ### Steps to set up MailHog:
@@ -52,7 +52,7 @@ During development, it's recommended to use MailHog to intercept all outgoing em
 1. Go to the MailHog Releases page.
 2. Download the MailHog binary corresponding to your operating system and architecture.
 
-### For Linux/macOS:
+**For Linux/macOS:**
 
 ```bash
 # Place the downloaded file in the project root
@@ -63,7 +63,7 @@ chmod +x MailHog
 npm run mailhog_linux
 ```
 
-### For Windows:
+**For Windows:**
 ```bash
 # Place the downloaded MailHog.exe in the project root
 npm run mailhog_windows
@@ -71,7 +71,7 @@ npm run mailhog_windows
 
 After that, you can view intercepted emails at: `http://localhost:8025`
 
-4. Configure environment variables (`.env`)
+### 4. Configure environment variables (`.env`)
 
 1. Copy .env.example to .env in the backend folder:
 
@@ -90,7 +90,7 @@ copy backend\.env.example backend\.env
 - SMTP settings for email
 - Other configuration parameters
 
-5. Database setup
+### 5. Database setup
 
 Make sure MongoDB is running on your machine, then seed the database with initial data:
 ```bash
@@ -110,7 +110,7 @@ npm run clear_db --prefix backend
 npm run reset_db --prefix backend
 ```
 
-6. Start the project
+### 6. Start the project
 
 Development mode (with live reload):
 ```bash
@@ -193,4 +193,4 @@ If you have any questions or issues with setting up the project, refer to the do
 [Node.js Documentation](https://nodejs.org/docs/) \
 [Angular Documentation](https://angular.io/docs) \
 [MongoDB Documentation](https://docs.mongodb.com/) \
-[Tailwind CSS Documentation](https://tailwindcss.com/docs) \
+[Tailwind CSS Documentation](https://tailwindcss.com/docs)
