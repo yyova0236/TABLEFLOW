@@ -5,23 +5,23 @@
       <!-- Left -->
       <div class="flex-1 w-1/2 py-8">
         <div class="flex flex-col gap-1">
-          <h1 class="text-2xl font-semibold">Book your table</h1>
+          <h1 class="text-2xl font-semibold">{{ 'RESERVATION.TITLE' | translate }}</h1>
           <p class="text-middle text-g500 font-regular mb-4">
-            Fill in the details below to reserve your table.
+            {{ 'RESERVATION.SUBTITLE' | translate }}
           </p>
           
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">Email</label>
+            <label class="text-medium font-regular text-g600">{{ 'RESERVATION.EMAIL' | translate }}</label>
             <input 
               type="email" 
-              placeholder="Enter email"
+              placeholder="{{ 'RESERVATION.ENTER_EMAIL' | translate }}"
               [(ngModel)]="email"
               (input)="checkFormComplete()"
               class="px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors">
           </div>
 
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">Number of guests</label>
+            <label class="text-medium font-regular text-g600">{{ 'RESERVATION.GUESTS' | translate }}</label>
             <input 
               type="number" 
               placeholder="0"
@@ -31,7 +31,7 @@
           </div>
 
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">Date</label>
+            <label class="text-medium font-regular text-g600">{{ 'RESERVATION.DATE' | translate }}</label>
             <input 
               type="date"
               [(ngModel)]="date"
@@ -41,7 +41,7 @@
             </div>
 
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">Time</label>
+            <label class="text-medium font-regular text-g600">{{ 'RESERVATION.TIME' | translate }}</label>
             <input 
               type="time"
               [(ngModel)]="time"
@@ -60,8 +60,8 @@
 
       <!-- Right -->
       <div class="w-1/2 py-8">
-        <h2 class="text-xl font-semibold mb-1">Available tables list</h2>
-        <p class="text-medium text-g500 mb-6">Choose the table below</p>
+        <h2 class="text-xl font-semibold mb-1">{{ 'RESERVATION.AVAILABLE_TABLES_LIST' | translate }}</h2>
+        <p class="text-medium text-g500 mb-6">{{ 'RESERVATION.CHOOSE_TABLE' | translate }}</p>
 
         <!-- Container with fixed height and scroll -->
         <div class="mb-6 h-[400px] overflow-y-auto pr-2 custom-scrollbar">
@@ -71,7 +71,7 @@
             <span class="material-icons-outlined text-g200 animate-float" style="font-size: 120px;">
               restaurant_menu
             </span>
-            <p class="text-g400 text-center mt-4">Fill in the details to see available tables</p>
+            <p class="text-g400 text-center mt-4">{{ 'RESERVATION.FILL_DETAILS' | translate }}</p>
           </div>
 
           <!-- Tables list-->
@@ -93,7 +93,7 @@
                   'text-g600': selectedTable?.number !== table.number
                 }"
                 class="font-medium mb-2">
-                Table #{{ table.number }}
+                {{ 'RESERVATION.TABLE_NUMBER' | translate }} {{ table.number }}
               </h3>
               
               <div 
@@ -104,7 +104,7 @@
                 class="flex items-center gap-4 text-sm">
                 <span class="flex items-center gap-1">
                   <span class="material-icons-outlined text-base">chair_alt</span>
-                  Seats: {{ table.seats }}
+                  {{ 'RESERVATION.SEATS' | translate }}: {{ table.seats }}
                 </span>
                 <span class="flex items-center gap-1">
                   <span class="material-icons-outlined text-base">article</span>
@@ -122,7 +122,7 @@
           [class.cursor-not-allowed]="!selectedTable"
           class="w-80 bg-g600 text-white py-3 font-regular rounded hover:bg-g500 transition-all duration-200 disabled:hover:bg-g600 hover:shadow-lg"
           matRipple>
-          Continue
+          {{ 'RESERVATION.SUBMIT' | translate }}
         </button>
       </div>
 
