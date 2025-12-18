@@ -1,0 +1,31 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "MENU": "Menu",
+    "RESERVATION": "Reservation",
+    "REVIEWS": "Reviews"
+  },
+  "FOOTER": {
+    "COPYRIGHT": "© Tableflow 2026",
+    "CANCEL_RESERVATION": "Cancel reservation"
+  },
+  "HOME": {
+    "TITLE": "Welcome to Tableflow",
+    "RESERVE_BTN": "Make a reservation"
+  },
+  "RESERVATION": {
+    "TITLE": "Book your table",
+    "SUBTITLE": "Fill in the details below to reserve your table.",
+    "EMAIL": "Email",
+    "ENTER_EMAIL": "Enter email",
+    "GUESTS": "Number of guests",
+    "DATE": "Date",
+    "TIME": "Time",
+    "AVAILABLE_TABLES_LIST": "Available tables list",
+    "CHOOSE_TABLE": "Choose the table below",
+    "TABLE_NUMBER": "Table #",
+    "SEATS": "Seats",
+    "FILL_DETAILS": "Fill in the details to see available tables",
+    "SUBMIT": "Continue"
+  }
+}

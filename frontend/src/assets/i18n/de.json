@@ -1,0 +1,31 @@
+{
+  "NAV": {
+    "HOME": "Startseite",
+    "MENU": "Menü",
+    "RESERVATION": "Reservierung",
+    "REVIEWS": "Bewertungen"
+  },
+  "FOOTER": {
+    "COPYRIGHT": "© Tableflow 2026",
+    "CANCEL_RESERVATION": "Reservierung stornieren"
+  },
+  "HOME": {
+    "TITLE": "Willkommen bei Tableflow",
+    "RESERVE_BTN": "Tisch reservieren"
+  },
+    "RESERVATION": {
+    "TITLE": "Buchen Sie Ihren Tisch",
+    "SUBTITLE": "Füllen Sie die untenstehenden Angaben aus, um Ihren Tisch zu reservieren.",
+    "EMAIL": "E-Mail",
+    "ENTER_EMAIL": "E-Mail eingeben",
+    "GUESTS": "Anzahl der Gäste",
+    "DATE": "Datum",
+    "TIME": "Uhrzeit",
+    "AVAILABLE_TABLES_LIST": "Liste der verfügbaren Tische",
+    "CHOOSE_TABLE": "Wählen Sie unten den Tisch aus",
+    "TABLE_NUMBER": "Tisch Nr.",
+    "SEATS": "Sitze",
+    "FILL_DETAILS": "Füllen Sie die Angaben aus, um verfügbare Tische zu sehen",
+    "SUBMIT": "Weiter"
+  }
+}
