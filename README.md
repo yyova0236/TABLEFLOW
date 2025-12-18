@@ -148,15 +148,11 @@ tableflow/
 
 ### Root-level commands
 
-```bash npm run dev``` — start the project in development mode
-
-```bash npm run build``` — build the project for production
-
-```bash npm start — start``` the production version
-
-```bash npm run mailhog_linux``` — start MailHog on Linux/macOS
-
-```bash npm run mailhog_windows``` — start MailHog on Windows
+```bash npm run dev``` — start the project in development mode \
+```bash npm run build``` — build the project for production \
+```bash npm start — start``` the production version \
+```bash npm run mailhog_linux``` — start MailHog on Linux/macOS \
+```bash npm run mailhog_windows``` — start MailHog on Windows \
 
 ### Backend commands
 
@@ -194,7 +190,7 @@ npm run reset_db --prefix backend
 
 If you have any questions or issues with setting up the project, refer to the documentation of the respective technologies:
 
-[Node.js Documentation](https://nodejs.org/docs/)
-[Angular Documentation](https://angular.io/docs)
-[MongoDB Documentation](https://docs.mongodb.com/)
-[Tailwind CSS Documentation](https://tailwindcss.com/docs)
+[Node.js Documentation](https://nodejs.org/docs/) \
+[Angular Documentation](https://angular.io/docs) \
+[MongoDB Documentation](https://docs.mongodb.com/) \
+[Tailwind CSS Documentation](https://tailwindcss.com/docs) \
