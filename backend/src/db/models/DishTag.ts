@@ -1,8 +1,7 @@
 import {Schema, model, Document} from "mongoose";
+import {DishTag} from "@/db";
 
-export interface IDishTag extends Document {
-  name: string;
-}
+export interface IDishTag extends DishTag, Document {}
 
 const DishTagSchema = new Schema<IDishTag>({
   name: { type: String, required: true },

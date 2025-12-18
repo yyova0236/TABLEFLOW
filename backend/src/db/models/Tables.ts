@@ -1,4 +1,4 @@
-import { Table } from "@/types"
+import { Table } from "@/db"
 import { Schema, model, Document } from "mongoose";
 
 export interface ITable extends Table, Document {}

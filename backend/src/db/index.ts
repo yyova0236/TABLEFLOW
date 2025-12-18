@@ -1,3 +1,4 @@
+export * from "@/db/types";
 export * from "@/db/connection";
 export * from "@/db/models/Bookings";
 export * from "@/db/models/Dish_DishTags";

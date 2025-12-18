@@ -1,13 +1,11 @@
+import {MenuCategory} from "@/db";
 import {Schema, model, Document} from "mongoose";
 
-export interface IMenuCategory extends Document {
-  name: string;
-  sort_order: number;
-}
+export interface IMenuCategory extends MenuCategory, Document {}
 
 const menuCategorySchema = new Schema<IMenuCategory>({
   name: {type: String, required: true},
-  sort_order: {type: Number, required: true},
+  sortOrder: {type: Number, required: true},
 })
 
 export const MenuCategoryModel = model<IMenuCategory>("MenuCategory", menuCategorySchema);
