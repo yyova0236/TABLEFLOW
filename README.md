@@ -159,11 +159,11 @@ tableflow/
 
 ### Root-level commands
 
-```bash npm run dev``` — start the project in development mode \
-```bash npm run build``` — build the project for production \
-```bash npm start — start``` the production version \
-```bash npm run mailhog_linux``` — start MailHog on Linux/macOS \
-```bash npm run mailhog_windows``` — start MailHog on Windows \
+```npm run dev``` — start the project in development mode \
+```npm run build``` — build the project for production \
+```npm start — start``` the production version \
+```npm run mailhog_linux``` — start MailHog on Linux/macOS \
+```npm run mailhog_windows``` — start MailHog on Windows \
 
 ### Backend commands
 
@@ -179,11 +179,11 @@ npm run reset_db --prefix backend
 ## Quick Workflow for New Developers
 
 1. Clone the repository and navigate to the project folder
-2. Run ```bash npm instal ``` to install all dependencies
-3. Configure environment variables in ```bash backend/.env ```
-4. Start MailHog (optional but recommended): ```bash npm run mailhog_linux ``` or ```bash npm run mailhog_windows ```
-5. Reset and seed the database: ```bash npm run reset_db --prefix backend ```
-6. Start the development server: ```bash npm run dev ```
+2. Run ```npm install``` to install all dependencies
+3. Configure environment variables in ```backend/.env```
+4. Start MailHog (optional but recommended): ```npm run mailhog_linux``` or ```npm run mailhog_windows```
+5. Reset and seed the database: ```npm run reset_db --prefix backend```
+6. Start the development server: ```npm run dev```
 7. Open your browser and navigate to the frontend and backend URLs
 
 ---
