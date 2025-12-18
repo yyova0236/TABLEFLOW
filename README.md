@@ -6,12 +6,12 @@ A restaurant management web application with online table reservations, dish ord
 
 ## Technology Stack
 
-# Backend
+### Backend
 - **Node.js** - server-side runtime environment
 - **Express.js** - web framework
 - **MongoDB** - database
 
-# Frontend
+### Frontend
 
 - **Angular** - UI framework
 - **Tailwind CSS** - utility-first CSS framework
@@ -129,12 +129,6 @@ The project will be available at:
 - **Backend API**: `http://localhost:3000` (or port specified in .env)
 - **MailHog** (email viewer): `http://localhost:8025`
 
-7. Open your browser:
-
-- Backend API: `http://localhost:<api-port>`
-- Frontend: `http://localhost:<client-port>`
-- MailHog (emails): `http://localhost:8025`
-
 ---
 
 ## Project Structure
@@ -155,9 +149,13 @@ tableflow/
 ### Root-level commands
 
 ```bash npm run dev``` — start the project in development mode
+
 ```bash npm run build``` — build the project for production
+
 ```bash npm start — start``` the production version
+
 ```bash npm run mailhog_linux``` — start MailHog on Linux/macOS
+
 ```bash npm run mailhog_windows``` — start MailHog on Windows
 
 ### Backend commands
