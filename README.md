@@ -1,22 +1,64 @@
 # TABLEFLOW
 
+A restaurant management web application with online table reservations, dish ordering, and administration capabilities.
+
+---
+
+## Table of Contents
+
+- [Technology Stack](#tec)
+- [Requirements](#requirements)
+- [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
+- [Available npm Scripts](#available-npm-scripts)
+- [Quick Workflow for New Developers](#quick-workflow-for-new-developers)
+- [Notes](#notes)
+- [Support](#support)
+
+---
+
+## Technology Stack
+
+### Backend
+- **Node.js** - server-side runtime environment
+- **Express.js** - web framework
+- **MongoDB** - database
+
+### Frontend
+
+- **Angular** - UI framework
+- **Tailwind CSS** - utility-first CSS framework
+- **Material Icons** - icon library
+
+---
+
 ## Requirements
 
 Before running the project, make sure you have the following installed on your machine:
 
-- **Node.js** (latest stable version)
+- **Node.js** (latest stable version, recommended v18+)
 - **npm** (latest stable version)
 - **MongoDB** (latest stable version)
 
 ---
 
-## Development Setup
+## Quick Start
 
-### 1. Intercept outgoing emails (MailHog)
+### 1. Clone the repository
 
-During development, it's recommended to intercept all outgoing emails to avoid sending real emails. MailHog allows you to view emails in a web interface instead of actually sending them.
+```bash
+git clone <repo-url>
+cd tableflow
+```
 
-**Steps to set up MailHog:**
+### 2. Install dependencies
+Install dependencies for both backend and frontend simultaneously:
+```bash
+npm install
+```
+
+### 3. Set up MailHog (intercept outgoing emails)
+During development, it's recommended to use MailHog to intercept all outgoing emails to avoid sending real emails.
 
 1. Go to the [MailHog Releases](https://github.com/mailhog/MailHog/releases) page.
 2. Download the MailHog binary corresponding to your operating system and architecture.
@@ -33,111 +75,133 @@ npm run mailhog_linux
 ```
 
 **For Windows:**
-
-- Place the downloaded `MailHog.exe` in the project root.
-- Run the following script:
-
 ```bash
+# Place the downloaded MailHog.exe in the project root
 npm run mailhog_windows
 ```
 
-After that, you can view intercepted emails at: [http://localhost:8025](http://localhost:8025)
+After that, you can view intercepted emails at: `http://localhost:8025`
 
----
+### 4. Configure environment variables (`.env`)
 
-### 2. Configure environment variables
-
-1. Copy `.env.example` to `.env`:
+1. Copy .env.example to .env in the backend folder:
 
 ```bash
-cp .env.example .env   # Linux/macOS
-copy .env.example .env # Windows
+# Linux/macOS
+cp backend/.env.example backend/.env
+
+# Windows
+copy backend\.env.example backend\.env
 ```
 
-2. Fill in your local configuration values (MongoDB URL, JWT secrets, email credentials, etc.) in `.env`.
+2. Edit the backend/.env file and fill in the required values:
 
----
+- MongoDB connection URL
+- JWT secret keys
+- SMTP settings for email
+- Other configuration parameters
 
-### 3. Database Setup
+### 5. Database setup
 
-1. Make sure MongoDB is running on your machine.
-2. Seed the database with initial data:
-
+Make sure MongoDB is running on your machine, then seed the database with initial data:
 ```bash
-# Clear existing data and insert seed data
-npm run reset_db
+# Clear the database and insert seed data
+npm run reset_db --prefix backend
 ```
 
-**Available scripts:**
-
-- `npm run seed_db` – inserts seed data without clearing existing data
-- `npm run clear_db` – clears all collections in the database
-- `npm run reset_db` – clears the database and inserts seed data
-
----
-
-### 4. Start the project
-
-**Development mode (with live reload):**
-
+Available database scripts:
 ```bash
-npm run dev
+# Insert seed data without clearing existing data
+npm run seed_db --prefix backend
+
+# Clear all collections in the database
+npm run clear_db --prefix backend
+
+# Clear the database and insert seed data
+npm run reset_db --prefix backend
 ```
 
-**Production mode:**
+### 6. Start the project
 
-```bash
-npm run start
-```
-
-This will start both the backend server and the frontend client.
-
----
-
-### 5. Quick workflow for a new developer
-
-1. Clone the repository:
-
-```bash
-git clone <repo-url>
-cd backend
-```
-
-2. Install dependencies:
-
-```bash
-npm install
-```
-
-3. Configure environment variables (`.env`)
-4. Start MailHog (optional, but recommended for email testing):
-
-```bash
-npm run mailhog
-```
-
-5. Reset and seed the database:
-
-```bash
-npm run reset_db
-```
-
-6. Start the development server:
-
+Development mode (with live reload):
 ```bash
 npm run dev
 ```
 
-7. Open your browser:
+Production mode:
+```bash
+npm run build
+npm start
+```
 
-- Backend API: `http://localhost:<api-port>`
-- Frontend: `http://localhost:<client-port>`
-- MailHog (emails): `http://localhost:8025`
+The project will be available at:
+
+- **Frontend**: `http://localhost:4200` (default Angular port)
+- **Backend API**: `http://localhost:3000` (or port specified in .env)
+- **MailHog** (email viewer): `http://localhost:8025`
 
 ---
 
-### Notes
+## Project Structure
+```bash
+tableflow/
+├── backend/          # Server-side (Node.js + Express + MongoDB)
+├── frontend/         # Client-side (Angular + Tailwind CSS)
+├── MailHog           # MailHog executable (Linux/macOS)
+├── MailHog.exe       # MailHog executable (Windows)
+├── package.json      # Main npm configuration file
+└── README.md         # Project documentation
+```
+
+---
+
+## Available npm Scripts
+
+### Root-level commands
+
+```bash npm run dev``` — start the project in development mode \
+```bash npm run build``` — build the project for production \
+```bash npm start — start``` the production version \
+```bash npm run mailhog_linux``` — start MailHog on Linux/macOS \
+```bash npm run mailhog_windows``` — start MailHog on Windows \
+
+### Backend commands
+
+```bash
+# Run from project root with --prefix backend
+npm run seed_db --prefix backend
+npm run clear_db --prefix backend
+npm run reset_db --prefix backend
+```
+
+---
+
+## Quick Workflow for New Developers
+
+1. Clone the repository and navigate to the project folder
+2. Run ```bash npm instal ``` to install all dependencies
+3. Configure environment variables in ```bash backend/.env ```
+4. Start MailHog (optional but recommended): ```bash npm run mailhog_linux ``` or ```bash npm run mailhog_windows ```
+5. Reset and seed the database: ```bash npm run reset_db --prefix backend ```
+6. Start the development server: ```bash npm run dev ```
+7. Open your browser and navigate to the frontend and backend URLs
+
+---
+
+## Notes
 
 - **MailHog** ensures that no real emails are sent during development. This is useful for testing registration, password resets, and notifications.
-- All npm scripts are cross-platform compatible with minor adjustments as noted.
-- Seeding the database helps to have a ready-to-use project with predefined categories, dishes, and users.
+- All npm scripts are cross-platform compatible and work on Windows, Linux, and macOS.
+- Seeding the database helps to quickly start working with the project with ready-made categories, dishes, and users.
+- When making changes to the project structure, don't forget to update this README.
+
+---
+
+## Support
+
+If you have any questions or issues with setting up the project, refer to the documentation of the respective technologies:
+
+[Node.js Documentation](https://nodejs.org/docs/) \
+[Angular Documentation](https://angular.io/docs) \
+[MongoDB Documentation](https://docs.mongodb.com/) \
+[Tailwind CSS Documentation](https://tailwindcss.com/docs)
