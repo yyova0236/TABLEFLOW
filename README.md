@@ -4,6 +4,19 @@ A restaurant management web application with online table reservations, dish ord
 
 ---
 
+## Table of Contents
+
+- [Technology Stack](#tec)
+- [Requirements](#requirements)
+- [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
+- [Available npm Scripts](#available-npm-scripts)
+- [Quick Workflow for New Developers](#quick-workflow-for-new-developers)
+- [Notes](#notes)
+- [Support](#support)
+
+---
+
 ## Technology Stack
 
 ### Backend
@@ -47,9 +60,7 @@ npm install
 ### 3. Set up MailHog (intercept outgoing emails)
 During development, it's recommended to use MailHog to intercept all outgoing emails to avoid sending real emails.
 
-### Steps to set up MailHog:
-
-1. Go to the MailHog Releases page.
+1. Go to the [MailHog Releases](https://github.com/mailhog/MailHog/releases) page.
 2. Download the MailHog binary corresponding to your operating system and architecture.
 
 **For Linux/macOS:**
@@ -119,7 +130,7 @@ npm run dev
 
 Production mode:
 ```bash
-bashnpm run build
+npm run build
 npm start
 ```
 
