@@ -7,27 +7,27 @@ import {IOpeningHours} from "@/db";
 
 // --- Categories data ---
 export const categories: Partial<IMenuCategory>[] = [
-  { name: "Starters", sort_order: 1},
-  { name: "Soups", sort_order: 2},
-  { name: "Main dishes", sort_order: 3},
-  { name: "Side Dishes", sort_order: 4},
-  { name: "Salads", sort_order: 5},
-  { name: "Burgers", sort_order: 6},
-  { name: "Pizza", sort_order: 7},
-  { name: "Sauces", sort_order: 8},
-  { name: "Desserts", sort_order: 9},
-  { name: "Hot Drinks", sort_order: 10},
-  { name: "Cold Drinks", sort_order: 11},
-  { name: "Alcohol", sort_order: 12},
+  { name: "Starters", sortOrder: 1},
+  { name: "Soups", sortOrder: 2},
+  { name: "Main dishes", sortOrder: 3},
+  { name: "Side Dishes", sortOrder: 4},
+  { name: "Salads", sortOrder: 5},
+  { name: "Burgers", sortOrder: 6},
+  { name: "Pizza", sortOrder: 7},
+  { name: "Sauces", sortOrder: 8},
+  { name: "Desserts", sortOrder: 9},
+  { name: "Hot Drinks", sortOrder: 10},
+  { name: "Cold Drinks", sortOrder: 11},
+  { name: "Alcohol", sortOrder: 12},
 ]
 
 // --- Staff ---
 export const staff: Partial<IStaff>[] = [
-  { name: "Alice", email: "alice@test.com", password_hash: "hash1", role: StaffRole.manager },
-  { name: "Bob", email: "bob@test.com", password_hash: "hash2", role: StaffRole.waiter },
-  { name: "Charlie", email: "charlie@test.com", password_hash: "hash3", role: StaffRole.waiter },
-  { name: "Dave", email: "dave@test.com", password_hash: "hash4", role: StaffRole.waiter },
-  { name: "Eve", email: "eve@test.com", password_hash: "hash5", role: StaffRole.waiter },
+  { name: "Alice", email: "alice@test.com", passwordHash: "hash1", role: StaffRole.manager },
+  { name: "Bob", email: "bob@test.com", passwordHash: "hash2", role: StaffRole.waiter },
+  { name: "Charlie", email: "charlie@test.com", passwordHash: "hash3", role: StaffRole.waiter },
+  { name: "Dave", email: "dave@test.com", passwordHash: "hash4", role: StaffRole.waiter },
+  { name: "Eve", email: "eve@test.com", passwordHash: "hash5", role: StaffRole.waiter },
 ];
 
 // --- Tables ---
@@ -62,11 +62,11 @@ const close2 = new Date();
 close2.setHours(0, 0, 0, 0);
 
 export const openingHours: Partial<IOpeningHours>[] = [
-  {day_of_week: DayOfWeek.monday, openTime: open1, closeTime: close1 },
-  {day_of_week: DayOfWeek.tuesday, openTime: open1, closeTime: close1 },
-  {day_of_week: DayOfWeek.wednesday, openTime: open1, closeTime: close1 },
-  {day_of_week: DayOfWeek.thursday, openTime: open1, closeTime: close1 },
-  {day_of_week: DayOfWeek.friday, openTime: open1, closeTime: close2 },
-  {day_of_week: DayOfWeek.saturday, openTime: open2, closeTime: close2 },
-  {day_of_week: DayOfWeek.sunday, openTime: open2, closeTime: close2 },
+  {dayOfWeek: DayOfWeek.monday, openTime: open1, closeTime: close1 },
+  {dayOfWeek: DayOfWeek.tuesday, openTime: open1, closeTime: close1 },
+  {dayOfWeek: DayOfWeek.wednesday, openTime: open1, closeTime: close1 },
+  {dayOfWeek: DayOfWeek.thursday, openTime: open1, closeTime: close1 },
+  {dayOfWeek: DayOfWeek.friday, openTime: open1, closeTime: close2 },
+  {dayOfWeek: DayOfWeek.saturday, openTime: open2, closeTime: close2 },
+  {dayOfWeek: DayOfWeek.sunday, openTime: open2, closeTime: close2 },
 ]

@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 // this path needs to be in exactly this form to run the script separately from the app
 // ignore the warning when commiting
-import {getDatabase} from "../../utils/envConsts";
+import {getDatabase} from "@/utils";
 
 const DATABASE = getDatabase();
 
@@ -19,6 +19,8 @@ async function clear() {
     await collection.deleteMany({});
     console.log(`Cleared ${collection.collectionName}`);
   }
+
+  await mongoose.connection.db.dropDatabase();
 
   await mongoose.disconnect();
   console.log("DB cleared!");

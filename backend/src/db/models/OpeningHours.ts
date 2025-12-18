@@ -1,9 +1,9 @@
-import {Schema, model, Document} from "mongoose";
+import {Schema, model, Document, Types} from "mongoose";
 import {DayOfWeek} from "@/db/enums";
 import {OpeningHours} from "@/db";
 
 
-export interface IOpeningHours extends OpeningHours, Document {}
+export interface IOpeningHours extends OpeningHours, Document<Types.ObjectId> {}
 
 const OpeningHoursSchema = new Schema<IOpeningHours>({
   dayOfWeek: {type: String, enum: DayOfWeek, required: true},

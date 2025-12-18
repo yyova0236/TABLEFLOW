@@ -1,6 +1,10 @@
 import {
   Table as TableDB,
-  Booking as BookingDB
+  Booking as BookingDB,
+  MenuCategory as MenuCategoryDB,
+  Dish_DishTag as Dish_DishTagDB,
+  DishTag as DishTagDB,
+  Dish as DishDB,
 } from "@/db"
 
 /**
@@ -25,5 +29,24 @@ export interface Table extends TableDB {
 }
 
 export interface Booking extends Omit<BookingDB, "tableId" | "staffId" > {
+  id: string;
+  tableId: string;
+  staffId?: string | undefined;
+}
+
+export interface Dish extends Omit<DishDB, "categoryId"> {
+  id: string;
+  categoryId: string;
+}
+
+export interface MenuCategory extends MenuCategoryDB {
+  id: string;
+}
+
+export interface DishTag extends DishTagDB {
+  id: string;
+}
+
+export interface Dish_DishTag extends Dish_DishTagDB {
   id: string;
 }

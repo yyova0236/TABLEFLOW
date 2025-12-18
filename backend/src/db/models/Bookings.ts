@@ -1,11 +1,11 @@
 import {Booking} from "@/db";
-import { Schema, model, Document } from "mongoose";
+import {Schema, model, Document, Types} from "mongoose";
 import { BookingStatus } from "db/enums";
 
-export interface IBooking extends Booking, Document {}
+export interface IBooking extends Booking, Document<Types.ObjectId> {}
 
 const bookingSchema = new Schema<IBooking>({
-  bookingCode: { type: String, required: true, unique: true },
+  bookingCode: { type: String, required: true },
   guestName: { type: String, required: true },
   guestEmail: { type: String, required: true },
   guestCount: { type: Number, required: true },
