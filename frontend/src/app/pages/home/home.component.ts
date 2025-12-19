@@ -13,4 +13,8 @@ export class HomeComponent {
   reservation() {
     this.router.navigate(['/reservation']);
   }
+
+  menu() {
+    this.router.navigate(['/menu']);
+  }
 }

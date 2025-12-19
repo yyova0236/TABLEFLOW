@@ -1,35 +1,27 @@
-<nav [ngClass]="{
-       'bg-gradient-to-b from-black/60 to-transparent border-transparent': isHomePage,
-       'bg-white border-b border-stroke': !isHomePage
-     }"
-     class="px-8 py-6 transition-all duration-300">
+<nav class="bg-white border-b border-stroke px-8 py-6 transition-all duration-300">
   <div class="max-w-[1200px] mx-auto flex justify-between items-center">
     <div class="flex gap-10 items-center">
       <a routerLink="/home" 
-        [ngClass]="isHomePage ? 'text-white' : 'text-g600'"
-        class="text-2xl font-bold tracking-wide transition-colors">
+        class="text-g600 text-2xl font-bold tracking-wide transition-colors">
         TABLEFLOW
       </a>
 
       <a routerLink="/home" 
           routerLinkActive="!font-semibold"
           [routerLinkActiveOptions]="{exact: true}"
-          [ngClass]="isHomePage ? 'text-white hover:text-gray-200' : 'text-g600 hover:text-g600'"
-          class="text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+          class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
           {{ 'NAV.HOME' | translate }}
       </a>
 
       <a routerLink="/menu" 
           routerLinkActive="!font-semibold"
-          [ngClass]="isHomePage ? 'text-white hover:text-gray-200' : 'text-g600 hover:text-g600'"
-          class="text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+          class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
           {{ 'NAV.MENU' | translate }}
       </a>
       
       <a routerLink="/reservation" 
           routerLinkActive="!font-semibold"
-          [ngClass]="isHomePage ? 'text-white hover:text-gray-200' : 'text-g600 hover:text-g600'"
-          class="text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+          class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
           {{ 'NAV.RESERVATION' | translate }}
       </a>
     </div>
