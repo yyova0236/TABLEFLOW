@@ -8,6 +8,7 @@ export interface ReservationData {
   guests: number;
   date: string;
   time: string;
+  tableId: string;
   tableNumber: number;
   tableDetails: string;
   seats: number;
@@ -39,6 +40,36 @@ export interface CreateBookingResponse {
   bookingTimeTo: string;
 }
 
+export interface BookingDetailsResponse {
+  id: string;
+  bookingCode: string;
+  tableNumber: number;
+  date: string;
+  timeFrom: string;
+  timeTo: string;
+  guests: number;
+  status: string;
+  mainGuest: {
+    name: string;
+    email: string;
+  };
+}
+
+export interface UpdateBookingRequest {
+  numberOfGuests?: number;
+  date?: string;
+  time?: string;
+}
+
+export interface UpdateBookingResponse {
+  message: string;
+  booking: BookingDetailsResponse;
+}
+
+export interface DeleteBookingResponse {
+  message: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -68,7 +99,7 @@ export class ReservationService {
       params = params.set('datetime', datetime);
     }
     return this.http.get<any>(
-      `${this.apiUrl}/bookings/available`,
+      `${this.apiUrl}/guest/bookings`,
       { params }
     ).pipe(
       (source) => new Observable(observer => {
@@ -117,8 +148,27 @@ export class ReservationService {
 
   createBooking(data: CreateBookingRequest): Observable<CreateBookingResponse> {
     return this.http.post<CreateBookingResponse>(
-      `${this.apiUrl}/bookings`,
+      `${this.apiUrl}/guest/bookings`,
       data
+    );
+  }
+
+  getBookingByCode(bookingCode: string): Observable<BookingDetailsResponse> {
+    return this.http.get<BookingDetailsResponse>(
+      `${this.apiUrl}/bookings/${bookingCode}`
+    );
+  }
+
+  updateBooking(bookingCode: string, data: UpdateBookingRequest): Observable<UpdateBookingResponse> {
+    return this.http.put<UpdateBookingResponse>(
+      `${this.apiUrl}/bookings/${bookingCode}`,
+      data
+    );
+  }
+
+  deleteBooking(bookingCode: string): Observable<DeleteBookingResponse> {
+    return this.http.delete<DeleteBookingResponse>(
+      `${this.apiUrl}/guest/bookings/${bookingCode}`
     );
   }
 }

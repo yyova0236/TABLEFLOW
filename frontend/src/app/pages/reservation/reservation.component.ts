@@ -96,7 +96,8 @@ export class ReservationComponent implements OnInit {
     this.error = '';
     
     // form datetime: date + time
-    const datetime = `${this.date}T${this.time}:00`;
+    const datetimeObj = new Date(`${this.date}T${this.time}:00`);
+    const datetime = datetimeObj.toISOString();
     
     console.log('Requesting available tables for:', datetime);
     
@@ -125,6 +126,8 @@ export class ReservationComponent implements OnInit {
         console.error('Error loading available tables:', err);
         this.error = 'Error loading tables';
         this.loading = false;
+        this.availableTables = [];
+        this.showTables = false;
       }
     });
   }
@@ -148,45 +151,18 @@ export class ReservationComponent implements OnInit {
       return;
     }
 
-    this.loading = true;
-    this.error = '';
-
-    const guestName = this.email.split('@')[0];
-    const datetime = `${this.date}T${this.time}:00`;
-
-    const bookingRequest: CreateBookingRequest = {
+    // save reservation data
+    this.reservationService.setReservation({
+      email: this.email,
+      guests: this.guests,
+      date: this.date,
+      time: this.time,
       tableId: this.selectedTable.id,
-      mainGuestName: guestName,
-      mainGuestEmail: this.email,
-      numberOfGuests: this.guests,
-      datetime: datetime
-    };
-
-    console.log('Sending booking request:', bookingRequest);
-
-    this.reservationService.createBooking(bookingRequest).subscribe({
-      next: (response) => {
-        this.reservationService.setReservation({
-          email: this.email,
-          guests: this.guests,
-          date: this.date,
-          time: this.time,
-          tableNumber: this.selectedTable!.number,
-          tableDetails: this.selectedTable!.details,
-          seats: this.selectedTable!.seats
-        });
-
-        this.loading = false;
-        this.router.navigate(['/reservation/review'], {
-          state: { bookingId: response.bookingId, bookingCode: response.bookingCode }
-        });
-      },
-      error: (err) => {
-        console.error('Error creating booking:', err);
-        console.error('Error details:', err.error);
-        this.error = 'Error creating booking. Please try again later.';
-        this.loading = false;
-      }
+      tableNumber: this.selectedTable.number,
+      tableDetails: this.selectedTable.details,
+      seats: this.selectedTable.seats
     });
+
+    this.router.navigate(['/reservation/review']);
   }
 }
