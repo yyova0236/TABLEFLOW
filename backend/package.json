@@ -15,8 +15,10 @@
     "debug": "~2.6.9",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
+    "handlebars": "^4.7.8",
     "mongoose": "^8.19.4",
     "morgan": "~1.9.1",
+    "nodemailer": "^7.0.11",
     "nodemon": "^3.1.11",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3"
@@ -28,6 +30,7 @@
     "@types/express": "^5.0.5",
     "@types/morgan": "^1.9.10",
     "@types/node": "^24.10.1",
+    "@types/nodemailer": "^7.0.4",
     "ts-node": "^10.9.2"
   }
 }

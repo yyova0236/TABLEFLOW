@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import {BookingService} from "./booking.service";
-import {AvailabilityWindow} from "@/modules/booking/booking.types";
+import {AvailabilityWindow, CreateBookingRequestDTO} from "@/modules/booking/booking.types";
 import {validateCreateBookingRequest} from "@/utils/validation";
 
 export class BookingController {
@@ -19,7 +19,7 @@ export class BookingController {
 
   async createBooking(req: Request, res: Response) {
     try {
-      const request = req.body;
+      const request = req.body as CreateBookingRequestDTO;
       const error = validateCreateBookingRequest(request);
       if (error) return res.status(400).json({error});
       const result = await this.service.createBooking(request);
