@@ -50,3 +50,5 @@ export interface DishTag extends DishTagDB {
 export interface Dish_DishTag extends Dish_DishTagDB {
   id: string;
 }
+
+export type dayOfWeek = "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";

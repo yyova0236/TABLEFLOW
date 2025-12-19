@@ -1,4 +1,4 @@
-import {Booking, Table} from "@/types";
+import {Booking, dayOfWeek, Table} from "@/types";
 import {BookingRepo} from "./booking.repo";
 import {
   AvailabilityWindow,
@@ -6,6 +6,7 @@ import {
   CreateBookingResponseDTO,
   GetBookingsRequestDTO
 } from "./booking.types";
+import {dayMap, isTimeBigger, isTimeSmaller} from "@/utils";
 
 // TODO: optimisieren
 export class BookingService {
@@ -46,14 +47,22 @@ export class BookingService {
     // Date
     const start = new Date(request.datetime);
     if (isNaN(start.getTime())) throw new Error("Invalid datetime");
+    const end = new Date(start.getTime() + 30 * 60 * 1000);
+
+    // Working hours
+    const day = dayMap[start.getDay()];
+    if (!day) throw new Error("Invalid datetime");
+    const openingHours = await this.repo.getOpeningHours(day);
+    if (!openingHours || openingHours.openTime.getTime() === openingHours.closeTime.getTime())
+      throw new Error("Restaurant is closed on this day");
+    if (isTimeBigger(openingHours.openTime, start) || isTimeSmaller(openingHours.closeTime, end))
+      throw new Error("Restaurant is closed on this time");
 
     // Table
     const table = await this.repo.getTableById(request.tableId);
     if (!table) throw new Error("Table not found");
     if (request.numberOfGuests > table.seats)
       throw new Error(`Number of guests exceeds table capacity. This table can accommodate only ${table.seats} people.`);
-
-    const end = new Date(start.getTime() + 30 * 60 * 1000);
 
     const bookingCode = this.generateBookingCode();
 

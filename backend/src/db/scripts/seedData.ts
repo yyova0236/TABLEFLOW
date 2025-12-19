@@ -64,23 +64,29 @@ export const dishTags: Partial<IDishTag>[] = [
 
 // --- Opening Hours ---
 const open1 = new Date();
-open1.setHours(12, 0, 0, 0);
+open1.setUTCHours(12, 0, 0, 0);
 
 const close1 = new Date();
-close1.setHours(22, 0, 0, 0);
+close1.setUTCHours(22, 0, 0, 0);
 
 const open2 = new Date();
-open2.setHours(16, 0, 0, 0);
+open2.setUTCHours(15, 0, 0, 0);
 
 const close2 = new Date();
-close2.setHours(0, 0, 0, 0);
+close2.setUTCHours(0, 0, 0, 0);
+
+const open3 = new Date();
+open3.setUTCHours(0, 0, 0, 0);
+
+const close3 = new Date();
+close3.setUTCHours(0, 0, 0, 0);
 
 export const openingHours: Partial<IOpeningHours>[] = [
   {dayOfWeek: DayOfWeek.monday, openTime: open1, closeTime: close1 },
   {dayOfWeek: DayOfWeek.tuesday, openTime: open1, closeTime: close1 },
   {dayOfWeek: DayOfWeek.wednesday, openTime: open1, closeTime: close1 },
   {dayOfWeek: DayOfWeek.thursday, openTime: open1, closeTime: close1 },
-  {dayOfWeek: DayOfWeek.friday, openTime: open1, closeTime: close2 },
+  {dayOfWeek: DayOfWeek.friday, openTime: open2, closeTime: close2 },
   {dayOfWeek: DayOfWeek.saturday, openTime: open2, closeTime: close2 },
-  {dayOfWeek: DayOfWeek.sunday, openTime: open2, closeTime: close2 },
+  {dayOfWeek: DayOfWeek.sunday, openTime: open3, closeTime: close3 },
 ]
