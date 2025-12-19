@@ -19,7 +19,6 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { HomeComponent } from './pages/home/home.component';
 import { MenuComponent } from './pages/menu/menu.component';
-import { ReservationComponent } from './pages/reservation/reservation.component';
 import { ReviewComponent } from './pages/review/review.component';
 import { SuccessComponent } from './pages/success/success.component';
 import { CancelReservationComponent } from './pages/cancel-reservation/cancel-reservation.component';
@@ -31,7 +30,6 @@ import { CancelReservationComponent } from './pages/cancel-reservation/cancel-re
     FooterComponent,
     HomeComponent,
     MenuComponent,
-    ReservationComponent,
     ReviewComponent,
     SuccessComponent,
     CancelReservationComponent
