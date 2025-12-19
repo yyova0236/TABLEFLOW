@@ -11,7 +11,6 @@ const staffSchema = new Schema<IStaff>({
   role: { type: String, enum: Object.values(StaffRole), required: true },
   photoUrl: { type: String },
   isWorking: { type: Boolean, default: false },
-  createdAt: { type: Date, default: () => new Date() },
-});
+}, {timestamps: true});
 
 export const StaffModel = model<IStaff>("Staff", staffSchema);

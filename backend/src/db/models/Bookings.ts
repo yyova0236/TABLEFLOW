@@ -19,8 +19,7 @@ const bookingSchema = new Schema<IBooking>({
   },
   tableId: { type: Schema.Types.ObjectId, ref: "Table", required: true },
   staffId: { type: Schema.Types.ObjectId, ref: "Staff" },
-  createdAt: { type: Date, default: () => new Date() },
-});
+}, {timestamps: true});
 
 bookingSchema.index({
   tableId: 1,

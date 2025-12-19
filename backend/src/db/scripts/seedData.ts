@@ -1,9 +1,23 @@
-import { IStaff } from "@/db";
+import {IRestaurant, IStaff} from "@/db";
 import { IMenuCategory} from "@/db";
 import {DayOfWeek, StaffRole} from "../enums";
 import {ITable} from "@/db";
 import {IDishTag} from "@/db";
 import {IOpeningHours} from "@/db";
+
+// --- Restaurant data ---
+export const restaurantData: Partial<IRestaurant> = {
+  name: "Restaurant",
+  description: "Restaurant description",
+  street: "Street street",
+  houseNumber: "67B",
+  postalCode: "45378",
+  city: "City",
+  country: "Great Britain",
+  fax: "34241/2423",
+  phone: "23422/3434",
+  email: "restaurant@example.com"
+}
 
 // --- Categories data ---
 export const categories: Partial<IMenuCategory>[] = [

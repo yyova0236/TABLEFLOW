@@ -4,17 +4,23 @@ import mongoose, {Types} from "mongoose";
 // ignore the warning when commiting
 //
 //models
-import { DishModel, IDish } from "@/db";
-import { DishTagModel, IDishTag } from "@/db";
-import { StaffModel } from "@/db";
-import { TableModel } from "@/db";
-import { BookingModel } from "@/db";
-import { OpeningHoursModel } from "@/db";
-import { IMenuCategory, MenuCategoryModel } from "@/db";
+import {
+  DishModel,
+  IDish,
+  RestaurantModel,
+  DishTagModel,
+  IDishTag,
+  StaffModel,
+  TableModel,
+  BookingModel,
+  IMenuCategory,
+  MenuCategoryModel,
+  OpeningHoursModel
+} from "@/db";
 import {BookingStatus, OrderItemStatus} from "../enums";
 
 // data
-import {categories, staff, tables, dishTags, openingHours} from "./seedData";
+import {categories, staff, tables, dishTags, openingHours, restaurantData} from "./seedData";
 
 import {getDatabase} from "@/utils";
 import {Dish_DishTagModel} from "@/db/models/Dish_DishTags";
@@ -31,6 +37,7 @@ async function seed() {
   await TableModel.insertMany(tables);
   await DishTagModel.insertMany(dishTags);
   await OpeningHoursModel.insertMany(openingHours);
+  await RestaurantModel.insertOne(restaurantData);
 
   // --- Dishes ---
   const c1 = await MenuCategoryModel.findOne({sortOrder: 1}).exec() as IMenuCategory;

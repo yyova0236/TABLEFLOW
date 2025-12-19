@@ -10,3 +10,4 @@ export * from "@/db/models/OpeningHours";
 export * from "@/db/models/OrderItems";
 export * from "@/db/models/Staff";
 export * from "@/db/models/Tables";
+export * from "@/db/models/Restaurant";
