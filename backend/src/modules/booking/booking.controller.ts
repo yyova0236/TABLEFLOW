@@ -26,7 +26,9 @@ export class BookingController {
       return res.status(201).json(result);
     } catch (err: any) {
       console.error(err);
-      res.status(500).json({ message: 'Failed to create booking' });
+      if (err instanceof Error && err.message.startsWith("Restaurant is closed"))
+        return res.status(400).json({error: err.message});
+      return res.status(500).json({ message: 'Failed to create booking' });
     }
   }
 }
