@@ -86,3 +86,21 @@ export interface Table {
   seats: number;
   label?: string | undefined;
 }
+
+export interface Restaurant {
+  name: string;
+  description: string;
+  // address
+  street: string;
+  houseNumber: string;
+  postalCode: string;
+  city: string;
+  country: string;
+  // contacts
+  phone: string;
+  fax: string;
+  email: string;
+
+  createdAt: Date;
+  updatedAt: Date;
+}
