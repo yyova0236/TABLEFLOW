@@ -1,5 +1,5 @@
-import {Booking as BookingDTO, Table as TableDTO} from "@/types";
-import {TableModel, BookingModel} from "@/db";
+import {Booking as BookingDTO, dayOfWeek, Table as TableDTO} from "@/types";
+import {TableModel, BookingModel, OpeningHours, OpeningHoursModel} from "@/db";
 import {BookingStatus} from "@/db/enums";
 import {CreateBookingPayload} from "./booking.types";
 import {Types} from "mongoose";
@@ -44,5 +44,11 @@ export class BookingRepo {
       tableId: result.tableId.toString(),
       staffId: result.staffId?.toString(),
     };
+  }
+
+  async getOpeningHours(day: dayOfWeek): Promise<OpeningHours> {
+    const result = await OpeningHoursModel.findOne({dayOfWeek: day}).lean().exec();
+    if (!result) throw new Error("Opening Hours not found");
+    return result;
   }
 }

@@ -6,10 +6,13 @@ import {
   CreateBookingResponseDTO,
   GetBookingsRequestDTO
 } from "./booking.types";
+import {dayMap, isTimeBigger, isTimeSmaller} from "@/utils";
+import {MailerController} from "@/modules/mailer";
 
 // TODO: optimisieren
 export class BookingService {
   private repo = new BookingRepo();
+  private mailer = new MailerController();
 
   private generateBookingCode(length = 8): string {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -20,6 +23,24 @@ export class BookingService {
     }
 
     return result;
+  }
+
+  private async validateBookingTime(start: Date, end: Date) {
+    const day = dayMap[start.getDay()];
+    if (!day) throw new Error("Invalid datetime");
+
+    const openingHours = await this.repo.getOpeningHours(day);
+    if (!openingHours || openingHours.openTime.getTime() === openingHours.closeTime.getTime())
+      throw new Error("Restaurant is closed on this day");
+
+    if (isTimeBigger(openingHours.openTime, start) || isTimeSmaller(openingHours.closeTime, end))
+      throw new Error("Restaurant is closed on this time");
+  }
+
+  private validateTable(table: Table, guests: number) {
+    if (!table) throw new Error("Table not found");
+    if (guests > table.seats)
+      throw new Error(`Number of guests exceeds table capacity. This table can accommodate only ${table.seats} people.`);
   }
 
   async getAvailableBookings(params: GetBookingsRequestDTO): Promise<AvailabilityWindow[]> {
@@ -46,14 +67,14 @@ export class BookingService {
     // Date
     const start = new Date(request.datetime);
     if (isNaN(start.getTime())) throw new Error("Invalid datetime");
+    const end = new Date(start.getTime() + 30 * 60 * 1000);
+
+    // Working hours
+    await this.validateBookingTime(start, end);
 
     // Table
     const table = await this.repo.getTableById(request.tableId);
-    if (!table) throw new Error("Table not found");
-    if (request.numberOfGuests > table.seats)
-      throw new Error(`Number of guests exceeds table capacity. This table can accommodate only ${table.seats} people.`);
-
-    const end = new Date(start.getTime() + 30 * 60 * 1000);
+    this.validateTable(table, request.numberOfGuests);
 
     const bookingCode = this.generateBookingCode();
 
@@ -66,6 +87,16 @@ export class BookingService {
       end,
       bookingCode,
     });
+
+    await this.mailer.sendBookingConfirmationEmail({
+      personName: request.mainGuestName,
+      personEmail: request.mainGuestEmail,
+      numberOfGuests: request.numberOfGuests,
+      tableName: table.name,
+      bookingCode,
+      start,
+      end,
+    })
 
     return {
       bookingCode: booking.bookingCode,
