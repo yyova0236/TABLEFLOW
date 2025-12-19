@@ -74,14 +74,26 @@
             <p class="text-g400 text-center mt-4">{{ 'RESERVATION.FILL_DETAILS' | translate }}</p>
           </div>
 
-          <!-- Tables list-->
-          <div *ngIf="showTables" class="flex flex-col gap-3 animate-fadeIn">
+          <!-- Loading state -->
+          <div *ngIf="loading" class="flex flex-col items-center justify-center h-full">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-g600"></div>
+            <p class="text-g400 text-center mt-4">Завантаження...</p>
+          </div>
+
+          <!-- Error state -->
+          <div *ngIf="error && !loading" class="flex flex-col items-center justify-center h-full">
+            <span class="material-icons-outlined text-red-500" style="font-size: 60px;">error_outline</span>
+            <p class="text-red-500 text-center mt-4">{{ error }}</p>
+          </div>
+
+          <!-- Available tables list -->
+          <div *ngIf="showTables && !loading && availableTables.length > 0" class="flex flex-col gap-3 animate-fadeIn">
             <div 
               *ngFor="let table of availableTables; let i = index"
               (click)="selectTable(table)"
               [ngClass]="{
-                'bg-g600 border-g600': selectedTable?.number === table.number,
-                'border-stroke hover:bg-hover hover:shadow-sm': selectedTable?.number !== table.number
+                'bg-g600 border-g600': isTableSelected(table),
+                'border-stroke hover:bg-hover hover:shadow-sm': !isTableSelected(table)
               }"
               [style.animation-delay]="i * 50 + 'ms'"
               class="border rounded p-4 cursor-pointer transition-all duration-200 transform hover:scale-[1.01] animate-slideIn"
@@ -89,8 +101,8 @@
               
               <h3 
                 [ngClass]="{
-                  'text-white': selectedTable?.number === table.number,
-                  'text-g600': selectedTable?.number !== table.number
+                  'text-white': isTableSelected(table),
+                  'text-g600': !isTableSelected(table)
                 }"
                 class="font-medium mb-2">
                 {{ 'RESERVATION.TABLE_NUMBER' | translate }} {{ table.number }}
@@ -98,8 +110,8 @@
               
               <div 
                 [ngClass]="{
-                  'text-white': selectedTable?.number === table.number,
-                  'text-g500': selectedTable?.number !== table.number
+                  'text-white': isTableSelected(table),
+                  'text-g500': !isTableSelected(table)
                 }"
                 class="flex items-center gap-4 text-sm">
                 <span class="flex items-center gap-1">
@@ -113,13 +125,19 @@
               </div>
             </div>
           </div>
+
+          <!-- No tables available -->
+          <div *ngIf="showTables && !loading && availableTables.length === 0" class="flex flex-col items-center justify-center h-full">
+            <span class="material-icons-outlined text-g200" style="font-size: 60px;">block</span>
+            <p class="text-g400 text-center mt-4">Нема доступних столиків на цей час</p>
+          </div>
         </div>
 
         <button 
           (click)="continue()"
-          [disabled]="!selectedTable"
-          [class.opacity-50]="!selectedTable"
-          [class.cursor-not-allowed]="!selectedTable"
+          [disabled]="!selectedTable || loading"
+          [class.opacity-50]="!selectedTable || loading"
+          [class.cursor-not-allowed]="!selectedTable || loading"
           class="w-80 bg-g600 text-white py-3 font-regular rounded hover:bg-g500 transition-all duration-200 disabled:hover:bg-g600 hover:shadow-lg"
           matRipple>
           {{ 'RESERVATION.SUBMIT' | translate }}
