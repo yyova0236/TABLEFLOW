@@ -1,6 +1,6 @@
-import {dayOfWeek} from "@/types";
+import {DayOfWeek} from "@/types";
 
-export const dayMap: dayOfWeek[] = [
+export const dayMap: DayOfWeek[] = [
   "sunday",
   "monday",
   "tuesday",

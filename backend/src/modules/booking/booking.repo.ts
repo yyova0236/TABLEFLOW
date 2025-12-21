@@ -1,4 +1,4 @@
-import {Booking as BookingDTO, dayOfWeek, Table as TableDTO} from "@/types";
+import {Booking as BookingDTO, DayOfWeek, Table as TableDTO} from "@/types";
 import {TableModel, BookingModel, OpeningHours, OpeningHoursModel} from "@/db";
 import {BookingStatus} from "@/db/enums";
 import {CreateBookingPayload} from "./booking.types";
@@ -46,7 +46,7 @@ export class BookingRepo {
     };
   }
 
-  async getOpeningHours(day: dayOfWeek): Promise<OpeningHours> {
+  async getOpeningHours(day: DayOfWeek): Promise<OpeningHours> {
     const result = await OpeningHoursModel.findOne({dayOfWeek: day}).lean().exec();
     if (!result) throw new Error("Opening Hours not found");
     return result;
