@@ -4,7 +4,7 @@ import {
   MenuCategory as MenuCategoryDB,
   Dish_DishTag as Dish_DishTagDB,
   DishTag as DishTagDB,
-  Dish as DishDB,
+  Dish as DishDB, Staff,
 } from "@/db"
 
 /**
@@ -52,3 +52,7 @@ export interface Dish_DishTag extends Dish_DishTagDB {
 }
 
 export type DayOfWeek = "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
+
+export interface User extends Omit<Staff, "passwordHash" | "createdAt">{
+  createdAt: string;
+}

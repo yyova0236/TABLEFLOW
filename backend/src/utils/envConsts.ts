@@ -33,3 +33,35 @@ export const getClientAddress = (): string => {
   }
   return process.env.CLIENT;
 }
+
+export const getNodeEnv = (): string => {
+  if (!process.env.NODE_ENV) {
+    console.error("ENV error: Missing NODE ENV. The application may not function correctly.");
+    return "development";
+  }
+  return process.env.NODE_ENV;
+}
+
+export const getJWTAccess = (): string => {
+  const secret = process.env.JWT_ACCESS_SECRET;
+  if (!secret) throw new Error("ENV error: JWT_ACCESS_SECRET is missing");
+  return secret;
+}
+
+export const getJWTRefresh = (): string => {
+  const secret = process.env.JWT_REFRESH_SECRET;
+  if (!secret) throw new Error("ENV error: JWT_REFRESH_SECRET is missing");
+  return secret;
+}
+
+export const getAccessExpiration = (): string => {
+  const exp = process.env.JWT_ACCESS_EXPIRATION;
+  if (!exp) throw new Error("ENV error: JWT_ACCESS_EXPIRATION is missing");
+  return exp;
+}
+
+export const getRefreshExpiration = (): string => {
+  const exp = process.env.JWT_REFRESH_EXPIRATION;
+  if (!exp) throw new Error("ENV error: JWT_REFRESH_EXPIRATION is missing");
+  return exp;
+}

@@ -76,7 +76,7 @@ export interface Staff {
   email: string;
   passwordHash: string;
   role: StaffRole;
-  photoUrl?: string;
+  photoUrl?: string | undefined;
   isWorking: boolean;
   createdAt: Date;
 }
