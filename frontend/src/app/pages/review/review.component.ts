@@ -28,41 +28,62 @@ export class ReviewComponent implements OnInit {
     this.router.navigate(['/reservation']);
   }
 
-  generateBookingCode(): string {
-    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const numbers = '0123456789';
-    
-    let code = '';
-  
-    for (let i = 0; i < 3; i++) {
-      code += letters.charAt(Math.floor(Math.random() * letters.length));
-    }
-
-    for (let i = 0; i < 3; i++) {
-      code += numbers.charAt(Math.floor(Math.random() * numbers.length));
-    }
-    
-    return code;
-  }
-
   confirmBooking() {
     if (!this.reservation) return;
-    const bookingCode = this.generateBookingCode();
-    localStorage.setItem('bookingCode', bookingCode);
-    localStorage.setItem('bookingEmail', this.reservation.email);
+
+    const guestName = this.reservation.email.split('@')[0];
     
-    const bookingData = {
-      email: this.reservation.email,
-      tableNumber: this.reservation.tableNumber,
-      date: this.reservation.date,
-      time: this.reservation.time,
-      guests: this.reservation.guests,
-      tableDetails: this.reservation.tableDetails || '',
-      bookingCode: bookingCode
+    // detailed logging
+    console.log('== BOOKING DEBUG ==');
+    console.log('Original date:', this.reservation.date);
+    console.log('Original time:', this.reservation.time);
+    console.log('Combined string:', `${this.reservation.date}T${this.reservation.time}:00`);
+    
+    const datetimeObj = new Date(`${this.reservation.date}T${this.reservation.time}:00`);
+    console.log('Date object:', datetimeObj);
+    console.log('Date object valid?', !isNaN(datetimeObj.getTime()));
+    console.log('Local datetime:', datetimeObj.toLocaleString());
+    
+    // ISO datetime
+    const datetime = datetimeObj.toISOString();
+    console.log('ISO datetime:', datetime);
+
+    const bookingRequest = {
+      tableId: this.reservation.tableId,
+      mainGuestName: guestName,
+      mainGuestEmail: this.reservation.email,
+      numberOfGuests: this.reservation.guests,
+      datetime: datetime
     };
-    
-    localStorage.setItem('lastBooking', JSON.stringify(bookingData));
-    this.reservationService.clearReservation();
-    this.router.navigate(['/reservation/success']);
+    console.log('Full booking request:', JSON.stringify(bookingRequest, null, 2));
+    console.log('Reservation data:', this.reservation);
+
+    this.reservationService.createBooking(bookingRequest).subscribe({
+      next: (response) => {
+        console.log('Booking created:', response);
+        localStorage.setItem('bookingCode', response.bookingCode);
+        localStorage.setItem('bookingEmail', this.reservation!.email);
+        
+        const bookingData = {
+          email: this.reservation!.email,
+          tableNumber: this.reservation!.tableNumber,
+          date: this.reservation!.date,
+          time: this.reservation!.time,
+          guests: this.reservation!.guests,
+          tableDetails: this.reservation!.tableDetails || '',
+          bookingCode: response.bookingCode
+        };
+        
+        localStorage.setItem('lastBooking', JSON.stringify(bookingData));
+        this.reservationService.clearReservation();
+        this.router.navigate(['/reservation/success']);
+      },
+      error: (err) => {
+        console.error('Error creating booking:', err);
+        console.error('Error status:', err.status);
+        console.error('Error message:', err.error);
+        alert(`Error creating booking: ${err.error?.error || 'Please try again.'}`);
+      }
+    });
   }
 }
