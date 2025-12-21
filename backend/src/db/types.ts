@@ -59,8 +59,8 @@ export interface MenuCategory {
 
 export interface OpeningHours {
   dayOfWeek: DayOfWeek;
-  openTime: Date;
-  closeTime: Date;
+  openTime: string;
+  closeTime: string;
 }
 
 export interface OrderItem {
@@ -76,7 +76,7 @@ export interface Staff {
   email: string;
   passwordHash: string;
   role: StaffRole;
-  photoUrl?: string;
+  photoUrl?: string | undefined;
   isWorking: boolean;
   createdAt: Date;
 }

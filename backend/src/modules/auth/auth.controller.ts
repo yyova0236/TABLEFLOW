@@ -1,0 +1,60 @@
+import {Request, Response} from "express";
+import {LoginRequest} from "./auth.types";
+import AuthService from "./auth.service";
+import {getNodeEnv} from "@/utils";
+import {generateAccessToken, generateRefreshToken} from "@/utils/jwt";
+
+export default class AuthController {
+  private service = new AuthService();
+  private isProduction = getNodeEnv() === "production";
+
+  private setCookies(res: Response, name: string, token: string): void {
+    res.cookie(name, token, {
+      httpOnly: true,
+      secure: this.isProduction,
+      sameSite: this.isProduction ? "none" : "lax",
+      path: "/"
+    });
+  }
+
+  private clearCookies(res: Response, name: string): void {
+    res.clearCookie(name, {
+      httpOnly: true,
+      secure: this.isProduction,
+      sameSite: this.isProduction ? "none" : "lax",
+      path: "/"
+    });
+  }
+
+  async logout(req: Request, res: Response): Promise<Response> {
+    try {
+      this.clearCookies(res, "accessToken");
+      this.clearCookies(res, "refreshToken");
+      return res.status(200).json({message: "Logged out successfully"});
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown error';
+     return res.status(500).json({message});
+    }
+  }
+
+  async login(req: Request, res: Response): Promise<Response> {
+    try {
+      const data: LoginRequest = req.body as LoginRequest;
+      if (!data.email || !data.password || !data.role) return res.status(400).json({message: "Necessary data weren't provided"});
+
+      const user = await this.service.login(data);
+      if (user === null) return res.status(401).json({message: "Invalid email, password or role"});
+
+      const accessToken = generateAccessToken(user.id);
+      const refreshToken = generateRefreshToken(user.id);
+
+      this.setCookies(res, "accessToken", accessToken);
+      this.setCookies(res, "refreshToken", refreshToken);
+
+      return res.status(200).json({...user});
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Unknown error';
+      return res.status(500).json({message});
+    }
+  }
+}

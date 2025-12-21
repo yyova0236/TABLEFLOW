@@ -1,5 +1,5 @@
 import {MailerService} from "./mailer.service";
-import {SendBookingConfirmation} from "@/modules/mailer/mailer.types";
+import {SendBookingConfirmation} from "./mailer.types";
 
 export class MailerController {
   private mailerService = new MailerService();

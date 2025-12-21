@@ -1,4 +1,3 @@
-import {IDish} from "@/db";
 import {MenuRepo} from './menu.repo';
 import {DishDetailsDTO, DishDTO} from "./menu.types";
 import {Dish, Dish_DishTag, MenuCategory} from "@/types";

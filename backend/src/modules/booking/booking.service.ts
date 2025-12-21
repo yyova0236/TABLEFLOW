@@ -6,7 +6,7 @@ import {
   CreateBookingResponseDTO,
   GetBookingsRequestDTO
 } from "./booking.types";
-import {dayMap, isTimeBigger, isTimeSmaller} from "@/utils";
+import {dayMap, isTimeInRange} from "@/utils";
 import {MailerController} from "@/modules/mailer";
 
 // TODO: optimisieren
@@ -30,11 +30,13 @@ export class BookingService {
     if (!day) throw new Error("Invalid datetime");
 
     const openingHours = await this.repo.getOpeningHours(day);
-    if (!openingHours || openingHours.openTime.getTime() === openingHours.closeTime.getTime())
+    if (!openingHours || openingHours.openTime === openingHours.closeTime)
       throw new Error("Restaurant is closed on this day");
 
-    if (isTimeBigger(openingHours.openTime, start) || isTimeSmaller(openingHours.closeTime, end))
+    if (!isTimeInRange(start, openingHours.openTime, openingHours.closeTime) ||
+      !isTimeInRange(end, openingHours.openTime, openingHours.closeTime)) {
       throw new Error("Restaurant is closed on this time");
+    }
   }
 
   private validateTable(table: Table, guests: number) {
