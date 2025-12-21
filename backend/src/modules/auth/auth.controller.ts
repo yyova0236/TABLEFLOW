@@ -2,7 +2,7 @@ import {Request, Response} from "express";
 import {LoginRequest} from "./auth.types";
 import AuthService from "./auth.service";
 import {getNodeEnv} from "@/utils";
-import {generateAccessToken, generateRefreshToken} from "@/utils/jwt";
+import {generateAccessToken, generateRefreshToken, verifyRefreshToken} from "@/utils/jwt";
 
 export default class AuthController {
   private service = new AuthService();
@@ -55,6 +55,23 @@ export default class AuthController {
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Unknown error';
       return res.status(500).json({message});
+    }
+  }
+
+  async refresh(req: Request, res: Response): Promise<Response> {
+    try {
+      const { refreshToken } = req.cookies;
+      const payload = verifyRefreshToken(refreshToken);
+
+      const accessToken = generateAccessToken(payload.id);
+      const newRefreshToken = generateRefreshToken(payload.id);
+
+      this.setCookies(res, "accessToken", accessToken);
+      this.setCookies(res, "refreshToken", newRefreshToken);
+
+      return res.status(200).json({message: "Tokens are refreshed successfully"});
+    } catch (err) {
+      return res.status(401).json({message: "Unable to refresh tokens"});
     }
   }
 }
