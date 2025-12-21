@@ -1,5 +1,5 @@
-import {OpeningInterval, RestaurantInfo, WeekOpeningHours} from "@/modules/restaurant/restaurant.types";
-import {RestaurantRepo} from "@/modules/restaurant/restaurant.repo";
+import {OpeningInterval, RestaurantInfo, WeekOpeningHours} from "./restaurant.types";
+import {RestaurantRepo} from "./restaurant.repo";
 import {dayMap} from "@/utils";
 
 export class RestaurantService {

@@ -1,5 +1,5 @@
 import {OpeningHours, OpeningHoursModel, RestaurantModel} from "@/db";
-import {RestaurantInfo} from "@/modules/restaurant/restaurant.types";
+import {RestaurantInfo} from "./restaurant.types";
 import {DayOfWeek} from "@/types";
 
 export class RestaurantRepo {

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import {BookingService} from "./booking.service";
-import {AvailabilityWindow, CreateBookingRequestDTO} from "@/modules/booking/booking.types";
+import {AvailabilityWindow, CreateBookingRequestDTO} from "./booking.types";
 import {validateCreateBookingRequest} from "@/utils/validation";
 
 export class BookingController {
