@@ -11,4 +11,24 @@ export default class AuthRepo {
       createdAt: result.createdAt.toISOString(),
     };
   }
+
+  async findStaff(id: string): Promise<Staff | null> {
+    const result = await StaffModel.findById(id).exec();
+    if (!result) return null;
+    return {
+      ...result,
+      id: result._id.toString(),
+      createdAt: result.createdAt.toISOString(),
+    }
+  }
+
+  async setPassword(id: string, passwordHash: string): Promise<Staff> {
+    const result = await StaffModel.findByIdAndUpdate(id, { passwordHash }, { new: false }).exec();
+    if (!result) throw new Error("StaffNotFound");
+    return {
+      ...result,
+      id: result._id.toString(),
+      createdAt: result.createdAt.toISOString(),
+    }
+  }
 }

@@ -54,6 +54,12 @@ export const getJWTRefresh = (): string => {
   return secret;
 }
 
+export const getJWTInvite = (): string => {
+  const invite = process.env.JWT_INVITE;
+  if (!invite) throw new Error("ENV error: JWT_INVITE is missing");
+  return invite;
+}
+
 export const getAccessExpiration = (): string => {
   const exp = process.env.JWT_ACCESS_EXPIRATION;
   if (!exp) throw new Error("ENV error: JWT_ACCESS_EXPIRATION is missing");
@@ -63,5 +69,11 @@ export const getAccessExpiration = (): string => {
 export const getRefreshExpiration = (): string => {
   const exp = process.env.JWT_REFRESH_EXPIRATION;
   if (!exp) throw new Error("ENV error: JWT_REFRESH_EXPIRATION is missing");
+  return exp;
+}
+
+export const getInviteExpiration = (): string => {
+  const exp = process.env.JWT_INVITE_EXPIRATION;
+  if (!exp) throw new Error("ENV error: JWT_INVITE_EXPIRATION is missing");
   return exp;
 }
