@@ -18,3 +18,10 @@ export class BookingNotFoundError extends Error {
     this.name = "BookingNotFoundError";
   }
 }
+
+export class RestaurantIsNotWorkingError extends Error {
+  constructor() {
+    super("Restarant is not working");
+    this.name = "RestaurantIsNotWorkingError";
+  }
+}

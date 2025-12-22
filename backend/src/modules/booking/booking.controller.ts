@@ -2,7 +2,7 @@ import e, { Request, Response } from 'express';
 import {BookingService} from "./booking.service";
 import {AvailabilityWindow, CreateBookingRequestDTO} from "./booking.types";
 import {validateCreateBookingRequest} from "@/utils/validation";
-import { BookingNotFoundError } from '@/utils/errors';
+import { BookingNotFoundError, RestaurantIsNotWorkingError } from '@/utils/errors';
 
 export class BookingController {
   private service = new BookingService();
@@ -14,6 +14,8 @@ export class BookingController {
       res.json({bookings: result});
     } catch (err: any) {
       console.error(err);
+      if (err instanceof RestaurantIsNotWorkingError)
+        return res.status(400).json({error: err.message});
       res.status(500).json({ message: 'Failed to get bookings' });
     }
   }
@@ -27,7 +29,7 @@ export class BookingController {
       return res.status(201).json(result);
     } catch (err: any) {
       console.error(err);
-      if (err instanceof Error && err.message.startsWith("Restaurant is closed"))
+      if (err instanceof RestaurantIsNotWorkingError)
         return res.status(400).json({error: err.message});
       return res.status(500).json({ message: 'Failed to create booking' });
     }
