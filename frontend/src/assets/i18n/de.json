@@ -16,6 +16,8 @@
     "RESERVATION": {
     "TITLE": "Buchen Sie Ihren Tisch",
     "SUBTITLE": "Füllen Sie die untenstehenden Angaben aus, um Ihren Tisch zu reservieren.",
+    "NAME": "Name",
+    "ENTER_NAME": "Name eingeben",
     "EMAIL": "E-Mail",
     "ENTER_EMAIL": "E-Mail eingeben",
     "GUESTS": "Anzahl der Gäste",

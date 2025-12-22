@@ -4,6 +4,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 export interface ReservationData {
+  name: string;
   email: string;
   guests: number;
   date: string;
@@ -68,6 +69,17 @@ export interface UpdateBookingResponse {
 
 export interface DeleteBookingResponse {
   message: string;
+}
+
+export interface OpeningHours {
+  _id: string;
+  dayOfWeek: string;
+  openTime: string;
+  closeTime: string;
+}
+
+export interface OpeningHoursResponse {
+  openingHours: OpeningHours[];
 }
 
 @Injectable({
@@ -169,6 +181,12 @@ export class ReservationService {
   deleteBooking(bookingCode: string): Observable<DeleteBookingResponse> {
     return this.http.delete<DeleteBookingResponse>(
       `${this.apiUrl}/guest/bookings/${bookingCode}`
+    );
+  }
+
+  getOpeningHours(): Observable<OpeningHoursResponse> {
+    return this.http.get<OpeningHoursResponse>(
+      `${this.apiUrl}/restaurant/opening-hours`
     );
   }
 }
