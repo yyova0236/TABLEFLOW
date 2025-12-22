@@ -8,6 +8,12 @@ import { Router } from '@angular/router';
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
+  // translations
+  t = {
+    title: 'HOME.TITLE',
+    reserveBtn: 'HOME.RESERVE_BTN'
+  };
+
   constructor(private router: Router) {}
   
   reservation() {

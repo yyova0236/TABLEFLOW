@@ -12,7 +12,7 @@ export class NavbarComponent {
   isHomePage = false;
   currentLang: string;
   languages = [
-    { code: 'en', label: 'EN', flag: '🇬🇧' },  // ✅ Англійська першою
+    { code: 'en', label: 'EN', flag: '🇬🇧' },
     { code: 'ua', label: 'UA', flag: '🇺🇦' },
     { code: 'de', label: 'DE', flag: '🇩🇪' }
   ];
@@ -20,11 +20,17 @@ export class NavbarComponent {
   isLangMenuOpen = false;
   private closeTimeout: any;
 
+  // translations
+  t = {
+    home: 'NAV.HOME',
+    menu: 'NAV.MENU',
+    reservation: 'NAV.RESERVATION'
+  };
+
   constructor(
     private router: Router,
     private translate: TranslateService
   ) {
-    // Перевірка чи це HomePage
     this.isHomePage = this.router.url === '/home' || this.router.url === '/';
     
     this.router.events.pipe(
@@ -33,15 +39,13 @@ export class NavbarComponent {
       this.isHomePage = event.url === '/home' || event.url === '/';
     });
 
-    // Ініціалізація мови (англійська за замовчуванням)
-    this.currentLang = this.translate.currentLang || 'en';  // ✅ 'en' за замовчуванням
+    this.currentLang = this.translate.currentLang || 'en';
     
     this.translate.onLangChange.subscribe(event => {
       this.currentLang = event.lang;
     });
   }
 
-  // Методи для перемикача мови
   openLangMenu() {
     if (this.closeTimeout) {
       clearTimeout(this.closeTimeout);

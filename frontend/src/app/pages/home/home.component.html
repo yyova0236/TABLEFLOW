@@ -9,13 +9,13 @@
   <div class="relative h-full flex items-center justify-center pt-[88px]">
     <div class="text-center px-8">
       <h1 class="text-7xl font-regular text-white mb-20">
-        {{ 'HOME.TITLE' | translate }}
+        {{ t.title | translate }}
       </h1>
       <button
         (click)="reservation()"
         class="text-white py-3 px-12 font-regular border rounded bg-white/12 hover:bg-transparent transition-all duration-200 hover:shadow-lg"
         matRipple>
-        {{ 'HOME.RESERVE_BTN' | translate }}
+        {{ t.reserveBtn | translate }}
       </button>
     </div>
   </div>
