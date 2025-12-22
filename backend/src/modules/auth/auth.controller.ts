@@ -104,4 +104,23 @@ export default class AuthController {
       return res.status(500).json({message: err.message});
     }
   }
+
+  async changePassword(req: Request, res: Response): Promise<Response> {
+    try { 
+      const id = req.user?.id;
+      if (!id) return res.status(401).json({message: "User is not authorized"});
+      const {currentPassword, newPassword} = req.body;
+
+      if (!currentPassword) return res.status(400).json({message: "Invalid current password"});
+      if (!newPassword) return res.status(400).json({message: "Invalid new password"});
+
+      await this.service.changePassword(id, currentPassword, newPassword);
+
+      return res.status(200).json({message: "Password changed successfully"});
+    } catch (err) {
+      if (! (err instanceof Error)) return res.status(500).json({message: "Unexpected error"});
+      if (err instanceof UserDoesNotExistError) return res.status(400).json({message: "User does not exist"});
+      return res.status(500).json({message: err.message});
+    }
+  }
 }
