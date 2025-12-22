@@ -3,6 +3,7 @@ import {TableModel, BookingModel, OpeningHours, OpeningHoursModel} from "@/db";
 import {BookingStatus} from "@/db/enums";
 import {CreateBookingPayload} from "./booking.types";
 import {Types} from "mongoose";
+import { BookingNotFoundError } from "@/utils/errors";
 
 export class BookingRepo {
   async getTables(): Promise<TableDTO[]> {
@@ -52,5 +53,10 @@ export class BookingRepo {
     const result = await OpeningHoursModel.findOne({dayOfWeek: day}).lean().exec();
     if (!result) throw new Error("Opening Hours not found");
     return result;
+  }
+
+  async deleteBooking(bookingCode: string) : Promise<void> {
+    const result = BookingModel.findOneAndDelete({bookingCode});
+    if (!result) throw new BookingNotFoundError();
   }
 }

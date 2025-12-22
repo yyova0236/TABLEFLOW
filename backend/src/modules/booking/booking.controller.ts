@@ -1,7 +1,8 @@
-import { Request, Response } from 'express';
+import e, { Request, Response } from 'express';
 import {BookingService} from "./booking.service";
 import {AvailabilityWindow, CreateBookingRequestDTO} from "./booking.types";
 import {validateCreateBookingRequest} from "@/utils/validation";
+import { BookingNotFoundError } from '@/utils/errors';
 
 export class BookingController {
   private service = new BookingService();
@@ -29,6 +30,19 @@ export class BookingController {
       if (err instanceof Error && err.message.startsWith("Restaurant is closed"))
         return res.status(400).json({error: err.message});
       return res.status(500).json({ message: 'Failed to create booking' });
+    }
+  }
+
+  async cancelBooking(req: Request, res: Response): Promise<Response> {
+    try {
+      const {code} = req.params;
+      if (!code) return res.status(400).json({message: "booking code is needed to cancel reservation"});
+      await this.service.cancelBooking(code);
+      return res.status(200).json({message: "Booking cancelled successfully"});
+    } catch (err: any) {
+      console.error(err);
+      if (err instanceof BookingNotFoundError) res.status(403).json({message: "Invalid booking code"});
+      return res.status(500).json({message: "Unexpected error"});
     }
   }
 }
