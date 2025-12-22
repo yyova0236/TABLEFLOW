@@ -2,7 +2,8 @@ import {Request, Response} from "express";
 import {LoginRequest} from "./auth.types";
 import AuthService from "./auth.service";
 import {getNodeEnv} from "@/utils";
-import {generateAccessToken, generateRefreshToken, verifyRefreshToken} from "@/utils/jwt";
+import {generateAccessToken, generateRefreshToken, verifyInviteToken, verifyRefreshToken} from "@/utils/jwt";
+import {PasswordAlreadyExistsError, UserDoesNotExistError} from "@/utils/errors";
 
 export default class AuthController {
   private service = new AuthService();
@@ -72,6 +73,35 @@ export default class AuthController {
       return res.status(200).json({message: "Tokens are refreshed successfully"});
     } catch (err) {
       return res.status(401).json({message: "Unable to refresh tokens"});
+    }
+  }
+
+  async setPassword(req: Request, res: Response): Promise<Response> {
+    try {
+      const token = req.query.token as string;
+      const {password} = req.body;
+      if (!token) return res.status(401).json({message: "Invalid token"});
+      if (!password) return res.status(401).json({message: "Invalid password"});
+
+      const {id} = verifyInviteToken(token);
+      if (!id) return res.status(401).json({message: "Invalid token"});
+
+      const user = await this.service.setPassword(id, token);
+
+      const accessToken = generateAccessToken(id);
+      const newRefreshToken = generateRefreshToken(id);
+
+      this.setCookies(res, "accessToken", accessToken);
+      this.setCookies(res, "refreshToken", newRefreshToken);
+
+      return res.status(200).json({...user});
+    } catch (err) {
+      if (! (err instanceof Error)) return res.status(500).json({message: "Unexpected error"});
+      if (err instanceof PasswordAlreadyExistsError)
+        return res.status(400).json({message: "Password has already been set"});
+      if (err instanceof UserDoesNotExistError)
+        return res.status(400).json({message: "User does not exist"});
+      return res.status(500).json({message: err.message});
     }
   }
 }
