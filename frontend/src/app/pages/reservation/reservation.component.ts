@@ -27,6 +27,23 @@ export class ReservationComponent implements OnInit {
   loading: boolean = false;
   error: string = '';
 
+  // translations
+  t = {
+    title: 'RESERVATION.TITLE',
+    subtitle: 'RESERVATION.SUBTITLE',
+    email: 'RESERVATION.EMAIL',
+    enterEmail: 'RESERVATION.ENTER_EMAIL',
+    guests: 'RESERVATION.GUESTS',
+    date: 'RESERVATION.DATE',
+    time: 'RESERVATION.TIME',
+    availableTablesList: 'RESERVATION.AVAILABLE_TABLES_LIST',
+    chooseTable: 'RESERVATION.CHOOSE_TABLE',
+    tableNumber: 'RESERVATION.TABLE_NUMBER',
+    seats: 'RESERVATION.SEATS',
+    fillDetails: 'RESERVATION.FILL_DETAILS',
+    submit: 'RESERVATION.SUBMIT'
+  };
+
   constructor(
     private reservationService: ReservationService,
     private router: Router

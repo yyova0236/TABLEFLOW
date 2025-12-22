@@ -7,5 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './footer.component.css'
 })
 export class FooterComponent {
-
+  // translations
+  t = {
+    cancelReservation: 'FOOTER.CANCEL_RESERVATION'
+  };
 }

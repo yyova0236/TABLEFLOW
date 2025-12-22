@@ -10,19 +10,19 @@
           routerLinkActive="!font-semibold"
           [routerLinkActiveOptions]="{exact: true}"
           class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-          {{ 'NAV.HOME' | translate }}
+          {{ t.home | translate }}
       </a>
 
       <a routerLink="/menu" 
           routerLinkActive="!font-semibold"
           class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-          {{ 'NAV.MENU' | translate }}
+          {{ t.menu | translate }}
       </a>
       
       <a routerLink="/reservation" 
           routerLinkActive="!font-semibold"
           class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-          {{ 'NAV.RESERVATION' | translate }}
+          {{ t.reservation | translate }}
       </a>
     </div>
 
