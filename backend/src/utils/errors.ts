@@ -25,3 +25,17 @@ export class RestaurantIsNotWorkingError extends Error {
     this.name = "RestaurantIsNotWorkingError";
   }
 }
+
+export class PasswordIsNotSetError extends Error {
+  constructor() {
+      super("Password is not set error");
+      this.name = "PasswordIsNotSetError";
+    }
+}
+
+export class PasswordsDoNotMatchError extends Error {
+  constructor() {
+      super("Passwords do not match error");
+      this.name = "PasswordsDoNotMatchError";
+    }
+}
