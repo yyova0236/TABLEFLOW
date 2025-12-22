@@ -38,11 +38,13 @@ export class BookingRepo {
 
     if (!result) throw new Error("Booking was not created");
 
+    const booking = result.toObject();
+
     return {
-      ...result,
-      id: result._id.toString(),
-      tableId: result.tableId.toString(),
-      staffId: result.staffId?.toString(),
+      ...booking,
+      id: booking._id.toString(),
+      tableId: booking.tableId.toString(),
+      staffId: booking.staffId?.toString(),
     };
   }
 

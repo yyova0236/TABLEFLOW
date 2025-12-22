@@ -30,6 +30,7 @@ export class BookingService {
     if (!day) throw new Error("Invalid datetime");
 
     const openingHours = await this.repo.getOpeningHours(day);
+    console.log("openingHours: ", openingHours);
     if (!openingHours || openingHours.openTime === openingHours.closeTime)
       throw new Error("Restaurant is closed on this day");
 
