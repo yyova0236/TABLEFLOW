@@ -8,9 +8,12 @@ import {
 } from "./booking.types";
 import {dayMap, isTimeInRange} from "@/utils";
 import {MailerController} from "@/modules/mailer";
+import { RestaurantIsNotWorkingError } from "@/utils/errors";
+import { error } from "console";
 
 // TODO: optimisieren
 export class BookingService {
+  private bookingDuration = 1800000;
   private repo = new BookingRepo();
   private mailer = new MailerController();
 
@@ -30,12 +33,13 @@ export class BookingService {
     if (!day) throw new Error("Invalid datetime");
 
     const openingHours = await this.repo.getOpeningHours(day);
-    if (!openingHours || openingHours.openTime === openingHours.closeTime)
-      throw new Error("Restaurant is closed on this day");
+    if (!openingHours || openingHours.openTime === openingHours.closeTime) {
+      throw new RestaurantIsNotWorkingError;
+    }
 
     if (!isTimeInRange(start, openingHours.openTime, openingHours.closeTime) ||
       !isTimeInRange(end, openingHours.openTime, openingHours.closeTime)) {
-      throw new Error("Restaurant is closed on this time");
+      throw new RestaurantIsNotWorkingError;
     }
   }
 
@@ -46,30 +50,48 @@ export class BookingService {
   }
 
   async getAvailableBookings(params: GetBookingsRequestDTO): Promise<AvailabilityWindow[]> {
-    const startDate: Date = params.datetime ? new Date(params.datetime) : new Date();
+    const hasDatetime = !!params.datetime;
+
+    const start: Date = hasDatetime ? new Date(params.datetime!) : new Date();
+    const end = new Date(start.getTime() + this.bookingDuration);
+
+    await this.validateBookingTime(start, end);
+
     const tables: Table[] = await this.repo.getTables();
-    const bookings: Booking[] = await this.repo.getBookingsFrom(startDate);
+    const bookings: Booking[] = await this.repo.getBookingsFrom(start);
+
     const windows: AvailabilityWindow[] = [];
+    const limit = hasDatetime ? Infinity : 10;
 
     for (const table of tables) {
-      let current = new Date(startDate);
+      let current = new Date(start);
 
-      while (windows.length < 10) {
-        const isBusy = bookings.some(b => b.tableId === table.id && current >= b.start && current < b.end);
-        if (!isBusy) windows.push({...table, nextAvailable: current.toISOString()});
-        // 30 minutes
-        current = new Date(current.getTime() + 30 * 60 * 1000);
+      while (current < end && windows.length < limit) {
+        const isBusy = bookings.some(
+          b =>
+            b.tableId === table.id &&
+            current >= b.start &&
+            current < b.end
+        );
+
+        if (!isBusy) {
+          windows.push({
+            ...table,
+            nextAvailable: current.toISOString(),
+          });
+        }
+
+        current = new Date(current.getTime() + this.bookingDuration);
       }
     }
-
-    return windows.slice(0, 10);
+    return windows;
   }
 
   async createBooking(request: CreateBookingRequestDTO): Promise<CreateBookingResponseDTO> {
     // Date
     const start = new Date(request.datetime);
     if (isNaN(start.getTime())) throw new Error("Invalid datetime");
-    const end = new Date(start.getTime() + 30 * 60 * 1000);
+    const end = new Date(start.getTime() + this.bookingDuration);
 
     // Working hours
     await this.validateBookingTime(start, end);
