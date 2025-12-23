@@ -1,6 +1,6 @@
 <div class="flex max-w-[1200px] min-h-[calc(100vh-160px)] mx-auto gap-20 items-center">
 
-  <!-- Left -->
+  <!-- left -->
   <div class="py-8 w-2/5">
     <img 
       src="/images/restaurant.jpg" 
@@ -9,20 +9,20 @@
     />
   </div>
 
-  <!-- Right -->
+  <!-- right -->
   <div class="w-1/2">
     <section class="min-w-[420px] text-g600">
 
-      <h1 class="text-2xl font-semibold mb-1">Check your reservation details</h1>
+      <h1 class="text-2xl font-semibold mb-1">{{ 'RESERVATION.REVIEW_TITLE' | translate }}</h1>
       <p class="text-medium text-g500 font-regular mb-6">
-        Please review your booking information before confirming.
+        {{ 'RESERVATION.REVIEW_SUBTITLE' | translate }}
       </p>
 
-      <!-- Booking details -->
+      <!-- booking details -->
       <div class="mb-6">
         <div class="flex flex-col gap-4">
-            
-          <!-- Table -->
+             
+          <!-- table -->
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">table_restaurant</span>
             <div>
@@ -35,12 +35,12 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">chair_alt</span>
             <div>
-              <p class="text-sm text-g500">{{ 'RESERVATION.SEATS' | translate }}</p>
-              <p class="font-medium text-g600">{{ reservation?.seats }} {{ 'RESERVATION.GUESTS' | translate }}</p>
+              <p class="text-sm text-g500">{{ 'RESERVATION.GUESTS' | translate }}</p>
+              <p class="font-medium text-g600">{{ reservation?.guests }} {{ getGuestWord(reservation?.guests || 1) | translate }}</p>
             </div>
           </div>
 
-          <!-- Date -->
+          <!-- date -->
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">event</span>
             <div>
@@ -49,7 +49,7 @@
             </div>
           </div>
 
-          <!-- Time -->
+          <!-- time -->
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">schedule</span>
             <div>
@@ -58,7 +58,7 @@
             </div>
           </div>
 
-          <!-- Details -->
+          <!-- details -->
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">article</span>
             <div>
@@ -67,7 +67,7 @@
             </div>
           </div>
 
-          <!-- Email -->
+          <!-- email -->
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">email</span>
             <div>
@@ -79,7 +79,7 @@
         </div>
       </div>
 
-      <!-- Buttons -->
+      <!-- buttons -->
       <div class="flex gap-3">
         <button 
           (click)="goBack()"

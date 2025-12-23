@@ -82,6 +82,19 @@ export interface OpeningHoursResponse {
   openingHours: OpeningHours[];
 }
 
+export interface RestaurantInfo {
+  name: string;
+  description: string;
+  street: string;
+  houseNumber: string;
+  postalCode: string;
+  city: string;
+  country: string;
+  phone: string;
+  fax: string;
+  email: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -187,6 +200,12 @@ export class ReservationService {
   getOpeningHours(): Observable<OpeningHoursResponse> {
     return this.http.get<OpeningHoursResponse>(
       `${this.apiUrl}/restaurant/opening-hours`
+    );
+  }
+
+  getRestaurantInfo(): Observable<RestaurantInfo> {
+    return this.http.get<RestaurantInfo>(
+      `${this.apiUrl}/restaurant`
     );
   }
 }

@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ReservationService, AvailabilityWindow, Table, CreateBookingRequest } from '../../services/reservation.service';
+import { ToastService } from '../../shared/services/toast.service';
 
 @Component({
   selector: 'app-reservation',
@@ -49,7 +50,8 @@ export class ReservationComponent implements OnInit {
 
   constructor(
     private reservationService: ReservationService,
-    private router: Router
+    private router: Router,
+    private toastService: ToastService
   ) {}
 
   ngOnInit() {
@@ -331,9 +333,32 @@ export class ReservationComponent implements OnInit {
     return this.selectedTable?.id === table.id;
   }
 
+  isValidEmail(email: string): boolean {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+
   continue() {
+    // Validate name
+    if (!this.name || this.name.trim() === '') {
+      this.toastService.show('Please fill in your name', 'error');
+      return;
+    }
+
+    // validate email
+    if (!this.email || this.email.trim() === '') {
+      this.toastService.show('Please fill in your email', 'error');
+      return;
+    }
+
+    if (!this.isValidEmail(this.email)) {
+      this.toastService.show('Please enter a valid email address', 'error');
+      return;
+    }
+
+    // validate table selection
     if (!this.selectedTable) {
-      alert('Please select a table');
+      this.toastService.show('Please select a table', 'error');
       return;
     }
 
