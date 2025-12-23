@@ -22,6 +22,7 @@ import { MenuComponent } from './pages/menu/menu.component';
 import { ReviewComponent } from './pages/review/review.component';
 import { SuccessComponent } from './pages/success/success.component';
 import { CancelReservationComponent } from './pages/cancel-reservation/cancel-reservation.component';
+import { ToastComponent } from './shared/components/toast/toast.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { CancelReservationComponent } from './pages/cancel-reservation/cancel-re
     MatFormFieldModule,
     MatInputModule,
     MatRippleModule,
+    ToastComponent,
     TranslateModule.forRoot({
       defaultLanguage: 'en',
       loader: {

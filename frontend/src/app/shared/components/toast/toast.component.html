@@ -1,0 +1,21 @@
+<div 
+  *ngIf="toastService.isVisible"
+  [ngClass]="{
+    'bg-bg-success': toastService.type === 'success',
+    'bg-bg-error': toastService.type === 'error'
+  }"
+  class="fixed bottom-6 right-6 text-g600 px-6 py-4 rounded-lg flex items-center gap-3 shadow-lg z-50 animate-slide-in">
+  
+  <span 
+    [ngClass]="{
+      'text-accent-success': toastService.type === 'success',
+      'text-accent-error': toastService.type === 'error'
+    }"
+    class="material-icons-outlined">
+    {{ toastService.type === 'success' ? 'check_circle' : 'error' }}
+  </span>
+  
+  <span class="font-normal text-base">
+    {{ toastService.message }}
+  </span>
+</div>
