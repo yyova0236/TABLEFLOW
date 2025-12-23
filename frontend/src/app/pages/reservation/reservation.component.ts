@@ -54,6 +54,7 @@ export class ReservationComponent implements OnInit {
 
   ngOnInit() {
     this.initializeDateTime();
+    this.loadNearestTables();
   }
 
   getOpeningTimeForDate(dateStr: string): string {
@@ -355,5 +356,35 @@ export class ReservationComponent implements OnInit {
     });
 
     this.router.navigate(['/reservation/review']);
+  }
+
+  // load nearest 10 available windows
+  loadNearestTables() {
+    this.loading = true;
+    this.error = '';
+
+    this.reservationService.getAvailableBookings().subscribe({
+      next: (response) => {
+        // group by unique table
+        const uniqueTables = new Map<string, Table>();
+        response.bookings.forEach((slot: AvailabilityWindow) => {
+          if (slot.table.id && !uniqueTables.has(slot.table.id)) {
+            uniqueTables.set(slot.table.id, slot.table);
+          }
+        });
+
+        this.availableTables = Array.from(uniqueTables.values());
+        this.showTables = true;
+        this.loading = false;
+        if (this.availableTables.length === 0) {
+          this.error = 'No available tables right now';
+        }
+      },
+      error: () => {
+        this.loading = false;
+        this.availableTables = [];
+        this.showTables = false;
+      }
+    });
   }
 }
