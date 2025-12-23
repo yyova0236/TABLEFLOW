@@ -15,7 +15,7 @@ import { ReservationService, AvailabilityWindow, Table, CreateBookingRequest } f
 export class ReservationComponent implements OnInit {
   name: string = '';
   email: string = '';
-  guests: number = 0;
+  guests: number = 1;
   date: string = '';
   time: string = '';
   minDate: string = '';
@@ -315,8 +315,6 @@ export class ReservationComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error loading available tables:', err);
-        this.error = 'Error loading tables';
         this.loading = false;
         this.availableTables = [];
         this.showTables = false;

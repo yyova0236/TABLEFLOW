@@ -43,7 +43,7 @@ export class BookingController {
       return res.status(200).json({message: "Booking cancelled successfully"});
     } catch (err: any) {
       console.error(err);
-      if (err instanceof BookingNotFoundError) res.status(403).json({message: "Invalid booking code"});
+      if (err instanceof BookingNotFoundError) return res.status(403).json({message: "Invalid booking code"});
       return res.status(500).json({message: "Unexpected error"});
     }
   }

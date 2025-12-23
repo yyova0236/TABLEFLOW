@@ -56,7 +56,7 @@ export class BookingRepo {
   }
 
   async deleteBooking(bookingCode: string) : Promise<void> {
-    const result = BookingModel.findOneAndDelete({bookingCode});
-    if (!result) throw new BookingNotFoundError();
+    const result = await BookingModel.deleteOne({ bookingCode }).exec();
+    if (!result.deletedCount) throw new BookingNotFoundError();
   }
 }

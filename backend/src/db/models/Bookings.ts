@@ -27,4 +27,6 @@ bookingSchema.index({
   end: 1
 });
 
+bookingSchema.index({ bookingCode: 1 }, { unique: true });
+
 export const BookingModel = model<IBooking>("Booking", bookingSchema);
