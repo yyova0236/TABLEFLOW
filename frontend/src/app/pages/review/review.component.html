@@ -26,8 +26,8 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">table_restaurant</span>
             <div>
-              <p class="text-sm text-g500">Table</p>
-              <p class="font-medium text-g600">Table #{{ reservation?.tableNumber }}</p>
+              <p class="text-sm text-g500">{{ 'RESERVATION.TABLE_NUMBER' | translate }}</p>
+              <p class="font-medium text-g600">{{ 'RESERVATION.TABLE_NUMBER' | translate }}{{ reservation?.tableNumber }}</p>
             </div>
           </div>
 
@@ -35,8 +35,8 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">chair_alt</span>
             <div>
-              <p class="text-sm text-g500">Seats</p>
-              <p class="font-medium text-g600">{{ reservation?.seats }} guests</p>
+              <p class="text-sm text-g500">{{ 'RESERVATION.SEATS' | translate }}</p>
+              <p class="font-medium text-g600">{{ reservation?.seats }} {{ 'RESERVATION.GUESTS' | translate }}</p>
             </div>
           </div>
 
@@ -44,8 +44,8 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">event</span>
             <div>
-              <p class="text-sm text-g500">Date</p>
-              <p class="font-medium text-g600">{{ reservation?.date }}</p>
+              <p class="text-sm text-g500">{{ 'RESERVATION.DATE' | translate }}</p>
+              <p class="font-medium text-g600">{{ reservation?.date | date:'dd.MM.yyyy' }}</p>
             </div>
           </div>
 
@@ -53,7 +53,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">schedule</span>
             <div>
-              <p class="text-sm text-g500">Time</p>
+              <p class="text-sm text-g500">{{ 'RESERVATION.TIME' | translate }}</p>
               <p class="font-medium text-g600">{{ reservation?.time }}</p>
             </div>
           </div>
@@ -62,7 +62,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">article</span>
             <div>
-              <p class="text-sm text-g500">Details</p>
+              <p class="text-sm text-g500">{{ 'RESERVATION.DETAILS' | translate }}</p>
               <p class="font-medium text-g600">{{ reservation?.tableDetails }}</p>
             </div>
           </div>
@@ -71,7 +71,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">email</span>
             <div>
-              <p class="text-sm text-g500">Email</p>
+              <p class="text-sm text-g500">{{ 'RESERVATION.EMAIL' | translate }}</p>
               <p class="font-medium text-g600">{{ reservation?.email }}</p>
             </div>
           </div>

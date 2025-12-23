@@ -24,8 +24,9 @@
     "DATE": "Дата",
     "TIME": "Час",
     "AVAILABLE_TABLES_LIST": "Список доступних столиків",
-    "CHOOSE_TABLE": "Виберіть столик нижче",
-    "TABLE_NUMBER": "Стіл №",
+    "CHOOSE_TABLE": "Оберіть столик нижче",
+    "TABLE_NUMBER": "Стіл ",
+    "RESERVATION.DETAILS": "Деталі",
     "SEATS": "Місця",
     "FILL_DETAILS": "Заповніть дані, щоб побачити доступні столики",
     "SUBMIT": "Продовжити"

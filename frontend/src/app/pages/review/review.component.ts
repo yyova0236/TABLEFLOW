@@ -31,7 +31,7 @@ export class ReviewComponent implements OnInit {
   confirmBooking() {
     if (!this.reservation) return;
 
-    const guestName = this.reservation.email.split('@')[0];
+    const guestName = this.reservation.name || this.reservation.email.split('@')[0];
     
     // detailed logging
     console.log('== BOOKING DEBUG ==');
@@ -63,8 +63,10 @@ export class ReviewComponent implements OnInit {
         console.log('Booking created:', response);
         localStorage.setItem('bookingCode', response.bookingCode);
         localStorage.setItem('bookingEmail', this.reservation!.email);
+        localStorage.setItem('bookingName', this.reservation!.name);
         
         const bookingData = {
+          name: this.reservation!.name,
           email: this.reservation!.email,
           tableNumber: this.reservation!.tableNumber,
           date: this.reservation!.date,
