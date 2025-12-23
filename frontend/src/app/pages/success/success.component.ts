@@ -72,6 +72,6 @@ export class SuccessComponent implements OnInit {
 
   copyBookingCode() {
     navigator.clipboard.writeText(this.bookingCode);
-    this.toastService.show('Your booking code has been copied to the clipboard.', 'success');
+    this.toastService.show('Your booking code has been copied to the clipboard', 'success');
   }
 }
