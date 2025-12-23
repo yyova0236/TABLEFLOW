@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ToastService } from '../../shared/services/toast.service';
 
 interface BookingData {
   email: string;
@@ -25,9 +26,8 @@ export class SuccessComponent implements OnInit {
   time: string = '';
   guests: number = 0;
   tableDetails: string = '';
-  showToast: boolean = false;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private toastService: ToastService) {}
 
   ngOnInit() {
   this.bookingCode = localStorage.getItem('bookingCode') || '';
@@ -72,10 +72,6 @@ export class SuccessComponent implements OnInit {
 
   copyBookingCode() {
     navigator.clipboard.writeText(this.bookingCode);
-    this.showToast = true;
-  
-    setTimeout(() => {
-      this.showToast = false;
-    }, 6000);
+    this.toastService.show('Your booking code has been copied to the clipboard.', 'success');
   }
 }

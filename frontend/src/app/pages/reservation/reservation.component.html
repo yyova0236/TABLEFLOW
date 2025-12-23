@@ -9,6 +9,16 @@
           <p class="text-middle text-g500 font-regular mb-4">
             {{ t.subtitle | translate }}
           </p>
+
+          <div class="flex flex-col gap-1">
+            <label class="text-medium font-regular text-g600">{{ t.name | translate }}</label>
+            <input 
+              type="text" 
+              [placeholder]="t.enterName | translate"
+              [(ngModel)]="name"
+              (input)="checkDateAndTimeComplete()"
+              class="px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors">
+          </div>
           
           <div class="flex flex-col gap-1">
             <label class="text-medium font-regular text-g600">{{ t.email | translate }}</label>
@@ -16,7 +26,7 @@
               type="email" 
               [placeholder]="t.enterEmail | translate"
               [(ngModel)]="email"
-              (input)="checkFormComplete()"
+              (input)="checkDateAndTimeComplete()"
               class="px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors">
           </div>
 
@@ -26,7 +36,7 @@
               type="number" 
               placeholder="0"
               [(ngModel)]="guests"
-              (input)="checkFormComplete()"
+              (input)="checkDateAndTimeComplete()"
               class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors">
           </div>
 
@@ -36,20 +46,24 @@
               type="date"
               [(ngModel)]="date"
               [min]="minDate"
-              (change)="checkFormComplete()"
+              (change)="checkDateAndTimeComplete()"
               class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 transition-colors">
             </div>
 
           <div class="flex flex-col gap-1">
             <label class="text-medium font-regular text-g600">{{ t.time | translate }}</label>
+            <div *ngIf="isRestaurantClosed(date)" class="px-4 py-3 border border-red-400 rounded bg-red-50 text-red-600">
+              Restaurant is closed on this date. Please choose another date.
+            </div>
             <input 
+              *ngIf="!isRestaurantClosed(date)"
               type="time"
               [(ngModel)]="time"
               [min]="minTime"
               [max]="maxTime"
               lang="de-DE"
               step="1800"
-              (change)="checkFormComplete()"
+              (change)="checkDateAndTimeComplete()"
               class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 transition-colors">
           </div>
         </div>

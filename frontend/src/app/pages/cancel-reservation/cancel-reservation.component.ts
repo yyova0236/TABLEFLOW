@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { ToastService } from '../../shared/services/toast.service';
 
 @Component({
   selector: 'app-cancel-reservation',
@@ -9,9 +10,8 @@ import { Router } from '@angular/router';
 })
 export class CancelReservationComponent {
   bookingCode: string = '';
-  showToast: boolean = false;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private toastService: ToastService) {}
 
   goBack() {
     this.router.navigate(['/']);
@@ -19,14 +19,8 @@ export class CancelReservationComponent {
 
   cancelBooking() {
     if (!this.bookingCode) return;
-    console.log('Cancelling booking:', this.bookingCode);
     
     this.bookingCode = '';
-    this.showToast = true;
-    
-    setTimeout(() => {
-      this.showToast = false;
-      this.router.navigate(['/']);
-    }, 4000);
+    this.toastService.show('Your booking has been cancelled successfully.', 'success');
   }
 }

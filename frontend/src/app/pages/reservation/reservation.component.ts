@@ -13,12 +13,13 @@ import { ReservationService, AvailabilityWindow, Table, CreateBookingRequest } f
   imports: [CommonModule, FormsModule, TranslateModule]
 })
 export class ReservationComponent implements OnInit {
+  name: string = '';
   email: string = '';
   guests: number = 0;
   date: string = '';
   time: string = '';
   minDate: string = '';
-  minTime: string = '10:00';
+  minTime: string = '12:00';
   maxTime: string = '22:00';
   
   availableTables: Table[] = [];
@@ -31,6 +32,8 @@ export class ReservationComponent implements OnInit {
   t = {
     title: 'RESERVATION.TITLE',
     subtitle: 'RESERVATION.SUBTITLE',
+    name: 'RESERVATION.NAME',
+    enterName: 'RESERVATION.ENTER_NAME',
     email: 'RESERVATION.EMAIL',
     enterEmail: 'RESERVATION.ENTER_EMAIL',
     guests: 'RESERVATION.GUESTS',
@@ -53,12 +56,55 @@ export class ReservationComponent implements OnInit {
     this.initializeDateTime();
   }
 
+  getOpeningTimeForDate(dateStr: string): string {
+    const date = new Date(dateStr + 'T00:00:00');
+    const dayOfWeek = date.getDay();
+    
+    if (dayOfWeek === 0) {
+      return '00:00';
+    }
+    
+    if (dayOfWeek >= 1 && dayOfWeek <= 4) {
+      return '12:00';
+    }
+    if (dayOfWeek === 5 || dayOfWeek === 6) {
+      return '15:00';
+    }
+    
+    return '12:00';
+  }
+
+  getClosingTimeForDate(dateStr: string): string {
+    const date = new Date(dateStr + 'T00:00:00');
+    const dayOfWeek = date.getDay();
+    
+    if (dayOfWeek === 0) {
+      return '00:00';
+    }
+    
+    if (dayOfWeek >= 1 && dayOfWeek <= 4) {
+      return '22:00';
+    }
+    
+    if (dayOfWeek === 5 || dayOfWeek === 6) {
+      return '23:59';
+    }
+    
+    return '22:00';
+  }
+
+  isRestaurantClosed(dateStr: string): boolean {
+    const date = new Date(dateStr + 'T00:00:00');
+    const dayOfWeek = date.getDay();
+    return dayOfWeek === 0;
+  }
+
   initializeDateTime() {
     this.setMinDate();
     this.setDefaultDate();
     this.updateMinTime();
     this.setDefaultTime();
-  }
+}
 
   setMinDate() {
     const today = new Date();
@@ -66,46 +112,175 @@ export class ReservationComponent implements OnInit {
   }
 
   setDefaultDate() {
-    const today = new Date();
-    this.date = today.toISOString().split('T')[0];
+    const now = new Date();
+    const currentHours = now.getHours();
+    const currentMinutes = now.getMinutes();
+    let roundedMinutes = currentMinutes < 30 ? 30 : 0;
+    let roundedHours = currentMinutes < 30 ? currentHours : currentHours + 1;
+    let targetDate = new Date(now);
+    
+    if (roundedHours >= 24) {
+      targetDate.setDate(targetDate.getDate() + 1);
+      roundedHours = 0;
+    }
+    
+    targetDate.setHours(roundedHours, roundedMinutes, 0, 0);
+
+    for (let i = 0; i < 8; i++) {
+      const dateStr = targetDate.getFullYear() + '-' + 
+                      String(targetDate.getMonth() + 1).padStart(2, '0') + '-' + 
+                      String(targetDate.getDate()).padStart(2, '0');
+
+      const openTime = this.getOpeningTimeForDate(dateStr);
+      const closeTime = this.getClosingTimeForDate(dateStr);
+      
+      if (this.isRestaurantClosed(dateStr)) {
+        console.log('Restaurant closed, moving to next day');
+        targetDate.setDate(targetDate.getDate() + 1);
+        targetDate.setHours(0, 0, 0, 0);
+        continue;
+      }
+      
+      const [openHour, openMin] = openTime.split(':').map(Number);
+      const [closeHour, closeMin] = closeTime.split(':').map(Number);
+      const targetHours = targetDate.getHours();
+      const targetMinutes = targetDate.getMinutes();
+      const targetTimeInMinutes = targetHours * 60 + targetMinutes;
+      const openTimeInMinutes = openHour * 60 + openMin;
+      const closeTimeInMinutes = closeHour * 60 + closeMin;
+
+      if (targetTimeInMinutes >= openTimeInMinutes && targetTimeInMinutes < closeTimeInMinutes) {
+        this.date = dateStr;
+        return;
+      } else if (targetTimeInMinutes < openTimeInMinutes) {
+        this.date = dateStr;
+        return;
+      } else {
+        targetDate.setDate(targetDate.getDate() + 1);
+        targetDate.setHours(0, 0, 0, 0);
+        continue;
+      }
+    }
+    
+    const fallbackDate = now.getFullYear() + '-' + 
+                         String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                         String(now.getDate()).padStart(2, '0');
+    this.date = fallbackDate;
   }
 
   updateMinTime() {
-    // minimum time = current time
     const now = new Date();
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
+    const selectedDate = new Date(this.date + 'T00:00:00');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    selectedDate.setHours(0, 0, 0, 0);
     
-    let roundedMinutes = minutes < 30 ? 30 : 0;
-    let roundedHours = minutes < 30 ? hours : hours + 1;
+    const openTime = this.getOpeningTimeForDate(this.date);
+    const closeTime = this.getClosingTimeForDate(this.date);
     
-    if (roundedHours < 10) {
-      this.minTime = '10:00';
-    } 
-    else if (roundedHours >= 22) {
-      this.minTime = '10:00';
-      // time after 22:00 -> minimum date is tomorrow
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      this.minDate = tomorrow.toISOString().split('T')[0];
-      this.date = tomorrow.toISOString().split('T')[0];
+    // сheck if rest. closed on particular day
+    if (this.isRestaurantClosed(this.date)) {
+      let nextDate = new Date(selectedDate);
+      for (let i = 1; i <= 7; i++) {
+        nextDate.setDate(nextDate.getDate() + 1);
+        const nextDateStr = nextDate.toISOString().split('T')[0];
+        if (!this.isRestaurantClosed(nextDateStr)) {
+          this.minDate = nextDateStr;
+          this.date = nextDateStr;
+          this.minTime = this.getOpeningTimeForDate(nextDateStr);
+          this.maxTime = this.getClosingTimeForDate(nextDateStr);
+          return;
+        }
+      }
     }
-    else {
-      this.minTime = `${roundedHours.toString().padStart(2, '0')}:${roundedMinutes.toString().padStart(2, '0')}`;
+    
+    // сheck if date is today
+    if (selectedDate.getTime() === today.getTime()) {
+      const currentHours = now.getHours();
+      const currentMinutes = now.getMinutes();
+      
+      let roundedMinutes = currentMinutes < 30 ? 30 : 0;
+      let roundedHours = currentMinutes < 30 ? currentHours : currentHours + 1;
+      
+      const currentTime = `${roundedHours.toString().padStart(2, '0')}:${roundedMinutes.toString().padStart(2, '0')}`;
+      if (currentTime < openTime) {
+        this.minTime = openTime;
+      } else if (currentTime >= closeTime) {
+        let nextDate = new Date(selectedDate);
+        nextDate.setDate(nextDate.getDate() + 1);
+        const nextDateStr = nextDate.toISOString().split('T')[0];
+        
+        for (let i = 0; i < 7; i++) {
+          if (!this.isRestaurantClosed(nextDateStr)) {
+            this.date = nextDateStr;
+            this.minDate = nextDateStr;
+            this.minTime = this.getOpeningTimeForDate(nextDateStr);
+            this.maxTime = this.getClosingTimeForDate(nextDateStr);
+            return;
+          }
+          nextDate.setDate(nextDate.getDate() + 1);
+        }
+      } else {
+        this.minTime = currentTime;
+      }
+    } else {
+      this.minTime = openTime;
     }
+    
+    this.maxTime = closeTime;
   }
 
   setDefaultTime() {
-    // set time as minimum avail time
-    this.time = this.minTime;
+    const now = new Date();
+    const selectedDate = new Date(this.date + 'T00:00:00');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    selectedDate.setHours(0, 0, 0, 0);
+    
+    const openTime = this.getOpeningTimeForDate(this.date);
+    const closeTime = this.getClosingTimeForDate(this.date);
+    
+    if (selectedDate.getTime() === today.getTime()) {
+      const currentHours = now.getHours();
+      const currentMinutes = now.getMinutes();
+      
+      let roundedMinutes = currentMinutes < 30 ? 30 : 0;
+      let roundedHours = currentMinutes < 30 ? currentHours : currentHours + 1;
+      
+      const roundedTime = `${roundedHours.toString().padStart(2, '0')}:${roundedMinutes.toString().padStart(2, '0')}`;
+      
+      if (roundedTime >= closeTime) {
+        this.time = openTime;
+      } else if (roundedTime < openTime) {
+        this.time = openTime;
+      } else {
+        this.time = roundedTime;
+      }
+    } else {
+      this.time = openTime;
+    }
   }
 
-  checkFormComplete() {
-    if (this.email && this.guests > 0 && this.date && this.time) {
+  checkDateAndTimeComplete() {
+    if (this.date && this.time) {
       this.loadAvailableTables();
     } else {
       this.showTables = false;
     }
+  }
+
+  checkFormComplete() {
+    if (this.name && this.email && this.guests > 0 && this.date && this.time) {
+      this.loadAvailableTables();
+    } else {
+      this.showTables = false;
+    }
+  }
+
+  onDateChange() {
+    this.updateMinTime();
+    this.setDefaultTime();
+    this.checkFormComplete();
   }
 
   loadAvailableTables() {
@@ -170,6 +345,7 @@ export class ReservationComponent implements OnInit {
 
     // save reservation data
     this.reservationService.setReservation({
+      name: this.name,
       email: this.email,
       guests: this.guests,
       date: this.date,

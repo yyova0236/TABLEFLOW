@@ -16,6 +16,8 @@
   "RESERVATION": {
     "TITLE": "Book your table",
     "SUBTITLE": "Fill in the details below to reserve your table.",
+    "NAME": "Name",
+    "ENTER_NAME": "Enter your name",
     "EMAIL": "Email",
     "ENTER_EMAIL": "Enter email",
     "GUESTS": "Number of guests",
