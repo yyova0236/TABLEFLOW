@@ -25,7 +25,8 @@
     "TIME": "Time",
     "AVAILABLE_TABLES_LIST": "Available tables list",
     "CHOOSE_TABLE": "Choose the table below",
-    "TABLE_NUMBER": "Table #",
+    "TABLE_NUMBER": "Table ",
+    "RESERVATION.DETAILS": "Details",
     "SEATS": "Seats",
     "FILL_DETAILS": "Fill in the details to see available tables",
     "SUBMIT": "Continue"

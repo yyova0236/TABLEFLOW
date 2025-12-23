@@ -25,7 +25,8 @@
     "TIME": "Uhrzeit",
     "AVAILABLE_TABLES_LIST": "Liste der verfügbaren Tische",
     "CHOOSE_TABLE": "Wählen Sie unten den Tisch aus",
-    "TABLE_NUMBER": "Tisch Nr.",
+    "TABLE_NUMBER": "Tisch ",
+    "RESERVATION.DETAILS": "Details",
     "SEATS": "Sitze",
     "FILL_DETAILS": "Füllen Sie die Angaben aus, um verfügbare Tische zu sehen",
     "SUBMIT": "Weiter"

@@ -13,7 +13,7 @@
       </div>
 
       <!-- Title -->
-      <h1 class="text-2xl font-semibold mb-2 text-center">Your table is booked!</h1>
+      <h1 class="text-2xl font-semibold mb-2 text-center">{{ name }}, your table is booked!</h1>
       <p class="text-medium text-g500 font-regular mb-6 text-center">
         We've sent a confirmation email with your booking code to: 
         <span class="font-medium text-g600">{{ email }}</span>. 
@@ -68,7 +68,7 @@
             <span class="material-icons-outlined text-2xl text-g600">event</span>
             <div>
               <p class="text-sm text-g500">Date</p>
-              <p class="font-medium text-g600">{{ date }}</p>
+              <p class="font-medium text-g600">{{ date | date:'dd.MM.yyyy' }}</p>
             </div>
           </div>
 

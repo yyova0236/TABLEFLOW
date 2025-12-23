@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ToastService } from '../../shared/services/toast.service';
 
 interface BookingData {
+  name?: string;
   email: string;
   tableNumber: number;
   date: string;
@@ -19,6 +20,7 @@ interface BookingData {
   styleUrls: ['./success.component.css']
 })
 export class SuccessComponent implements OnInit {
+  name: string = '';
   bookingCode: string = '';
   email: string = '';
   tableNumber: number = 0;
@@ -32,6 +34,7 @@ export class SuccessComponent implements OnInit {
   ngOnInit() {
   this.bookingCode = localStorage.getItem('bookingCode') || '';
   this.email = localStorage.getItem('bookingEmail') || '';
+  this.name = localStorage.getItem('bookingName') || '';
 
   const lastBookingStr = localStorage.getItem('lastBooking');
   console.log('Retrieved lastBooking:', lastBookingStr);
@@ -50,6 +53,9 @@ export class SuccessComponent implements OnInit {
       
       console.log('tableDetails:', this.tableDetails);
       
+      if (!this.name && bookingData.name) {
+        this.name = bookingData.name;
+      }
       if (bookingData.bookingCode) {
         this.bookingCode = bookingData.bookingCode;
       }
