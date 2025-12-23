@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ReservationService, ReservationData } from '../../services/reservation.service';
+import { ToastService } from '../../shared/services/toast.service';
 
 @Component({
   selector: 'app-review',
@@ -13,7 +14,8 @@ export class ReviewComponent implements OnInit {
 
   constructor(
     private reservationService: ReservationService,
-    private router: Router
+    private router: Router,
+    private toastService: ToastService
   ) {}
 
   ngOnInit() {
@@ -28,17 +30,42 @@ export class ReviewComponent implements OnInit {
     this.router.navigate(['/reservation']);
   }
 
+  getGuestWord(count: number): string {
+    const lastDigit = count % 10;
+    const lastTwoDigits = count % 100;
+    
+    // 11-14
+    if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+      return 'RESERVATION.GUEST_MANY';
+    }
+    
+    // 1
+    if (lastDigit === 1) {
+      return 'RESERVATION.GUEST_SINGULAR';
+    }
+    
+    // 2 3 4
+    if (lastDigit >= 2 && lastDigit <= 4) {
+      return 'RESERVATION.GUEST_FEW';
+    }
+    return 'RESERVATION.GUEST_MANY';
+  }
+
   confirmBooking() {
     if (!this.reservation) return;
 
-    const guestName = this.reservation.name || this.reservation.email.split('@')[0];
-    
-    // detailed logging
-    console.log('== BOOKING DEBUG ==');
-    console.log('Original date:', this.reservation.date);
-    console.log('Original time:', this.reservation.time);
-    console.log('Combined string:', `${this.reservation.date}T${this.reservation.time}:00`);
-    
+    // validate name and email
+    if (!this.reservation.name || this.reservation.name.trim() === '') {
+      this.toastService.show('Please fill in your name', 'error');
+      return;
+    }
+
+    if (!this.reservation.email || this.reservation.email.trim() === '') {
+      this.toastService.show('Please fill in your email', 'error');
+      return;
+    }
+
+    const guestName = this.reservation.name || this.reservation.email.split('@')[0];    
     const datetimeObj = new Date(`${this.reservation.date}T${this.reservation.time}:00`);
     console.log('Date object:', datetimeObj);
     console.log('Date object valid?', !isNaN(datetimeObj.getTime()));

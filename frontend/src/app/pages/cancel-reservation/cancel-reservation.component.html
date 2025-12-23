@@ -13,20 +13,20 @@
       </div>
 
       <!-- Title -->
-      <h1 class="text-2xl font-semibold mb-2 text-center">Cancel your reservation</h1>
+      <h1 class="text-2xl font-semibold mb-2 text-center">{{ 'RESERVATION.CANCEL_TITLE' | translate }}</h1>
       <p class="text-medium text-g500 font-regular mb-6 text-center">
-        We're sorry to see you go. Please enter your booking code below to cancel your reservation.
+        {{ 'RESERVATION.CANCEL_SUBTITLE' | translate }}
       </p>
 
       <!-- Booking Code Input -->
       <div class="mb-6 flex flex-col gap-1">
         <label class="text-medium font-regular text-g600">
-          Booking code
+          {{ 'RESERVATION.BOOKING_CODE' | translate }}
         </label>
         <input 
           type="text"
           [(ngModel)]="bookingCode"
-          placeholder="abc123"
+          [placeholder]="'RESERVATION.BOOKING_CODE_PLACEHOLDER' | translate"
           class="w-full px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors uppercase"
         />
       </div>
@@ -37,20 +37,20 @@
           (click)="goBack()"
           class="flex-1 bg-g100 text-g600 py-3 font-regular rounded hover:bg-hover transition-colors"
           matRipple>
-          Back
+          {{ 'RESERVATION.BACK_BTN' | translate }}
         </button>
         <button 
           (click)="cancelBooking()"
           [disabled]="!bookingCode"
           class="flex-1 bg-[#DD0000] text-white py-3 font-regular rounded hover:bg-[#BB0000] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           matRipple>
-          Cancel booking
+          {{ 'RESERVATION.CANCEL_BOOKING_BTN' | translate }}
         </button>
       </div>
 
       <!-- Help Section -->
       <div class="text-center text-sm text-g500">
-        Need help? Contact us at 
+        {{ 'RESERVATION.NEED_HELP' | translate }} 
         <a href="mailto:support@tableflow.com" class="text-g600 font-medium hover:underline">
           support&#64;tableflow.com
         </a>
