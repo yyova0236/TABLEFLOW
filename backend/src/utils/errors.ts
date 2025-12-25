@@ -5,12 +5,7 @@ export class UserDoesNotExistError extends Error {
   }
 }
 
-export class PasswordAlreadyExistsError extends Error {
-  constructor() {
-    super("Password already exists");
-    this.name = "PasswordAlreadyExistsError";
-  }
-}
+// =============================== BOOKING ===============================
 
 export class BookingNotFoundError extends Error {
   constructor() {
@@ -19,10 +14,21 @@ export class BookingNotFoundError extends Error {
   }
 }
 
+// ============================= RESTAURANT ==============================
+
 export class RestaurantIsNotWorkingError extends Error {
   constructor() {
     super("Restarant is not working");
     this.name = "RestaurantIsNotWorkingError";
+  }
+}
+
+// ============================== PASSWORD ===============================
+
+export class PasswordAlreadyExistsError extends Error {
+  constructor() {
+    super("Password already exists");
+    this.name = "PasswordAlreadyExistsError";
   }
 }
 
@@ -38,4 +44,27 @@ export class PasswordsDoNotMatchError extends Error {
       super("Passwords do not match error");
       this.name = "PasswordsDoNotMatchError";
     }
+}
+
+// =============================== WAITER ================================
+
+export class AlreadyWorkingError extends Error {
+  constructor() {
+    super("Waiter is already working");
+    this.name = "AlreadyWorkingError";
+  }
+}
+
+export class AlreadyFinishedWorkingError extends Error {
+  constructor() {
+    super("Waiter has already finished the shift");
+    this.name = "AlreadyFinishedWorkingError";
+  }
+}
+
+export class HasOpenTablesError extends Error {
+  constructor() {
+    super("Waiter still has open tables");
+    this.name = "HasOpenedTablesError";
+  }
 }
