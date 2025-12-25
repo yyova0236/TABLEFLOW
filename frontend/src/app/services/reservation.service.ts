@@ -124,7 +124,7 @@ export class ReservationService {
       params = params.set('datetime', datetime);
     }
     return this.http.get<any>(
-      `${this.apiUrl}/guest/bookings`,
+      `${this.apiUrl}/guest/bookings/available`,
       { params }
     ).pipe(
       (source) => new Observable(observer => {
