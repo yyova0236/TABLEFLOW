@@ -1,3 +1,3 @@
-import menuRouter from "@/modules/menu/menu.routes";
+import menuRouter from "./menu.routes";
 
 export { menuRouter };
