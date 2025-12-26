@@ -48,7 +48,7 @@ export class BookingRepo {
   }
 
   async getBookingsFrom(date: Date): Promise<BookingDTO[]> {
-    const result = await BookingModel.find({reservation_end_time: { $gt: date }}).lean().exec();
+    const result = await BookingModel.find({end: { $gte: date }}).lean().exec();
     return result.map(r => ({
       ...r,
       id: r._id.toString(),
