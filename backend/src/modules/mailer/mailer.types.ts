@@ -10,7 +10,8 @@ export interface SendBookingConfirmation {
   personEmail: string;
   bookingCode: string;
   tableName: string;
-  start: Date;
-  end: Date;
+  start: string;
+  end: string;
   numberOfGuests: number;
+  url: string;
 }

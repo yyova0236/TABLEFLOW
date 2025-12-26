@@ -33,6 +33,12 @@ export class BookingRepo {
     return result.map(r => this.normalizeBooking(r));
   }
 
+  async getBookingByCode(bookingCode: string): Promise<Booking> {
+    const result = await BookingModel.findOne({bookingCode}).exec();
+    if (!result) throw new BookingNotFoundError();
+    return this.normalizeBooking(result);
+  }
+
   async getTables(): Promise<TableDTO[]> {
     const result = await TableModel.find().lean().exec();
     return result.map(r => ({
