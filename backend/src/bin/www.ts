@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/// <reference path="../types/express.d.ts" />
 
 import debugLib from 'debug';
 import http from 'http';

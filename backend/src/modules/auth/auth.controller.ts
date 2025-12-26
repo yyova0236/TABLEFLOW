@@ -106,7 +106,7 @@ export default class AuthController {
   }
 
   async changePassword(req: Request, res: Response): Promise<Response> {
-    try { 
+    try {
       const id = req.user?.id;
       if (!id) return res.status(401).json({message: "User is not authorized"});
       const {currentPassword, newPassword} = req.body;
