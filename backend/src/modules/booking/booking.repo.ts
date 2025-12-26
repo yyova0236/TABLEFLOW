@@ -1,11 +1,38 @@
-import {Booking as BookingDTO, DayOfWeek, Table as TableDTO} from "@/types";
-import {TableModel, BookingModel, OpeningHours, OpeningHoursModel} from "@/db";
+import {Booking, Booking as BookingDTO, DayOfWeek, Table as TableDTO} from "@/types";
+import {TableModel, BookingModel, OpeningHours, OpeningHoursModel, IBooking} from "@/db";
 import {BookingStatus} from "@/db/enums";
 import {CreateBookingPayload} from "./booking.types";
 import {Types} from "mongoose";
 import { BookingNotFoundError } from "@/utils/errors";
 
 export class BookingRepo {
+
+  private normalizeBooking(booking: IBooking): Booking {
+    return {
+          id: booking._id.toString(),
+          tableId: booking.tableId.toString(),
+          staffId: booking.staffId? booking.staffId.toString(): undefined,
+          bookingCode: booking.bookingCode, 
+          guestName: booking.guestName,
+          guestCount: booking.guestCount,
+          guestEmail: booking.guestEmail,
+          start: booking.start,
+          end: booking.end,
+          status: booking.status,
+          createdAt: booking.createdAt
+        }
+  }
+
+  async getAll(): Promise<Booking[]> {
+    const result = await BookingModel.find().exec();
+    return result.map(r => this.normalizeBooking(r));
+  }
+
+  async getAllForStatus(status: BookingStatus): Promise<Booking[]> {
+    const result = await BookingModel.find({status}).exec();
+    return result.map(r => this.normalizeBooking(r));
+  }
+
   async getTables(): Promise<TableDTO[]> {
     const result = await TableModel.find().lean().exec();
     return result.map(r => ({

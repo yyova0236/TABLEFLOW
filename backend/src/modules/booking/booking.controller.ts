@@ -3,9 +3,11 @@ import {BookingService} from "./booking.service";
 import {AvailabilityWindow, CreateBookingRequestDTO} from "./booking.types";
 import {validateCreateBookingRequest} from "@/utils/validation";
 import { BookingNotFoundError, RestaurantIsNotWorkingError } from '@/utils/errors';
+import { BookingStatus } from '@/db/enums';
 
 export class BookingController {
   private service = new BookingService();
+  private allowedBookingStatuses = Object.values(BookingStatus);
 
   async getAvailableBookings(req: Request, res: Response) {
     try {
@@ -45,6 +47,18 @@ export class BookingController {
       console.error(err);
       if (err instanceof BookingNotFoundError) return res.status(403).json({message: "Invalid booking code"});
       return res.status(500).json({message: "Unexpected error"});
+    }
+  }
+
+  async getAll(req: Request, res: Response): Promise<Response> {
+    try {
+      const status = req.query.status as BookingStatus | undefined;
+      if (status && !this.allowedBookingStatuses.includes(status)) return res.status(400).json({message: "Unknown status"})
+      const bookings = await this.service.getAll(status);
+      return res.status(200).json({data: bookings});
+    } catch (err: any) {
+      console.error(err);
+      return res.status(500).json({message: err instanceof Error? err.message: "Unexpected error"});
     }
   }
 }
