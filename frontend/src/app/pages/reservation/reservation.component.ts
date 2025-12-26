@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { ReservationService, AvailabilityWindow, Table, CreateBookingRequest } from '../../services/reservation.service';
+import { ReservationService, AvailabilityWindow, Table } from '../../services/reservation.service';
 import { ToastService } from '../../shared/services/toast.service';
 
 @Component({

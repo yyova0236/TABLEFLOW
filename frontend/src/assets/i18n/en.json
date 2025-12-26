@@ -3,10 +3,9 @@
     "HOME": "Home",
     "MENU": "Menu",
     "RESERVATION": "Reservation",
-    "REVIEWS": "Reviews"
+    "CONTACTS": "Contacts"
   },
   "FOOTER": {
-    "COPYRIGHT": "© Tableflow 2026",
     "CANCEL_RESERVATION": "Cancel reservation"
   },
   "HOME": {

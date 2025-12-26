@@ -24,7 +24,8 @@ export class NavbarComponent {
   t = {
     home: 'NAV.HOME',
     menu: 'NAV.MENU',
-    reservation: 'NAV.RESERVATION'
+    reservation: 'NAV.RESERVATION',
+    contacts: 'NAV.CONTACTS'
   };
 
   constructor(
