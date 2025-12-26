@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Cancellation</title>
+  <style>
+    body {
+      margin:0;
+      padding:0;
+      background-color:#f4f4f6;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color:#333333;
+    }
+    a { color:#ffffff; text-decoration:none; }
+    .container {
+      max-width:600px;
+      margin:0 auto;
+      background:#ffffff;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 4px 16px rgba(0,0,0,0.1);
+    }
+    .header {
+      padding:24px 32px;
+      border-bottom:1px solid #ececec;
+      text-align:center;
+      font-weight:700;
+      font-size:22px;
+      letter-spacing:1px;
+      color:#2b2b2b;
+    }
+    .hero {
+      padding:32px;
+      text-align:center;
+    }
+    .hero h1 {
+      margin:0 0 16px 0;
+      font-size:26px;
+      font-weight:700;
+      color:#d9534f; /* красный акцент */
+    }
+    .hero p {
+      font-size:16px;
+      line-height:1.6;
+      margin:0;
+      color:#555555;
+    }
+    .details { padding:0 32px 32px; }
+    .card {
+      background:#fff5f5; /* светло-красный фон */
+      border-radius:8px;
+      padding:24px;
+      margin-top:16px;
+      border:1px solid #d9534f;
+    }
+    .card p.label {
+      font-size:12px;
+      color:#d9534f;
+      margin:0 0 6px 0;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+    }
+    .card .value {
+      font-size:16px;
+      font-weight:600;
+      background:#ffffff;
+      border:1px dashed #dcdcdc;
+      border-radius:6px;
+      padding:10px 14px;
+      display:inline-block;
+      margin-bottom:8px;
+    }
+    .card .hblock {
+      font-size:16px;
+      font-weight:600;
+      background:#ffffff;
+      border:1px solid #dcdcdc;
+      border-radius:6px;
+      padding:10px 14px;
+      display:flex;
+      flex-direction: row;
+      justify-content: space-between;
+      margin-bottom:8px;
+    }
+    .card p.info {
+      font-size:14px;
+      margin:6px 0;
+      color:#555555;
+    }
+    .cta {
+      padding:0 32px 40px;
+      text-align:center;
+    }
+    .cta p {
+      font-size:16px;
+      margin-bottom:16px;
+      color:#555555;
+    }
+    .cta a.button {
+      display:inline-block;
+      padding:14px 28px;
+      background:#d9534f; /* красная кнопка */
+      border-radius:6px;
+      font-weight:600;
+      font-size:16px;
+      transition: background 0.3s;
+    }
+    .cta a.button:hover {
+      background:#c9302c;
+    }
+    .footer {
+      padding:24px 32px;
+      background:#2b2b2b;
+      color:#ffffff;
+      font-size:12px;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center" style="padding:40px 16px;">
+
+        <table class="container" width="100%" cellpadding="0" cellspacing="0">
+
+          <!-- Header -->
+          <tr>
+            <td class="header">TABLEFLOW</td>
+          </tr>
+
+          <!-- Hero -->
+          <tr>
+            <td class="hero">
+              <h1>Booking Cancelled</h1>
+              <p>Hi {{personName}},<br>Your reservation has been successfully cancelled. We hope to see you next time.</p>
+            </td>
+          </tr>
+
+          <!-- Booking Details -->
+          <tr>
+            <td class="details">
+              <div class="card">
+                <p class="label">Booking code</p>
+                <div class="value">{{bookingCode}}</div>
+
+                <p class="label">Table</p>
+                <p class="info">{{tableName}}</p>
+
+                <div class="hblock">
+                  <div style="text-align:center;">
+                    <p class="label">Starts at:</p>
+                    <p class="info">{{start}}</p>
+                  </div>
+                  <div style="text-align:center;">
+                    <p class="label">Ends at:</p>
+                    <p class="info">{{end}}</p>
+                  </div>
+                </div>
+
+                <p class="label">Number of guests</p>
+                <p class="info">{{numberOfGuests}}</p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td class="cta">
+              <p>If you want to book again, you can use the link below:</p>
+              <a href="{{url}}/reservation" class="button">Book a Table</a>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="footer">
+              © Tableflow 2026<br>We hope to see you soon!
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

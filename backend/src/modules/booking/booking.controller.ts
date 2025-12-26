@@ -27,7 +27,9 @@ export class BookingController {
       const request = req.body as CreateBookingRequestDTO;
       const error = validateCreateBookingRequest(request);
       if (error) return res.status(400).json({error});
-      const result = await this.service.createBooking(request);
+      // TODO: change to data from front
+      const locale = req.headers['accept-language']?.split(',')[0] || 'en-US';
+      const result = await this.service.createBooking(request, locale);
       return res.status(201).json(result);
     } catch (err: any) {
       console.error(err);
@@ -41,7 +43,9 @@ export class BookingController {
     try {
       const {code} = req.params;
       if (!code) return res.status(400).json({message: "booking code is needed to cancel reservation"});
-      await this.service.cancelBooking(code);
+      // TODO: change to data from front
+      const locale = req.headers['accept-language']?.split(',')[0] || 'en-US';
+      await this.service.cancelBooking(code, locale);
       return res.status(200).json({message: "Booking cancelled successfully"});
     } catch (err: any) {
       console.error(err);

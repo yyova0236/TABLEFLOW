@@ -6,11 +6,23 @@ import {
   CreateBookingResponseDTO,
   GetBookingsRequestDTO
 } from "./booking.types";
-import {dayMap, isTimeInRange} from "@/utils";
+import {dayMap, getClientAddress, isTimeInRange} from "@/utils";
 import {MailerController} from "@/modules/mailer";
-import { RestaurantIsNotWorkingError } from "@/utils/errors";
+import { BookingNotFoundError, RestaurantIsNotWorkingError } from "@/utils/errors";
 import { error } from "console";
 import { BookingStatus } from "@/db/enums";
+
+function formatDate(date: Date, locale: string, timeZone: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'long', // January, Februar...
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    timeZone,
+  }).format(date);
+}
 
 // TODO: optimisieren
 export class BookingService {
@@ -93,7 +105,7 @@ export class BookingService {
     return windows;
   }
 
-  async createBooking(request: CreateBookingRequestDTO): Promise<CreateBookingResponseDTO> {
+  async createBooking(request: CreateBookingRequestDTO, locale: string): Promise<CreateBookingResponseDTO> {
     // Date
     const start = new Date(request.datetime);
     if (isNaN(start.getTime())) throw new Error("Invalid datetime");
@@ -118,14 +130,17 @@ export class BookingService {
       bookingCode,
     });
 
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; 
+
     await this.mailer.sendBookingConfirmationEmail({
       personName: request.mainGuestName,
       personEmail: request.mainGuestEmail,
       numberOfGuests: request.numberOfGuests,
       tableName: table.name,
       bookingCode,
-      start,
-      end,
+      start: formatDate(start, locale, timeZone),
+      end: formatDate(end, locale, timeZone),
+      url: getClientAddress()
     })
 
     return {
@@ -135,7 +150,23 @@ export class BookingService {
     };
   }
 
-  async cancelBooking(bookingCode: string): Promise<void> {
+  async cancelBooking(bookingCode: string, locale: string): Promise<void> {
+    const booking = await this.repo.getBookingByCode(bookingCode);
+    const table = await this.repo.getTableById(booking.tableId);
+    if (!table) throw new Error("Booking contains invalid data");
     await this.repo.deleteBooking(bookingCode);
+
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; 
+
+    await this.mailer.sendCancelConfirmationEmail({
+      personName: booking.guestName,
+      personEmail: booking.guestEmail,
+      numberOfGuests: booking.guestCount,
+      tableName: table.name,
+      bookingCode,
+      start: formatDate(booking.start, locale, timeZone),
+      end: formatDate(booking.end, locale, timeZone),
+      url: getClientAddress()
+    })
   }
 }
