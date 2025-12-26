@@ -1,3 +1,5 @@
+/// <reference path="./types/express.d.ts" />
+
 import express from "express";
 import logger from "morgan";
 import path from "path";
