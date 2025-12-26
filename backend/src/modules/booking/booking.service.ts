@@ -89,7 +89,7 @@ export class BookingService {
           b =>
             b.tableId === table.id &&
             current >= b.start &&
-            current < b.end
+            current <= b.end
         );
 
         if (!isBusy) {
