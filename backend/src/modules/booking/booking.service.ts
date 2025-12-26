@@ -10,6 +10,7 @@ import {dayMap, isTimeInRange} from "@/utils";
 import {MailerController} from "@/modules/mailer";
 import { RestaurantIsNotWorkingError } from "@/utils/errors";
 import { error } from "console";
+import { BookingStatus } from "@/db/enums";
 
 // TODO: optimisieren
 export class BookingService {
@@ -47,6 +48,11 @@ export class BookingService {
     if (!table) throw new Error("Table not found");
     if (guests > table.seats)
       throw new Error(`Number of guests exceeds table capacity. This table can accommodate only ${table.seats} people.`);
+  }
+
+  async getAll(status: BookingStatus | undefined): Promise<Booking[]> {
+    if (status) return await this.repo.getAllForStatus(status);
+    else return await this.repo.getAll();
   }
 
   async getAvailableBookings(params: GetBookingsRequestDTO): Promise<AvailabilityWindow[]> {
