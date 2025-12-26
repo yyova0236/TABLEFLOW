@@ -3,10 +3,9 @@
     "HOME": "Startseite",
     "MENU": "Menü",
     "RESERVATION": "Reservierung",
-    "REVIEWS": "Bewertungen"
+    "CONTACTS": "Kontakte"
   },
   "FOOTER": {
-    "COPYRIGHT": "© Tableflow 2026",
     "CANCEL_RESERVATION": "Reservierung stornieren"
   },
   "HOME": {

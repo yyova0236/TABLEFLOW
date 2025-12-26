@@ -3,10 +3,9 @@
     "HOME": "Головна",
     "MENU": "Меню",
     "RESERVATION": "Бронювання",
-    "REVIEWS": "Відгуки"
+    "CONTACTS": "Контакти"
   },
   "FOOTER": {
-    "COPYRIGHT": "© Tableflow 2026",
     "CANCEL_RESERVATION": "Скасувати бронювання"
   },
   "HOME": {
