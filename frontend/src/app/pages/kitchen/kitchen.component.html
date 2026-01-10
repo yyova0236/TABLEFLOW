@@ -1,0 +1,22 @@
+<!-- loading -->
+  <div *ngIf="isLoading" class="loading">
+    <p class="text-g500 text-xl">Loading orders...</p>
+  </div>
+
+<!-- order list -->
+ <div *ngIf="!isLoading">
+    
+    <!-- orders -->
+    <ul class="order_list">
+
+        <!-- order loop -->
+        @for (order of orders; track order) {
+            <li>
+                <div class="dish">{{ order.dishName }}</div>
+                <div class="quantity">{{ order.quantity }}</div>
+                <div class="status">{{ order.status }}</div>
+            </li>
+        }
+    </ul>
+
+ </div>
