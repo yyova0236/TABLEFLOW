@@ -16,6 +16,7 @@ export interface OrderDataUsed {
   id: string;
   dishName: string;
   quantity: number;
+  table: string;
   status: string;
 }
 
@@ -35,5 +36,10 @@ export class OrdersService {
   // Returns Name of given orders Dish
   getDishNameService(orderId : string): Observable<{ name : string }> {
     return this.http.get<{ name : string }>(`${this.baseUrl}/orders/${orderId}`);
+  }
+
+  // Returns Table of given order
+  getOrderTableService(orderId : string): Observable<{ table : string}> {
+    return this.http.get<{ table : string }>(`${this.baseUrl}/orderTable/${orderId}`);
   }
 }
