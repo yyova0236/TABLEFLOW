@@ -1,0 +1,25 @@
+<!-- loading -->
+  <div *ngIf="isLoading" class="loading">
+    <p class="text-g500 text-xl">{{ t.loading | translate }}</p>
+  </div>
+
+<!-- background -->
+ <div *ngIf="!isLoading" class="background">
+  <div class="dim">
+    
+    <!-- header -->
+    <div class="header">{{ t.orders | translate }}</div>
+
+      <!-- orders list -->
+      <ul class="order_List">
+        <!-- order loop -->
+        @for (order of orders; track order.id) {
+          <li class="order">
+            <div class="tables">{{ order.table }}</div>
+            <div class="quantity">{{ order.quantity }}</div>
+            <div class="dish">{{ order.dishName }}</div>
+          </li>
+        }
+    </ul>
+  </div>
+ </div>

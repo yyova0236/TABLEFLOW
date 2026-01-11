@@ -5,6 +5,7 @@ import { MenuComponent } from './pages/menu/menu.component';
 import { ReservationComponent } from './pages/reservation/reservation.component';
 import { ContactsComponent } from './pages/contacts/contacts.component';
 import { CancelReservationComponent } from './pages/cancel-reservation/cancel-reservation.component';
+import { KitchenComponent } from './pages/kitchen/kitchen.component';
 
 import { ReviewComponent } from './pages/review/review.component';
 import { SuccessComponent } from './pages/success/success.component';
@@ -22,7 +23,8 @@ const routes: Routes = [
     ]
   },
   { path: 'contacts', component: ContactsComponent },
-  { path: 'cancel-reservation', component: CancelReservationComponent }
+  { path: 'cancel-reservation', component: CancelReservationComponent },
+  { path: 'kitchen', component: KitchenComponent }
 ];
 
 @NgModule({
