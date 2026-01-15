@@ -22,8 +22,9 @@ import { MenuComponent } from './pages/guest/menu/menu.component';
 import { ReviewComponent } from './pages/guest/review/review.component';
 import { SuccessComponent } from './pages/guest/success/success.component';
 import { CancelReservationComponent } from './pages/guest/cancel-reservation/cancel-reservation.component';
-import { ToastComponent } from './shared/components/toast/toast.component';
 import { ContactsComponent } from './pages/guest/contacts/contacts.component';
+import { ToastComponent } from './shared/components/toast/toast.component';
+import { KitchenComponent } from './pages/kitchen/kitchen.component';
 import { LoginComponent } from './auth/login/login.component';
 
 @NgModule({
@@ -37,6 +38,7 @@ import { LoginComponent } from './auth/login/login.component';
     SuccessComponent,
     CancelReservationComponent,
     ContactsComponent,
+    KitchenComponent,
     LoginComponent
   ],
   imports: [

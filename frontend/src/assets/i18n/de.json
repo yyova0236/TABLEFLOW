@@ -42,5 +42,9 @@
     "SEATS": "Sitze",
     "FILL_DETAILS": "Füllen Sie die Angaben aus, um verfügbare Tische zu sehen",
     "SUBMIT": "Weiter"
+  },
+  "KITCHEN": {
+    "ORDERS": "Bestellungen",
+    "LOADING": "Bestellungen werden geladen..."
   }
 }
