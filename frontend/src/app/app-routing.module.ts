@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './auth/login/login.component';
 import { RoleGuard } from './guards/role.guard';
 
-// Guest components
+// guest components
 import { HomeComponent } from './pages/guest/home/home.component';
 import { MenuComponent } from './pages/guest/menu/menu.component';
 import { ReservationComponent } from './pages/guest/reservation/reservation.component';
@@ -11,15 +11,13 @@ import { ContactsComponent } from './pages/guest/contacts/contacts.component';
 import { CancelReservationComponent } from './pages/guest/cancel-reservation/cancel-reservation.component';
 import { ReviewComponent } from './pages/guest/review/review.component';
 import { SuccessComponent } from './pages/guest/success/success.component';
-
-// Staff components
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/guest/home', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   
-  // Guest routes (БЕЗ захисту - доступні для всіх)
+  // guest routes
   { 
     path: 'guest',
     children: [
@@ -38,14 +36,14 @@ const routes: Routes = [
     ]
   },
 
-  // Legacy routes (для сумісності)
+  // legacy routes
   { path: 'home', redirectTo: '/guest/home', pathMatch: 'full' },
   { path: 'menu', redirectTo: '/guest/menu', pathMatch: 'full' },
   { path: 'reservation', redirectTo: '/guest/reservation', pathMatch: 'full' },
   { path: 'contacts', redirectTo: '/guest/contacts', pathMatch: 'full' },
   { path: 'cancel-reservation', redirectTo: '/guest/cancel-reservation', pathMatch: 'full' },
 
-  // Waiter routes (З ЗАХИСТОМ)
+  // waiter routes
   { 
     path: 'waiter',
     canActivate: [RoleGuard],
@@ -55,7 +53,7 @@ const routes: Routes = [
     ]
   },
 
-  // Manager routes (З ЗАХИСТОМ)
+  // manager routes
   { 
     path: 'manager',
     canActivate: [RoleGuard],
@@ -65,7 +63,7 @@ const routes: Routes = [
     ]
   },
 
-  // Kitchen routes (З ЗАХИСТОМ)
+  // kitchen routes
   { 
     path: 'kitchen',
     canActivate: [RoleGuard],
