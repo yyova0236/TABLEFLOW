@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './auth/login/login.component';
 import { RoleGuard } from './guards/role.guard';
+import { KitchenComponent } from './pages/kitchen/kitchen.component';
 
 // guest
 import { HomeComponent } from './pages/guest/home/home.component';
@@ -68,7 +69,7 @@ const routes: Routes = [
     canActivate: [RoleGuard],
     data: { role: 'kitchen' },
     children: [
-      { path: 'dashboard', component: HomeComponent }
+      { path: 'dashboard', component: KitchenComponent }
     ]
   }
 ];
