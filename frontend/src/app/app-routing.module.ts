@@ -2,9 +2,8 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './auth/login/login.component';
 import { RoleGuard } from './guards/role.guard';
-import { KitchenComponent } from './pages/kitchen/kitchen.component';
 
-// guest
+// Guest components
 import { HomeComponent } from './pages/guest/home/home.component';
 import { MenuComponent } from './pages/guest/menu/menu.component';
 import { ReservationComponent } from './pages/guest/reservation/reservation.component';
@@ -13,11 +12,14 @@ import { CancelReservationComponent } from './pages/guest/cancel-reservation/can
 import { ReviewComponent } from './pages/guest/review/review.component';
 import { SuccessComponent } from './pages/guest/success/success.component';
 
+// Staff components
+import { KitchenComponent } from './pages/kitchen/kitchen.component';
+
 const routes: Routes = [
   { path: '', redirectTo: '/guest/home', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   
-  // guest routes
+  // Guest routes (БЕЗ захисту - доступні для всіх)
   { 
     path: 'guest',
     children: [
@@ -36,14 +38,14 @@ const routes: Routes = [
     ]
   },
 
-  // legacy routes
+  // Legacy routes (для сумісності)
   { path: 'home', redirectTo: '/guest/home', pathMatch: 'full' },
   { path: 'menu', redirectTo: '/guest/menu', pathMatch: 'full' },
   { path: 'reservation', redirectTo: '/guest/reservation', pathMatch: 'full' },
   { path: 'contacts', redirectTo: '/guest/contacts', pathMatch: 'full' },
   { path: 'cancel-reservation', redirectTo: '/guest/cancel-reservation', pathMatch: 'full' },
 
-  // waiter routes
+  // Waiter routes (З ЗАХИСТОМ)
   { 
     path: 'waiter',
     canActivate: [RoleGuard],
@@ -53,7 +55,7 @@ const routes: Routes = [
     ]
   },
 
-  // manager routes
+  // Manager routes (З ЗАХИСТОМ)
   { 
     path: 'manager',
     canActivate: [RoleGuard],
@@ -63,13 +65,13 @@ const routes: Routes = [
     ]
   },
 
-  // kitchen routes
+  // Kitchen routes (З ЗАХИСТОМ)
   { 
     path: 'kitchen',
     canActivate: [RoleGuard],
     data: { role: 'kitchen' },
     children: [
-      { path: 'dashboard', component: KitchenComponent }
+      { path: '', component: KitchenComponent }
     ]
   }
 ];
