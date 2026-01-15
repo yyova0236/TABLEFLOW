@@ -7,8 +7,10 @@
         <button 
           *ngFor="let category of categories"
           (click)="scrollToCategory(category.id)"
-          [class.active]="activeCategory === category.id"
-          class="category-btn whitespace-nowrap text-g600 font-regular text-base transition-all">
+          [class.font-semibold]="activeCategory === category.id"
+          [class.border-g600]="activeCategory === category.id"
+          [class.border-transparent]="activeCategory !== category.id"
+          class="px-6 py-3 text-g600 border rounded-full transition-all duration-300 hover:bg-g000 whitespace-nowrap font-regular text-base">
           {{ category.name }}
         </button>
       </div>

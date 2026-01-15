@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { ToastService } from '../../shared/services/toast.service';
-import { ReservationService, RestaurantInfo } from '../../services/reservation.service';
+import { ToastService } from '../../../shared/services/toast.service';
+import { ReservationService, RestaurantInfo } from '../../../services/reservation.service';
 
 interface BookingData {
   name?: string;

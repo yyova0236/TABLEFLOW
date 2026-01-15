@@ -1,30 +1,79 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { HomeComponent } from './pages/home/home.component';
-import { MenuComponent } from './pages/menu/menu.component';
-import { ReservationComponent } from './pages/reservation/reservation.component';
-import { ContactsComponent } from './pages/contacts/contacts.component';
-import { CancelReservationComponent } from './pages/cancel-reservation/cancel-reservation.component';
+import { LoginComponent } from './auth/login/login.component';
+import { RoleGuard } from './guards/role.guard';
+
+// Guest components
+import { HomeComponent } from './pages/guest/home/home.component';
+import { MenuComponent } from './pages/guest/menu/menu.component';
+import { ReservationComponent } from './pages/guest/reservation/reservation.component';
+import { ContactsComponent } from './pages/guest/contacts/contacts.component';
+import { CancelReservationComponent } from './pages/guest/cancel-reservation/cancel-reservation.component';
+import { ReviewComponent } from './pages/guest/review/review.component';
+import { SuccessComponent } from './pages/guest/success/success.component';
+
+// Staff components
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
 
-import { ReviewComponent } from './pages/review/review.component';
-import { SuccessComponent } from './pages/success/success.component';
-
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent },
-  { path: 'menu', component: MenuComponent },
+  { path: '', redirectTo: '/guest/home', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  
+  // Guest routes (БЕЗ захисту - доступні для всіх)
   { 
-    path: 'reservation', 
+    path: 'guest',
     children: [
-      { path: '', component: ReservationComponent },
-      { path: 'review', component: ReviewComponent },
-      { path: 'success', component: SuccessComponent }
+      { path: 'home', component: HomeComponent },
+      { path: 'menu', component: MenuComponent },
+      { 
+        path: 'reservation', 
+        children: [
+          { path: '', component: ReservationComponent },
+          { path: 'review', component: ReviewComponent },
+          { path: 'success', component: SuccessComponent }
+        ]
+      },
+      { path: 'contacts', component: ContactsComponent },
+      { path: 'cancel-reservation', component: CancelReservationComponent }
     ]
   },
-  { path: 'contacts', component: ContactsComponent },
-  { path: 'cancel-reservation', component: CancelReservationComponent },
-  { path: 'kitchen', component: KitchenComponent }
+
+  // Legacy routes (для сумісності)
+  { path: 'home', redirectTo: '/guest/home', pathMatch: 'full' },
+  { path: 'menu', redirectTo: '/guest/menu', pathMatch: 'full' },
+  { path: 'reservation', redirectTo: '/guest/reservation', pathMatch: 'full' },
+  { path: 'contacts', redirectTo: '/guest/contacts', pathMatch: 'full' },
+  { path: 'cancel-reservation', redirectTo: '/guest/cancel-reservation', pathMatch: 'full' },
+
+  // Waiter routes (З ЗАХИСТОМ)
+  { 
+    path: 'waiter',
+    canActivate: [RoleGuard],
+    data: { role: 'waiter' },
+    children: [
+      { path: 'dashboard', component: HomeComponent }
+    ]
+  },
+
+  // Manager routes (З ЗАХИСТОМ)
+  { 
+    path: 'manager',
+    canActivate: [RoleGuard],
+    data: { role: 'manager' },
+    children: [
+      { path: 'dashboard', component: HomeComponent }
+    ]
+  },
+
+  // Kitchen routes (З ЗАХИСТОМ)
+  { 
+    path: 'kitchen',
+    canActivate: [RoleGuard],
+    data: { role: 'kitchen' },
+    children: [
+      { path: '', component: KitchenComponent }
+    ]
+  }
 ];
 
 @NgModule({
