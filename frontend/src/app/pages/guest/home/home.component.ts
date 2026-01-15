@@ -27,10 +27,10 @@ export class HomeComponent {
   constructor(private router: Router) {}
   
   reservation() {
-    this.router.navigate(['/reservation']);
+    this.router.navigate(['/guest/reservation']);
   }
 
   menu() {
-    this.router.navigate(['/menu']);
+    this.router.navigate(['/guest/menu']);
   }
 }

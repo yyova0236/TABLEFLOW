@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { MenuService, DishDTO } from '../../services/menu.service';
+import { MenuService, DishDTO } from '../../../services/menu.service';
 
 @Component({
   selector: 'app-menu',
@@ -121,8 +121,8 @@ export class MenuComponent implements OnInit {
     document.body.style.overflow = 'auto';
   }
 
-  formatPrice(price: number): string {
-    return price.toFixed(2);
+  formatPrice(price: number | undefined): string {
+    return price ? price.toFixed(2) : '0.00';
   }
 
   formatPrepTime(minutes: number): string {

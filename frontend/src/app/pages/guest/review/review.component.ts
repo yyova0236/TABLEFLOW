@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { ReservationService, ReservationData } from '../../services/reservation.service';
-import { ToastService } from '../../shared/services/toast.service';
+import { ReservationService, ReservationData } from '../../../services/reservation.service';
+import { ToastService } from '../../../shared/services/toast.service';
 
 @Component({
   selector: 'app-review',

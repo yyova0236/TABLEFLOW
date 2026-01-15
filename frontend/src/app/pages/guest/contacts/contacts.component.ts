@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { RestaurantService, RestaurantDTO, OpeningHoursDTO } from '../../services/restaurant.service';
-import { ToastService } from '../../shared/services/toast.service';
+import { RestaurantService, RestaurantDTO, OpeningHoursDTO } from '../../../services/restaurant.service';
+import { ToastService } from '../../../shared/services/toast.service';
 
 @Component({
   selector: 'app-contacts',

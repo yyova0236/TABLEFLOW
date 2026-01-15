@@ -10,6 +10,7 @@ import { filter } from 'rxjs/operators';
 })
 export class NavbarComponent {
   isHomePage = false;
+  isLoginPage = false;
   currentLang: string;
   languages = [
     { code: 'en', label: 'EN', flag: '🇬🇧' },
@@ -33,11 +34,13 @@ export class NavbarComponent {
     private translate: TranslateService
   ) {
     this.isHomePage = this.router.url === '/home' || this.router.url === '/';
+    this.isLoginPage = this.router.url === '/login';
     
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
-      this.isHomePage = event.url === '/home' || event.url === '/';
+      this.isHomePage = event.url === '/home' || event.url === '/' || event.url === '/guest/home';
+      this.isLoginPage = event.url === '/login';
     });
 
     this.currentLang = this.translate.currentLang || 'en';
