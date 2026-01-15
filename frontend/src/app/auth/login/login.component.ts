@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../auth.service';
+import { ToastService } from '../../shared/services/toast.service';
 
 interface Role {
   id: string;
@@ -83,9 +85,10 @@ interface Role {
             <!-- submit button -->
             <button
               type="submit"
-              class="w-full bg-g600 text-white font-regular py-3 px-6 rounded hover:bg-g500 transition-colors duration-200 hover:shadow-lg mt-2"
+              [disabled]="isLoading"
+              class="w-full bg-g600 text-white font-regular py-3 px-6 rounded hover:bg-g500 transition-colors duration-200 hover:shadow-lg mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Log in
+              {{ isLoading ? 'Logging in...' : 'Log in' }}
             </button>
           </form>
         </div>
@@ -98,14 +101,19 @@ export class LoginComponent {
   password: string = '';
   selectedRole: Role | null = null;
   showRoleError: boolean = false;
+  isLoading: boolean = false;
 
   roles: Role[] = [
-    { id: 'manager', name: 'Manager'},
-    { id: 'waiter', name: 'Waiter' },
-    { id: 'kitchen', name: 'Kitchen'}
+    { id: 'manager', name: 'manager'},
+    { id: 'waiter', name: 'waiter' },
+    { id: 'kitchen', name: 'kitchen'}
   ];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router, 
+    private authService: AuthService,
+    private toastService: ToastService
+  ) {}
 
   selectRole(role: Role): void {
     this.selectedRole = role;
@@ -114,24 +122,33 @@ export class LoginComponent {
 
   onLogin(): void {
     if (!this.selectedRole) {
-      this.showRoleError = true;
+      this.toastService.show('Please choose a role', 'error');
       return;
     }
 
     if (!this.email || !this.password) {
-      alert('Please fill in all fields');
+      this.toastService.show('Please fill in all fields', 'error');
       return;
     }
 
-    localStorage.setItem('userRole', this.selectedRole.id);
-    localStorage.setItem('userEmail', this.email);
+    this.isLoading = true;
 
-    console.log('login data:', {
+    this.authService.login({
       email: this.email,
       password: this.password,
-      role: this.selectedRole,
+      role: this.selectedRole.id
+    }).subscribe({
+      next: (response) => {
+        console.log('Login successful:', response);
+        this.isLoading = false;
+        this.toastService.show('Login successful!', 'success');
+        this.router.navigate([`/${this.selectedRole?.id}/home`]);
+      },
+      error: (error) => {
+        console.error('Login failed:', error);
+        this.isLoading = false;
+        this.toastService.show(error.message || 'Login failed. Please try again.', 'error');
+      }
     });
-
-    this.router.navigate([`/${this.selectedRole.id}/home`]);
   }
 }
