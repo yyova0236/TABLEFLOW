@@ -1,8 +1,8 @@
 <div class="min-h-screen">
   
-  <!-- Sticky Category Nav -->
-  <div class="sticky bg-white top-[88px] z-40">
-    <div class="max-w-[1200px] mx-auto py-4">
+  <!-- category nav -->
+  <div class="sticky bg-white top-[76px] sm:top-[92px] z-40">
+    <div class="max-w-[1200px] mx-auto py-4 px-4 sm:px-0">
       <div class="flex gap-4 overflow-x-auto scrollbar-hide">
         <button 
           *ngFor="let category of categories"
@@ -10,7 +10,7 @@
           [class.font-semibold]="activeCategory === category.id"
           [class.border-g600]="activeCategory === category.id"
           [class.border-transparent]="activeCategory !== category.id"
-          class="px-6 py-3 text-g600 border rounded-full transition-all duration-300 hover:bg-g000 whitespace-nowrap font-regular text-base">
+          class="px-5 py-2.5 text-g600 border rounded-full transition-all duration-300 hover:bg-g000 whitespace-nowrap font-regular text-sm md:text-base">
           {{ category.name }}
         </button>
       </div>
@@ -23,24 +23,23 @@
   </div>
 
   <!-- menu -->
-  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto pt-6 pb-10">
+  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto pt-6 pb-10 px-4 sm:px-0">
     
     <!-- categories navigation -->
     <section *ngFor="let category of categories" [id]="category.id" class="scroll-mt-[140px]">
       <h2 class="text-2xl font-semibold mb-6 text-g600">{{ category.name }}</h2>
-      
       <div class="flex flex-col gap-4">
         
         <!-- dishes loop -->
         <ng-container *ngFor="let dish of dishesByCategory[category.id]; let i = index">
           
           <!-- dish card -->
-          <div class="flex flex-row items-center gap-8 cursor-pointer hover:bg-hover p-5 rounded-lg transition-colors" 
+          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 cursor-pointer hover:bg-hover p-5 rounded-lg transition-colors" 
                (click)="openDishModal(dish)">
             <img
               [src]="dish.photoUrl"
               [alt]="dish.name"
-              class="w-32 h-32 object-cover rounded"/>
+              class="w-full h-40 md:w-32 md:h-32 object-cover rounded"/>
             <div class="w-full flex flex-col gap-1 justify-center md:grid md:grid-cols-[1fr_auto] md:auto-rows-min md:gap-x-6">
               <p class="text-lg font-medium text-g600 md:col-start-1 md:row-start-1">{{ dish.name }}</p>
               <span class="text-g600 font-medium md:col-start-2 md:row-start-1 md:justify-self-end">{{ formatPrice(dish.price) }} €</span>
@@ -59,12 +58,9 @@
           <div *ngIf="i < dishesByCategory[category.id].length - 1" 
                class="bg-g100 flex-shrink-0 self-stretch" 
                style="height: 0.6px;"></div>
-
         </ng-container>
-
       </div>
     </section>
-
   </div>
 </div>
 
@@ -72,7 +68,7 @@
 <div *ngIf="selectedDish" 
      class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" 
      (click)="closeDishModal()">
-  <div class="bg-white rounded-2xl max-w-[1200px] w-full px-8 pt-5 pb-8 relative" 
+  <div class="bg-white rounded-2xl max-w-[1200px] w-full px-4 sm:px-8 pt-5 pb-8 relative" 
        (click)="$event.stopPropagation()">
 
     <div class="flex flex-col gap-6">
@@ -85,15 +81,14 @@
               class="flex-shrink-0 text-g600 hover:text-g500 transition-colors">
           <span class="material-symbols-rounded text-4xl">close</span>
         </button>
-
       </div>
 
-      <div class="flex flex-row gap-10 items-center">
+      <div class="flex flex-col md:flex-row gap-6 md:gap-10 items-start md:items-center">
         <!-- image -->
         <img
           [src]="selectedDish.photoUrl"
           [alt]="selectedDish.name"
-          class="w-80 h-80 object-cover rounded-xl"/>
+          class="w-full h-64 md:w-80 md:h-80 object-cover rounded-xl"/>
 
         <!-- details -->
         <div class="flex-1 flex flex-col gap-4">
