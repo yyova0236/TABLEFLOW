@@ -402,7 +402,7 @@ export class ReservationComponent implements OnInit {
       seats: this.selectedTable.seats
     });
 
-    this.router.navigate(['/reservation/review']);
+    this.router.navigate(['/guest/reservation/review']);
   }
 
   // load nearest 10 available windows
