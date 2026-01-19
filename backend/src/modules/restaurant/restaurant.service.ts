@@ -15,7 +15,10 @@ export class RestaurantService {
     await Promise.all(
       dayMap.map(async (day) => {
         const hours = await this.repo.getOpeningHours(day);
-        openingHours[day] = {openTime: hours.openTime, closeTime: hours.closeTime} as OpeningInterval;
+        openingHours[day] = {
+          openTime: hours.openTime.toISOString(),
+          closeTime: hours.closeTime.toISOString()
+        } as OpeningInterval;
       })
     );
 

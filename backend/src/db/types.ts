@@ -59,8 +59,8 @@ export interface MenuCategory {
 
 export interface OpeningHours {
   dayOfWeek: DayOfWeek;
-  openTime: string;
-  closeTime: string;
+  openTime: Date;
+  closeTime: Date;
 }
 
 export interface OrderItem {
