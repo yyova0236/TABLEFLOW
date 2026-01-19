@@ -35,15 +35,6 @@ export const categories: Partial<IMenuCategory>[] = [
   { name: "Alcohol", sortOrder: 12},
 ]
 
-// --- Staff ---
-export const staff: Partial<IStaff>[] = [
-  { name: "Alice", email: "alice@test.com", passwordHash: "hash1", role: StaffRole.manager },
-  { name: "Bob", email: "bob@test.com", passwordHash: "hash2", role: StaffRole.waiter },
-  { name: "Charlie", email: "charlie@test.com", passwordHash: "hash3", role: StaffRole.waiter },
-  { name: "Dave", email: "dave@test.com", passwordHash: "hash4", role: StaffRole.waiter },
-  { name: "Eve", email: "eve@test.com", passwordHash: "hash5", role: StaffRole.waiter },
-];
-
 // --- Tables ---
 export const tables: Partial<ITable>[] = [
   { name: "T1", seats: 2, label: "High comfort chairs" },
