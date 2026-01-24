@@ -57,17 +57,13 @@ async function seed() {
   const c6 = await MenuCategoryModel.findOne({sortOrder: 6}).exec() as IMenuCategory;
   const c7 = await MenuCategoryModel.findOne({sortOrder: 7}).exec() as IMenuCategory;
   const c8 = await MenuCategoryModel.findOne({sortOrder: 8}).exec() as IMenuCategory;
-  const c9 = await MenuCategoryModel.findOne({sortOrder: 9}).exec() as IMenuCategory;
-  const c10 = await MenuCategoryModel.findOne({sortOrder: 10}).exec() as IMenuCategory;
-  const c11 = await MenuCategoryModel.findOne({sortOrder: 11}).exec() as IMenuCategory;
-  const c12 = await MenuCategoryModel.findOne({sortOrder: 12}).exec() as IMenuCategory;
 
   const dishes: Partial<IDish>[] = [
     // --- Starters (1) ---
     {
       name: "Bruschetta Classic",
       description: "A toasted rustic bread slice topped with fresh diced tomatoes, fragrant basil, extra-virgin olive oil, and a hint of garlic. Light, aromatic, and perfect as a first bite.",
-      photoUrl: "https://images.unsplash.com/photo-1604908811892-070c6b07d5c0",
+      photoUrl: "https://i.pinimg.com/1200x/e7/a4/0d/e7a40de3b174c1f0ac8f4d83e93ac1e6.jpg",
       price: 6.50,
       prepTimeMinutes: 10,
       categoryId: c1._id as Types.ObjectId
@@ -75,7 +71,7 @@ async function seed() {
     {
       name: "Garlic Bread",
       description: "Warm, crispy baguette brushed with creamy garlic butter and herbs, baked until golden and aromatic. A simple classic everyone loves.",
-      photoUrl: "https://images.unsplash.com/photo-1604908554161-95c1e5f97565",
+      photoUrl: "https://i.pinimg.com/736x/96/8a/6a/968a6aa782a6a24f3e83dc1d271c20e7.jpg",
       price: 4.90,
       prepTimeMinutes: 7,
       categoryId: c1._id as Types.ObjectId
@@ -83,7 +79,7 @@ async function seed() {
     {
       name: "Mozzarella Sticks",
       description: "Breaded mozzarella fried to a crispy golden crust and served with a rich homemade marinara dip. Crunchy outside, perfectly melty inside.",
-      photoUrl: "https://images.unsplash.com/photo-1587764373650-02e2a2e60181",
+      photoUrl: "https://i.pinimg.com/1200x/04/37/69/043769a5ec2a1fccce6ea05e1c8b5dce.jpg",
       price: 7.90,
       prepTimeMinutes: 12,
       categoryId: c1._id as Types.ObjectId
@@ -93,7 +89,7 @@ async function seed() {
     {
       name: "Tomato Cream Soup",
       description: "Smooth and velvety tomato soup prepared with ripe tomatoes, basil, cream, and a touch of garlic. Comforting and full of flavor.",
-      photoUrl: "https://images.unsplash.com/photo-1547592166-23ac45744acd",
+      photoUrl: "https://i.pinimg.com/1200x/92/46/69/92466958195affc5b7c37b6ef3ae31be.jpg",
       price: 5.90,
       prepTimeMinutes: 15,
       categoryId: c2._id as Types.ObjectId
@@ -101,7 +97,7 @@ async function seed() {
     {
       name: "Chicken Noodle Soup",
       description: "A warm homemade broth filled with tender chicken pieces, soft noodles, carrots, celery, and aromatic herbs. Classic comfort food.",
-      photoUrl: "https://images.unsplash.com/photo-1604908177096-e3d03f7956dc",
+      photoUrl: "https://i.pinimg.com/1200x/d1/bf/69/d1bf697e0e9068d9b0089f7746b7ef8a.jpg",
       price: 6.90,
       prepTimeMinutes: 20,
       categoryId: c2._id as Types.ObjectId
@@ -109,7 +105,7 @@ async function seed() {
     {
       name: "Mushroom Soup",
       description: "Creamy soup made with fresh champignons, onions, garlic, and herbs, blended until silky with a rich earthy aroma.",
-      photoUrl: "https://images.unsplash.com/photo-1603133872878-684f85f4f52f",
+      photoUrl: "https://i.pinimg.com/1200x/5f/ba/26/5fba2620ed617fce65b9ad06bed833a0.jpg",
       price: 6.50,
       prepTimeMinutes: 18,
       categoryId: c2._id as Types.ObjectId
@@ -119,7 +115,7 @@ async function seed() {
     {
       name: "Grilled Salmon",
       description: "Fresh salmon fillet grilled to a tender texture, served with lemon-butter sauce and herbs. A light yet flavorful fish dish.",
-      photoUrl: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092",
+      photoUrl: "https://i.pinimg.com/1200x/47/f2/9a/47f29aceb35a897986db48c0193bfa0b.jpg",
       price: 17.90,
       prepTimeMinutes: 25,
       categoryId: c3._id as Types.ObjectId
@@ -127,7 +123,7 @@ async function seed() {
     {
       name: "Chicken Schnitzel",
       description: "Traditional German-style schnitzel made from breaded chicken breast fried until crispy and golden, served with a slice of lemon.",
-      photoUrl: "https://images.unsplash.com/photo-1625945278433-c9f28cf383e1",
+      photoUrl: "https://i.pinimg.com/1200x/8d/60/16/8d6016b1596c7ac9bec69b0cec14fbef.jpg",
       price: 14.50,
       prepTimeMinutes: 20,
       categoryId: c3._id as Types.ObjectId
@@ -135,7 +131,7 @@ async function seed() {
     {
       name: "Beef Steak",
       description: "A juicy grilled beef steak seasoned with salt, black pepper, and rosemary. Cooked to your preferred doneness.",
-      photoUrl: "https://images.unsplash.com/photo-1551183053-bf91a1d81141",
+      photoUrl: "https://i.pinimg.com/736x/af/26/ea/af26ea6af2d91f0370c51b275581677a.jpg",
       price: 22.90,
       prepTimeMinutes: 30,
       categoryId: c3._id as Types.ObjectId
@@ -145,7 +141,7 @@ async function seed() {
     {
       name: "French Fries",
       description: "Golden, crispy fries lightly salted. Perfect with any main dish or on their own.",
-      photoUrl: "https://images.unsplash.com/photo-1546793665-c74683f339c1",
+      photoUrl: "https://i.pinimg.com/1200x/57/22/00/57220047fc59da5722f2daf2bf683b67.jpg",
       price: 3.50,
       prepTimeMinutes: 10,
       categoryId: c4._id as Types.ObjectId
@@ -153,7 +149,7 @@ async function seed() {
     {
       name: "Steamed Vegetables",
       description: "A mix of broccoli, carrots, and zucchini steamed gently to retain flavor and vitamins, lightly seasoned with herbs.",
-      photoUrl: "https://images.unsplash.com/photo-1556912998-c57cc6b63cd7",
+      photoUrl: "https://i.pinimg.com/736x/cb/a0/a4/cba0a401c96b10344227fa073da943d1.jpg",
       price: 4.90,
       prepTimeMinutes: 12,
       categoryId: c4._id as Types.ObjectId
@@ -161,218 +157,114 @@ async function seed() {
     {
       name: "Mashed Potatoes",
       description: "Creamy mashed potatoes made with butter and a splash of milk, whipped until smooth and fluffy.",
-      photoUrl: "https://images.unsplash.com/photo-1604152135912-04a022e23696",
+      photoUrl: "https://i.pinimg.com/1200x/8e/26/98/8e269892ef9781bd66446ea416b2aaae.jpg",
       price: 4.50,
       prepTimeMinutes: 15,
       categoryId: c4._id as Types.ObjectId
     },
 
-    // --- Salads (5) ---
-    {
-      name: "Caesar Salad",
-      description: "Crisp romaine lettuce, crunchy croutons, parmesan flakes, and creamy Caesar dressing. A timeless classic.",
-      photoUrl: "https://images.unsplash.com/photo-1568152950566-c1bf43f4ab28",
-      price: 9.50,
-      prepTimeMinutes: 12,
-      categoryId: c5._id as Types.ObjectId
-    },
-    {
-      name: "Greek Salad",
-      description: "Fresh salad with feta cheese, kalamata olives, tomatoes, cucumbers, onions, and olive oil. Bright and refreshing.",
-      photoUrl: "https://images.unsplash.com/photo-1610630148569-bddcb36cefcb",
-      price: 8.90,
-      prepTimeMinutes: 10,
-      categoryId: c5._id as Types.ObjectId
-    },
-    {
-      name: "Tuna Salad",
-      description: "Mixed greens topped with tuna, sweet corn, tomatoes, and house dressing. Light, nutritious, and filling.",
-      photoUrl: "https://images.unsplash.com/photo-1611250188496-ac32a545fd6c",
-      price: 10.90,
-      prepTimeMinutes: 12,
-      categoryId: c5._id as Types.ObjectId
-    },
-
-    // --- Burgers (6) ---
-    {
-      name: "Classic Beef Burger",
-      description: "Juicy beef patty with lettuce, tomato, cheddar cheese, pickles, and house burger sauce inside a toasted bun.",
-      photoUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349",
-      price: 11.90,
-      prepTimeMinutes: 15,
-      categoryId: c6._id as Types.ObjectId
-    },
-    {
-      name: "Chicken Burger",
-      description: "Crispy breaded chicken fillet with lettuce and creamy mayo in a soft bun. Simple and delicious.",
-      photoUrl: "https://images.unsplash.com/photo-1606756790138-0dfc0b1f12d1",
-      price: 10.90,
-      prepTimeMinutes: 14,
-      categoryId: c6._id as Types.ObjectId
-    },
-    {
-      name: "Veggie Burger",
-      description: "Plant-based patty with tomato, lettuce, pickles, and vegan sauce. Flavorful and satisfying.",
-      photoUrl: "https://images.unsplash.com/photo-1603048297172-c92544798c6e",
-      price: 10.50,
-      prepTimeMinutes: 15,
-      categoryId: c6._id as Types.ObjectId
-    },
-
-    // --- Pizza (7) ---
-    {
-      name: "Margherita",
-      description: "Classic pizza with tomato sauce, fresh mozzarella, and basil, baked in a stone oven for a light crispy crust.",
-      photoUrl: "https://images.unsplash.com/photo-1548365328-2196ee34f939",
-      price: 9.90,
-      prepTimeMinutes: 15,
-      categoryId: c7._id as Types.ObjectId
-    },
-    {
-      name: "Pepperoni",
-      description: "Tomato sauce, mozzarella, and spicy pepperoni slices baked to perfection. A customer favorite.",
-      photoUrl: "https://images.unsplash.com/photo-1601924582975-7aa1a12e47af",
-      price: 11.50,
-      prepTimeMinutes: 18,
-      categoryId: c7._id as Types.ObjectId
-    },
-    {
-      name: "Four Cheese",
-      description: "A rich blend of mozzarella, gorgonzola, parmesan, and emmental melted on a thin crust. Creamy and aromatic.",
-      photoUrl: "https://images.unsplash.com/photo-1613564882565-c7bcf03d43d9",
-      price: 12.50,
-      prepTimeMinutes: 18,
-      categoryId: c7._id as Types.ObjectId
-    },
-
-    // --- Sauces (8) ---
-    {
-      name: "Garlic Sauce",
-      description: "Creamy garlic dip made fresh daily. Perfect for fries, chicken, or pizza crusts.",
-      photoUrl: "https://images.unsplash.com/photo-1604908176997-2859dc4fbb60",
-      price: 1.50,
-      prepTimeMinutes: 2,
-      categoryId: c8._id as Types.ObjectId
-    },
-    {
-      name: "BBQ Sauce",
-      description: "Smoky and slightly sweet BBQ sauce with a rich aroma. Great with meats and fries.",
-      photoUrl: "https://images.unsplash.com/photo-1603133872878-684f208fb84b",
-      price: 1.50,
-      prepTimeMinutes: 2,
-      categoryId: c8._id as Types.ObjectId
-    },
-    {
-      name: "Cheese Sauce",
-      description: "Warm melted cheese dip with a smooth and rich texture.",
-      photoUrl: "https://images.unsplash.com/photo-1621996346565-0168c231e2bc",
-      price: 2.00,
-      prepTimeMinutes: 3,
-      categoryId: c8._id as Types.ObjectId
-    },
-
-    // --- Desserts (9) ---
+    // --- Desserts (5) ---
     {
       name: "Tiramisu",
       description: "Classic Italian dessert with layers of coffee-soaked ladyfingers and mascarpone cream, dusted with cocoa.",
-      photoUrl: "https://images.unsplash.com/photo-1551024709-8f23befc6f87",
+      photoUrl: "https://i.pinimg.com/736x/44/9f/d6/449fd604161e2dd379954ebbe1a3c1ba.jpg",
       price: 6.90,
       prepTimeMinutes: 5,
-      categoryId: c9._id as Types.ObjectId
+      categoryId: c5._id as Types.ObjectId
     },
     {
       name: "Apple Strudel",
       description: "Warm flaky pastry filled with apples, cinnamon, and raisins. A traditional Central European dessert.",
-      photoUrl: "https://images.unsplash.com/photo-1611077852324-7f6a59ab1806",
+      photoUrl: "https://i.pinimg.com/1200x/f5/8b/a3/f58ba30af65e95b28e51a183cbfe3505.jpg",
       price: 5.90,
       prepTimeMinutes: 8,
-      categoryId: c9._id as Types.ObjectId
+      categoryId: c5._id as Types.ObjectId
     },
     {
       name: "Chocolate Lava Cake",
       description: "Soft chocolate cake with a warm molten chocolate center. Rich, indulgent, and perfect for chocolate lovers.",
-      photoUrl: "https://images.unsplash.com/photo-1604671801902-6245a95f7dfe",
+      photoUrl: "https://i.pinimg.com/736x/54/1e/43/541e4347b37779d800449d29964d74a3.jpg",
       price: 6.50,
       prepTimeMinutes: 9,
-      categoryId: c9._id as Types.ObjectId
+      categoryId: c5._id as Types.ObjectId
     },
 
-    // --- Hot Drinks (10) ---
+    // --- Hot Drinks (6) ---
     {
       name: "Cappuccino",
       description: "Rich espresso topped with thick steamed milk foam. Smooth and aromatic.",
-      photoUrl: "https://images.unsplash.com/photo-1511920170033-f8396924c348",
+      photoUrl: "https://i.pinimg.com/1200x/f8/26/6c/f8266caea6eb128064d357fd1520519e.jpg",
       price: 3.50,
       prepTimeMinutes: 3,
-      categoryId: c10._id as Types.ObjectId
+      categoryId: c6._id as Types.ObjectId
     },
     {
       name: "Latte",
       description: "Silky espresso blended with warm milk, creating a creamy and mild coffee drink.",
-      photoUrl: "https://images.unsplash.com/photo-1511920170033-f8396924c348?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8",
+      photoUrl: "https://i.pinimg.com/1200x/b8/4c/9d/b84c9db0910aa8247d79b69a4ecd1438.jpg",
       price: 3.90,
       prepTimeMinutes: 3,
-      categoryId: c10._id as Types.ObjectId
+      categoryId: c6._id as Types.ObjectId
     },
     {
       name: "Hot Chocolate",
       description: "Warm cocoa drink topped with whipped cream, rich and sweet.",
-      photoUrl: "https://images.unsplash.com/photo-1583394838336-acd977736f90",
+      photoUrl: "https://i.pinimg.com/1200x/64/ad/14/64ad1417f3264f58a61dbeba9228c766.jpg",
       price: 4.20,
       prepTimeMinutes: 4,
-      categoryId: c10._id as Types.ObjectId
+      categoryId: c6._id as Types.ObjectId
     },
 
-    // --- Cold Drinks (11) ---
+    // --- Cold Drinks (7) ---
     {
       name: "Cola",
       description: "Chilled Coca-Cola served in a 0.33L bottle or glass. Refreshing and bubbly.",
-      photoUrl: "https://images.unsplash.com/photo-1542827633-9bbf63cf0c87",
+      photoUrl: "https://i.pinimg.com/736x/d9/90/b4/d990b4e3fafb7073f2ab7241e48aea0b.jpg",
       price: 2.80,
       prepTimeMinutes: 1,
-      categoryId: c11._id as Types.ObjectId
+      categoryId: c7._id as Types.ObjectId
     },
     {
       name: "Sparkling Water",
       description: "Cold carbonated mineral water, refreshing and crisp.",
-      photoUrl: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d",
+      photoUrl: "https://i.pinimg.com/1200x/2b/39/e9/2b39e939a01d7594fda6ccc1f62e5cb7.jpg",
       price: 2.50,
       prepTimeMinutes: 1,
-      categoryId: c11._id as Types.ObjectId
+      categoryId: c7._id as Types.ObjectId
     },
     {
       name: "Iced Tea Peach",
       description: "Sweet and refreshing peach-flavored iced tea served chilled.",
-      photoUrl: "https://images.unsplash.com/photo-1497534446932-c925b458314e",
+      photoUrl: "https://i.pinimg.com/1200x/6f/f4/9b/6ff49b5a35cac64ce9f5ac42eaeee973.jpg",
       price: 3.20,
       prepTimeMinutes: 1,
-      categoryId: c11._id as Types.ObjectId
+      categoryId: c7._id as Types.ObjectId
     },
 
-    // --- Alcohol (12) ---
+    // --- Alcohol (8) ---
     {
       name: "Beer 0.5L",
       description: "Locally brewed German beer served cold.",
-      photoUrl: "https://images.unsplash.com/photos/filled-drinking-glass-C2WAYsuv_1M",
+      photoUrl: "https://i.pinimg.com/736x/cd/f9/3f/cdf93fcc0a4f9c94e79d8a1f1d6c80e9.jpg",
       price: 4.50,
       prepTimeMinutes: 1,
-      categoryId: c12._id as Types.ObjectId
+      categoryId: c8._id as Types.ObjectId
     },
     {
       name: "Red Wine Glass",
       description: "A glass of dry red wine with a deep flavor and smooth finish.",
-      photoUrl: "https://pixabay.com/photos/red-wine-glass-wineglass-red-wine-4468567/",
+      photoUrl: "https://i.pinimg.com/736x/7b/fe/23/7bfe2304f3af5dac6f9f78ced023177f.jpg",
       price: 5.50,
       prepTimeMinutes: 1,
-      categoryId: c12._id as Types.ObjectId
+      categoryId: c8._id as Types.ObjectId
     },
     {
       name: "White Wine Glass",
       description: "Crisp white wine with a fresh fruity aroma. Served chilled.",
-      photoUrl: "https://pixabay.com/photos/wine-glass-white-wine-champagne-612826/",
+      photoUrl: "https://i.pinimg.com/736x/db/b8/cc/dbb8cc4270f0b1cae9d472dedbce0613.jpg",
       price: 5.50,
       prepTimeMinutes: 1,
-      categoryId: c12._id as Types.ObjectId
+      categoryId: c8._id as Types.ObjectId
     },
   ];
 
@@ -389,29 +281,18 @@ async function seed() {
   const d9 = await DishModel.findOne({name: "French Fries"}).exec() as IDish;
   const d10 = await DishModel.findOne({name: "Steamed Vegetables"}).exec() as IDish;
   const d11 = await DishModel.findOne({name: "Mashed Potatoes"}).exec() as IDish;
-  const d12 = await DishModel.findOne({name: "Caesar Salad"}).exec() as IDish;
-  const d13 = await DishModel.findOne({name: "Greek Salad"}).exec() as IDish;
-  const d14 = await DishModel.findOne({name: "Tuna Salad"}).exec() as IDish;
-  const d15 = await DishModel.findOne({name: "Classic Beef Burger"}).exec() as IDish;
-  const d16 = await DishModel.findOne({name: "Chicken Burger"}).exec() as IDish;
-  const d17 = await DishModel.findOne({name: "Veggie Burger"}).exec() as IDish;
-  const d18 = await DishModel.findOne({name: "Margherita"}).exec() as IDish;
-  const d19 = await DishModel.findOne({name: "Pepperoni"}).exec() as IDish;
-  const d20 = await DishModel.findOne({name: "Four Cheese"}).exec() as IDish;
-  const d21 = await DishModel.findOne({name: "Garlic Sauce"}).exec() as IDish;
-  const d22 = await DishModel.findOne({name: "BBQ Sauce"}).exec() as IDish;
-  const d23 = await DishModel.findOne({name: "Tiramisu"}).exec() as IDish;
-  const d24 = await DishModel.findOne({name: "Apple Strudel"}).exec() as IDish;
-  const d25 = await DishModel.findOne({name: "Chocolate Lava Cake"}).exec() as IDish;
-  const d26 = await DishModel.findOne({name: "Cappuccino"}).exec() as IDish;
-  const d27 = await DishModel.findOne({name: "Latte"}).exec() as IDish;
-  const d28 = await DishModel.findOne({name: "Hot Chocolate"}).exec() as IDish;
-  const d29 = await DishModel.findOne({name: "Cola"}).exec() as IDish;
-  const d30 = await DishModel.findOne({name: "Sparkling Water"}).exec() as IDish;
-  const d31 = await DishModel.findOne({name: "Iced Tea Peach"}).exec() as IDish;
-  const d32 = await DishModel.findOne({name: "Beer 0.5L"}).exec() as IDish;
-  const d33 = await DishModel.findOne({name: "Red Wine Glass"}).exec() as IDish;
-  const d34 = await DishModel.findOne({name: "White Wine Glass"}).exec() as IDish;
+  const d12 = await DishModel.findOne({name: "Tiramisu"}).exec() as IDish;
+  const d13 = await DishModel.findOne({name: "Apple Strudel"}).exec() as IDish;
+  const d14 = await DishModel.findOne({name: "Chocolate Lava Cake"}).exec() as IDish;
+  const d15 = await DishModel.findOne({name: "Cappuccino"}).exec() as IDish;
+  const d16 = await DishModel.findOne({name: "Latte"}).exec() as IDish;
+  const d17 = await DishModel.findOne({name: "Hot Chocolate"}).exec() as IDish;
+  const d18 = await DishModel.findOne({name: "Cola"}).exec() as IDish;
+  const d19 = await DishModel.findOne({name: "Sparkling Water"}).exec() as IDish;
+  const d20 = await DishModel.findOne({name: "Iced Tea Peach"}).exec() as IDish;
+  const d21 = await DishModel.findOne({name: "Beer 0.5L"}).exec() as IDish;
+  const d22 = await DishModel.findOne({name: "Red Wine Glass"}).exec() as IDish;
+  const d23 = await DishModel.findOne({name: "White Wine Glass"}).exec() as IDish;
 
   // --- Dish Tags ---
   const dt1 = await DishTagModel.findOne({name: "vegetarian"}).exec() as IDishTag;
@@ -463,53 +344,27 @@ async function seed() {
     { dishId: d11._id, tagId: dt1._id }, // mashed potatoes — vegetarian
     { dishId: d11._id, tagId: dt7._id }, // lactose-free (если без сливок)
 
-    // --- Salads ---
-    { dishId: d12._id, tagId: dt10._id }, // Caesar — low carb
-    { dishId: d12._id, tagId: dt4._id },  // favourite
-    { dishId: d13._id, tagId: dt1._id },  // Greek — vegetarian
-    { dishId: d13._id, tagId: dt6._id },  // gluten-free
-    { dishId: d14._id, tagId: dt11._id }, // Tuna salad — high protein
-
-    // --- Burgers ---
-    { dishId: d15._id, tagId: dt16._id }, // classic burger — smoky
-    { dishId: d15._id, tagId: dt3._id },  // hot deal
-    { dishId: d16._id, tagId: dt8._id },  // chicken burger — halal
-    { dishId: d17._id, tagId: dt5._id },  // veggie burger — vegan
-
-    // --- Pizza ---
-    { dishId: d18._id, tagId: dt1._id },  // Margherita — vegetarian
-    { dishId: d18._id, tagId: dt4._id },  // favourite
-    { dishId: d19._id, tagId: dt16._id }, // Pepperoni — smoky
-    { dishId: d20._id, tagId: dt1._id },  // Four cheese — vegetarian
-
-    // --- Sauces ---
-    { dishId: d21._id, tagId: dt1._id },  // Garlic sauce — vegetarian
-    { dishId: d21._id, tagId: dt12._id }, // nut-free
-    { dishId: d22._id, tagId: dt16._id }, // BBQ — smoky
-    { dishId: d22._id, tagId: dt13._id }, // spicy
-    { dishId: d23._id, tagId: dt14._id }, // sweet
-
     // --- Desserts ---
-    { dishId: d23._id, tagId: dt14._id }, // Tiramisu — sweet
-    { dishId: d24._id, tagId: dt14._id }, // Apple Strudel — sweet
-    { dishId: d25._id, tagId: dt14._id }, // Lava Cake — sweet
-    { dishId: d25._id, tagId: dt4._id },  // favourite
+    { dishId: d12._id, tagId: dt14._id }, // Tiramisu — sweet
+    { dishId: d13._id, tagId: dt14._id }, // Apple Strudel — sweet
+    { dishId: d14._id, tagId: dt14._id }, // Lava Cake — sweet
+    { dishId: d14._id, tagId: dt4._id },  // favourite
 
     // --- Hot drinks ---
-    { dishId: d26._id, tagId: dt12._id }, // Cappuccino — nut-free
-    { dishId: d26._id, tagId: dt7._id },  // lactose-free (optional)
-    { dishId: d27._id, tagId: dt12._id }, // Latte — nut-free
-    { dishId: d28._id, tagId: dt14._id }, // Hot chocolate — sweet
+    { dishId: d15._id, tagId: dt12._id }, // Cappuccino — nut-free
+    { dishId: d15._id, tagId: dt7._id },  // lactose-free (optional)
+    { dishId: d16._id, tagId: dt12._id }, // Latte — nut-free
+    { dishId: d17._id, tagId: dt14._id }, // Hot chocolate — sweet
 
     // --- Cold drinks ---
-    { dishId: d29._id, tagId: dt12._id }, // Cola — nut-free
-    { dishId: d30._id, tagId: dt6._id },  // Sparkling water — gluten-free
-    { dishId: d31._id, tagId: dt2._id },  // Iced tea — seasonal
+    { dishId: d18._id, tagId: dt12._id }, // Cola — nut-free
+    { dishId: d19._id, tagId: dt6._id },  // Sparkling water — gluten-free
+    { dishId: d20._id, tagId: dt2._id },  // Iced tea — seasonal
 
     // --- Alcohol ---
-    { dishId: d32._id, tagId: dt17._id }, // Beer — seasonal (локальные сорта)
-    { dishId: d33._id, tagId: dt19._id }, // Red wine — chef’s special
-    { dishId: d34._id, tagId: dt19._id }, // White wine — chef’s special
+    { dishId: d21._id, tagId: dt17._id }, // Beer — seasonal (локальные сорта)
+    { dishId: d22._id, tagId: dt19._id }, // Red wine — chef's special
+    { dishId: d23._id, tagId: dt19._id }, // White wine — chef's special
   ];
 
   await Dish_DishTagModel.insertMany(dish_dishTags);
