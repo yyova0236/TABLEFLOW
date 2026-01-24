@@ -1,66 +1,100 @@
-<nav class="bg-white border-b border-stroke px-8 py-6 transition-all duration-300">
-  <div class="max-w-[1200px] mx-auto flex justify-between items-center">
-    <div class="flex gap-10 items-center">
-      <a routerLink="/home" 
-        class="text-g600 text-2xl font-bold tracking-wide transition-colors">
-        TABLEFLOW
-      </a>
+<nav class="bg-white border-b border-stroke px-6 sm:px-8 py-4 sm:py-6 transition-all duration-300 relative">
+  <div class="max-w-[1200px] mx-auto">
+    <!-- desktop -->
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-8">
+        <a routerLink="/guest/home" class="text-g600 text-2xl font-bold tracking-wide transition-colors whitespace-nowrap">
+          TABLEFLOW
+        </a>
+        
+        <div *ngIf="!isLoginPage" class="hidden md:flex items-center gap-6">
+          <a routerLink="/guest/home"
+             routerLinkActive="font-semibold"
+             [routerLinkActiveOptions]="{exact: true}"
+             class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+             {{ t.home | translate }}
+          </a>
+          <a routerLink="/guest/menu"
+             routerLinkActive="!font-semibold"
+             class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+             {{ t.menu | translate }}
+          </a>
+          <a routerLink="/guest/reservation"
+             routerLinkActive="!font-semibold"
+             class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+             {{ t.reservation | translate }}
+          </a>
+          <a routerLink="/guest/contacts"
+             routerLinkActive="!font-semibold"
+             class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+             {{ t.contacts | translate }}
+          </a>
+        </div>
+      </div>
 
-      <a routerLink="/home" 
-          routerLinkActive="!font-semibold"
-          [routerLinkActiveOptions]="{exact: true}"
-          class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-          {{ t.home | translate }}
-      </a>
+      <!-- lang + burger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="relative">
+          <button
+            *ngIf="!isLoginPage"
+            (click)="toggleLangMenu()"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl bg-g000 text-g600 hover:bg-g100 transition-all duration-200">
+            <span class="material-icons-outlined text-xl">language</span>
+            <span class="text-sm font-medium">{{ currentLang | uppercase }}</span>
+          </button>
 
-      <a routerLink="/menu" 
-          routerLinkActive="!font-semibold"
-          class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-          {{ t.menu | translate }}
-      </a>
-      
-      <a routerLink="/reservation" 
-          routerLinkActive="!font-semibold"
-          class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-          {{ t.reservation | translate }}
-      </a>
-
-      <a routerLink="/contacts" 
-          routerLinkActive="!font-semibold"
-          class="text-g600 hover:text-g500 text-center font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-          {{ t.contacts | translate }}
-      </a>
-    </div>
-
-    <div class="relative ml-4">
-        <div 
-          (mouseenter)="openLangMenu()"
-          (mouseleave)="closeLangMenu()"
-          [style.width]="isLangMenuOpen ? '196px' : '48px'"
-          class="flex items-center justify-left h-10 gap-2 pr-2 bg-g000 rounded-xl overflow-hidden transition-all duration-700 ease-out">
-          
-          <div class="flex items-center justify-center min-w-12 h-12 flex-shrink-0">
-            <span class="material-icons-outlined text-g600 text-xl">
-              language
-            </span>
-          </div>
-
-          <div 
-            [class.opacity-100]="isLangMenuOpen"
-            [class.opacity-0]="!isLangMenuOpen"
-            class="flex gap-1 pr-0 transition-opacity duration-500 delay-200">
-            <button 
+          <div
+            *ngIf="langOpen && !isLoginPage"
+            class="absolute right-0 mt-2 w-40 bg-white border border-stroke rounded-md shadow-lg p-2 flex flex-col gap-1 z-20">
+            <button
               *ngFor="let lang of languages"
               (click)="switchLanguage(lang.code)"
-              [class.bg-white]="currentLang === lang.code"
-              [class.text-g600]="currentLang === lang.code"
-              [class.font-bold]="currentLang === lang.code"
-              [class.shadow-md]="currentLang === lang.code"
-              class="w-10 h-8 rounded-md hover:bg-g100 hover:text-g600 transition-all duration-200 text-sm font-medium text-g400 whitespace-nowrap">
+              [class.bg-g000]="currentLang === lang.code"
+              class="w-full text-left px-4 py-2 rounded-lg text-sm text-g600 hover:bg-hover transition-colors">
               {{ lang.label }}
             </button>
           </div>
         </div>
+
+        <button
+          *ngIf="!isLoginPage"
+          (click)="toggleMenu()"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl text-g600 hover:bg-g000 transition-colors">
+          <span class="material-icons-outlined">
+            {{ menuOpen ? 'close' : 'menu' }}
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile -->
+    <div 
+      *ngIf="menuOpen && !isLoginPage" 
+      class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-stroke shadow-lg z-30 flex flex-col gap-2 px-6 py-4">
+      <a (click)="closeMenu()"
+         routerLink="/guest/home"
+         routerLinkActive="font-semibold"
+         class="block w-full text-left px-4 py-3 rounded-lg  text-g600 font-regular uppercase tracking-wide">
+         {{ t.home | translate }}
+      </a>
+      <a (click)="closeMenu()"
+         routerLink="/guest/menu"
+         routerLinkActive="!font-semibold"
+         class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+         {{ t.menu | translate }}
+      </a>
+      <a (click)="closeMenu()"
+         routerLink="/guest/reservation"
+         routerLinkActive="!font-semibold"
+         class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+         {{ t.reservation | translate }}
+      </a>
+      <a (click)="closeMenu()"
+         routerLink="/guest/contacts"
+         routerLinkActive="!font-semibold"
+         class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+         {{ t.contacts | translate }}
+      </a>
     </div>
   </div>
 </nav>

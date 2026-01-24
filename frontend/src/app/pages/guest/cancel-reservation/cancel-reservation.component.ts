@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { ToastService } from '../../shared/services/toast.service';
-import { ReservationService } from '../../services/reservation.service';
+import { ToastService } from '../../../shared/services/toast.service';
+import { ReservationService } from '../../../services/reservation.service';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({

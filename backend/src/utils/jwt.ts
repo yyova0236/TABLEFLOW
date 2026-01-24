@@ -10,17 +10,17 @@ import {
 import {token} from "morgan";
 
 export function generateAccessToken(id: string) {
-  const exp = Number(getAccessExpiration());
+  const exp = getAccessExpiration();
   return jwt.sign({ id }, getJWTAccess(), { expiresIn: exp });
 }
 
 export function generateRefreshToken(id: string) {
-  const exp = Number(getRefreshExpiration());
+  const exp = getRefreshExpiration();
   return jwt.sign({ id }, getJWTRefresh(), { expiresIn: exp });
 }
 
 export function generateInviteToken(id: string) {
-  const exp = Number(getInviteExpiration());
+  const exp = getInviteExpiration();
   return jwt.sign({ id }, getJWTInvite(), { expiresIn: exp });
 }
 

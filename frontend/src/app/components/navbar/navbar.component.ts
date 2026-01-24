@@ -10,15 +10,15 @@ import { filter } from 'rxjs/operators';
 })
 export class NavbarComponent {
   isHomePage = false;
+  isLoginPage = false;
   currentLang: string;
+  menuOpen = false;
+  langOpen = false;
   languages = [
-    { code: 'en', label: 'EN', flag: '🇬🇧' },
-    { code: 'ua', label: 'UA', flag: '🇺🇦' },
-    { code: 'de', label: 'DE', flag: '🇩🇪' }
+    { code: 'en', label: 'English' },
+    { code: 'ua', label: 'Ukrainian' },
+    { code: 'de', label: 'German' }
   ];
-  
-  isLangMenuOpen = false;
-  private closeTimeout: any;
 
   // translations
   t = {
@@ -33,12 +33,17 @@ export class NavbarComponent {
     private translate: TranslateService
   ) {
     this.isHomePage = this.router.url === '/home' || this.router.url === '/';
+    this.isLoginPage = this.router.url === '/login';
     
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
-      this.isHomePage = event.url === '/home' || event.url === '/';
+      this.isHomePage = event.url === '/home' || event.url === '/' || event.url === '/guest/home';
+      this.isLoginPage = event.url === '/login';
     });
+
+    const storedLang = localStorage.getItem('selectedLanguage');
+    if (storedLang) this.translate.use(storedLang);
 
     this.currentLang = this.translate.currentLang || 'en';
     
@@ -47,31 +52,21 @@ export class NavbarComponent {
     });
   }
 
-  openLangMenu() {
-    if (this.closeTimeout) {
-      clearTimeout(this.closeTimeout);
-    }
-    this.isLangMenuOpen = true;
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
   }
 
-  closeLangMenu() {
-    this.closeTimeout = setTimeout(() => {
-      this.isLangMenuOpen = false;
-    }, 5000);
+  closeMenu() {
+    this.menuOpen = false;
+  }
+
+  toggleLangMenu() {
+    this.langOpen = !this.langOpen;
   }
 
   switchLanguage(lang: string) {
     this.translate.use(lang);
     localStorage.setItem('selectedLanguage', lang);
-    
-    setTimeout(() => {
-      this.isLangMenuOpen = false;
-    }, 1000);
-  }
-
-  keepMenuOpen() {
-    if (this.closeTimeout) {
-      clearTimeout(this.closeTimeout);
-    }
+    this.langOpen = false;
   }
 }

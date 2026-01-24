@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import type { StringValue } from "ms";
 dotenv.config();
 
 export const getApiVersion = (): string => {
@@ -60,20 +61,20 @@ export const getJWTInvite = (): string => {
   return invite;
 }
 
-export const getAccessExpiration = (): string => {
+export const getAccessExpiration = (): StringValue => {
   const exp = process.env.JWT_ACCESS_EXPIRATION;
   if (!exp) throw new Error("ENV error: JWT_ACCESS_EXPIRATION is missing");
-  return exp;
+  return exp as StringValue;
 }
 
-export const getRefreshExpiration = (): string => {
+export const getRefreshExpiration = (): StringValue => {
   const exp = process.env.JWT_REFRESH_EXPIRATION;
   if (!exp) throw new Error("ENV error: JWT_REFRESH_EXPIRATION is missing");
-  return exp;
+  return exp as StringValue;
 }
 
-export const getInviteExpiration = (): string => {
+export const getInviteExpiration = (): StringValue => {
   const exp = process.env.JWT_INVITE_EXPIRATION;
   if (!exp) throw new Error("ENV error: JWT_INVITE_EXPIRATION is missing");
-  return exp;
+  return exp as StringValue;
 }

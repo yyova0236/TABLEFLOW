@@ -3,8 +3,8 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { ReservationService, AvailabilityWindow, Table } from '../../services/reservation.service';
-import { ToastService } from '../../shared/services/toast.service';
+import { ReservationService, AvailabilityWindow, Table } from '../../../services/reservation.service';
+import { ToastService } from '../../../shared/services/toast.service';
 
 @Component({
   selector: 'app-reservation',
@@ -22,6 +22,7 @@ export class ReservationComponent implements OnInit {
   minDate: string = '';
   minTime: string = '12:00';
   maxTime: string = '22:00';
+  lastClosedToastDate: string | null = null;
   
   availableTables: Table[] = [];
   selectedTable: Table | null = null;
@@ -264,7 +265,28 @@ export class ReservationComponent implements OnInit {
     }
   }
 
+  onGuestsChange() {
+    const value = Number(this.guests);
+    if (!Number.isFinite(value) || value < 1) {
+      this.guests = 1;
+    } else {
+      this.guests = Math.floor(value);
+    }
+    this.checkDateAndTimeComplete();
+  }
+
   checkDateAndTimeComplete() {
+    if (this.date && this.isRestaurantClosed(this.date)) {
+      if (this.lastClosedToastDate !== this.date) {
+        this.toastService.show('Restaurant is closed on this date. Please choose another date.', 'error');
+        this.lastClosedToastDate = this.date;
+      }
+      this.showTables = false;
+      return;
+    } else {
+      this.lastClosedToastDate = null;
+    }
+
     if (this.date && this.time) {
       this.loadAvailableTables();
     } else {
@@ -283,7 +305,7 @@ export class ReservationComponent implements OnInit {
   onDateChange() {
     this.updateMinTime();
     this.setDefaultTime();
-    this.checkFormComplete();
+    this.checkDateAndTimeComplete();
   }
 
   loadAvailableTables() {

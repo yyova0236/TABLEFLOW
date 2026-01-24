@@ -7,7 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRippleModule } from '@angular/material/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HttpClient, HttpClientModule, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
@@ -17,14 +17,15 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { HomeComponent } from './pages/home/home.component';
-import { MenuComponent } from './pages/menu/menu.component';
-import { ReviewComponent } from './pages/review/review.component';
-import { SuccessComponent } from './pages/success/success.component';
-import { CancelReservationComponent } from './pages/cancel-reservation/cancel-reservation.component';
+import { HomeComponent } from './pages/guest/home/home.component';
+import { MenuComponent } from './pages/guest/menu/menu.component';
+import { ReviewComponent } from './pages/guest/review/review.component';
+import { SuccessComponent } from './pages/guest/success/success.component';
+import { CancelReservationComponent } from './pages/guest/cancel-reservation/cancel-reservation.component';
 import { ToastComponent } from './shared/components/toast/toast.component';
-import { ContactsComponent } from './pages/contacts/contacts.component';
+import { ContactsComponent } from './pages/guest/contacts/contacts.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
+import { LoginComponent } from './auth/login/login.component';
 import { ManagerMenuComponent } from './pages/managerMenu/managerMenu.component';
 
 @NgModule({
@@ -38,14 +39,16 @@ import { ManagerMenuComponent } from './pages/managerMenu/managerMenu.component'
     SuccessComponent,
     CancelReservationComponent,
     ContactsComponent,
+    LoginComponent,
     KitchenComponent,
     ManagerMenuComponent
   ],
   imports: [
     BrowserModule,
-    CommonModule, 
+    CommonModule,
+    HttpClientModule,
     AppRoutingModule,
-    FormsModule,  
+    FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatRippleModule,

@@ -3,7 +3,8 @@ import {LoginRequest} from "./auth.types";
 import AuthService from "./auth.service";
 import {getNodeEnv} from "@/utils";
 import {generateAccessToken, generateRefreshToken, verifyInviteToken, verifyRefreshToken} from "@/utils/jwt";
-import {PasswordAlreadyExistsError, UserDoesNotExistError} from "@/utils/errors";
+import {PasswordAlreadyExistsError, PasswordIsNotSetError, UserDoesNotExistError} from "@/utils/errors";
+import { error } from "console";
 
 export default class AuthController {
   private service = new AuthService();
@@ -54,6 +55,8 @@ export default class AuthController {
 
       return res.status(200).json({...user});
     } catch (err: unknown) {
+      console.error(err);
+      if (err instanceof PasswordIsNotSetError) res.status(400).json({message: err.message});
       const message = err instanceof Error ? err.message : 'Unknown error';
       return res.status(500).json({message});
     }

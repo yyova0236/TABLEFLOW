@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { MenuService, DishDTO } from '../../services/menu.service';
+import { MenuService, DishDTO } from '../../../services/menu.service';
 
 @Component({
   selector: 'app-menu',
@@ -8,7 +8,6 @@ import { MenuService, DishDTO } from '../../services/menu.service';
   styleUrl: './menu.component.css'
 })
 export class MenuComponent implements OnInit {
-  
   categories: { id: string, name: string }[] = [];
   activeCategory: string = '';
   selectedDish: DishDTO | null = null;
@@ -78,6 +77,31 @@ export class MenuComponent implements OnInit {
       });
       
       this.activeCategory = categoryId;
+      this.scrollCategoryNavToShowNext(categoryId);
+    }
+  }
+
+  scrollCategoryNavToShowNext(categoryId: string) {
+    const currentIndex = this.categories.findIndex(cat => cat.id === categoryId);
+    if (currentIndex < this.categories.length - 1) {
+      const navContainer = document.querySelector('.overflow-x-auto.scrollbar-hide') as HTMLElement;
+      const buttons = navContainer?.querySelectorAll('button');
+      
+      if(navContainer && buttons && buttons[currentIndex]) {
+        const nextButton = buttons[currentIndex + 1];
+        
+        if(nextButton) {
+          const containerWidth = navContainer.offsetWidth;
+          const nextButtonRight = nextButton.offsetLeft +nextButton.offsetWidth;
+          
+          const scrollPosition = nextButtonRight - containerWidth + 20;
+          
+          navContainer.scrollTo({
+            left: Math.max(0, scrollPosition),
+            behavior: 'smooth'
+          });
+        }
+      }
     }
   }
 
@@ -121,8 +145,8 @@ export class MenuComponent implements OnInit {
     document.body.style.overflow = 'auto';
   }
 
-  formatPrice(price: number): string {
-    return price.toFixed(2);
+  formatPrice(price: number | undefined): string {
+    return price ? price.toFixed(2) : '0.00';
   }
 
   formatPrepTime(minutes: number): string {

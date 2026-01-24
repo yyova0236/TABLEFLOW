@@ -1,4 +1,5 @@
 import mongoose, {Types} from "mongoose";
+import bcrypt from "bcrypt";
 
 // these paths need to be in exactly this form to run the script separately from the app
 // ignore the warning when commiting
@@ -10,17 +11,17 @@ import {
   RestaurantModel,
   DishTagModel,
   IDishTag,
-  StaffModel,
+  StaffModel, IStaff,
   TableModel,
   BookingModel,
   IMenuCategory,
   MenuCategoryModel,
   OpeningHoursModel
 } from "@/db";
-import {BookingStatus, OrderItemStatus} from "../enums";
+import {BookingStatus, OrderItemStatus, StaffRole} from "../enums";
 
 // data
-import {categories, staff, tables, dishTags, openingHours, restaurantData} from "./seedData";
+import {categories, tables, dishTags, openingHours, restaurantData} from "./seedData";
 
 import {getDatabase} from "@/utils";
 import {Dish_DishTagModel} from "@/db/models/Dish_DishTags";
@@ -31,6 +32,14 @@ const DATABASE = getDatabase();
 
 async function seed() {
   await mongoose.connect(DATABASE);
+
+  const staff: Partial<IStaff>[] = [
+    { name: "Alice", email: "alice@test.com", passwordHash: await bcrypt.hash("hash1", 10), role: StaffRole.manager },
+    { name: "Bob", email: "bob@test.com", passwordHash: await bcrypt.hash("hash2", 10), role: StaffRole.waiter },
+    { name: "Charlie", email: "charlie@test.com", passwordHash: await bcrypt.hash("hash3", 10), role: StaffRole.waiter },
+    { name: "Dave", email: "dave@test.com", passwordHash: await bcrypt.hash("hash4", 10), role: StaffRole.waiter },
+    { name: "Eve", email: "eve@test.com", passwordHash: await bcrypt.hash("hash5", 10), role: StaffRole.waiter },
+  ];
 
   await MenuCategoryModel.insertMany(categories);
   await StaffModel.insertMany(staff);
