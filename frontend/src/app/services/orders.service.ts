@@ -14,6 +14,15 @@ export interface OrderData {
   serveTime: number;
 }
 
+export interface UpdateStatusRequest {
+  status: string;
+}
+
+export interface UpdateStatusResponse {
+  message: string,
+  order: OrderData
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -25,5 +34,10 @@ export class OrdersService {
   // Returns Array with all items of "orderItems"
   getOrders(): Observable<{ Orders: OrderData[] }> {
     return this.http.get<{ Orders: OrderData[] }>(`${this.baseUrl}/orders`);
+  }
+
+  // Updates Status to Parameter 'status' containing new Status
+  updateStatus(id: string, status: UpdateStatusRequest): Observable<UpdateStatusResponse> {
+    return this.http.put<UpdateStatusResponse>(`${this.baseUrl}/orders/${id}`, status);
   }
 }
