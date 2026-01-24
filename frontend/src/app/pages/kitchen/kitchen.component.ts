@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { OrdersService, OrderData } from '../../services/orders.service';
+import { OrdersService, OrderData, UpdateStatusRequest, UpdateStatusResponse } from '../../services/orders.service';
 
 @Component({
   selector: 'app-kitchen',
@@ -55,5 +55,16 @@ export class KitchenComponent implements OnInit {
         }
       });
     }, 3000);
+  }
+
+
+  // Updates status of given order to given status
+  updateStatus(order : OrderData, status: string) {
+    const newStatus: UpdateStatusRequest = { status: status };
+    this.ordersService.updateStatus(order.id, newStatus).subscribe({
+      error: (err) => {
+        console.error('Failed to update order status:', err);
+      }
+    });
   }
 }

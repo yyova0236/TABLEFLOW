@@ -15,7 +15,7 @@
         <!-- order loop -->
         @for (order of orders; track order.id) {
           @if (order.status == "preparing") {
-            <li class="orderPrep">
+            <li class="orderPrep" (click)="updateStatus(order, 'ready')">
               <div class="tables">{{ order.table }}</div>
               <div class="quantity">{{ order.quantity }}</div>
               <div class="dish">{{ order.dishName }}</div>
@@ -23,7 +23,7 @@
             </li>
           }
           @if (order.status == "ready") {
-            <li class="orderReady">
+            <li class="orderReady" (click)="updateStatus(order, 'preparing')">
               <div class="tables">{{ order.table }}</div>
               <div class="quantity">{{ order.quantity }}</div>
               <div class="dish">{{ order.dishName }}</div>
