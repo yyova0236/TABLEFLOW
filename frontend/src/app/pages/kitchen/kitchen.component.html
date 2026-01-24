@@ -14,11 +14,23 @@
       <ul class="order_List">
         <!-- order loop -->
         @for (order of orders; track order.id) {
-          <li class="order">
-            <div class="tables">{{ order.table }}</div>
-            <div class="quantity">{{ order.quantity }}</div>
-            <div class="dish">{{ order.dishName }}</div>
-          </li>
+          @if (order.status == "preparing") {
+            <li class="orderPrep">
+              <div class="tables">{{ order.table }}</div>
+              <div class="quantity">{{ order.quantity }}</div>
+              <div class="dish">{{ order.dishName }}</div>
+              <div class="time">{{ order.orderTime }}</div>
+            </li>
+          }
+          @if (order.status == "ready") {
+            <li class="orderReady">
+              <div class="tables">{{ order.table }}</div>
+              <div class="quantity">{{ order.quantity }}</div>
+              <div class="dish">{{ order.dishName }}</div>
+              <div class="time">{{ order.orderTime }}</div>
+            </li>
+          }
+
         }
     </ul>
   </div>
