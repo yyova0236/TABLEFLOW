@@ -2,8 +2,8 @@
   
   <!-- category nav -->
   <div class="sticky bg-white top-[76px] sm:top-[92px] z-40">
-    <div class="max-w-[1200px] mx-auto py-4 px-4 sm:px-0">
-      <div class="flex gap-4 overflow-x-auto scrollbar-hide">
+    <div class="max-w-[1200px] mx-auto py-4 px-6 lg:px-0">
+      <div class="flex gap-4 pr-2 overflow-x-auto scrollbar-hide">
         <button 
           *ngFor="let category of categories"
           (click)="scrollToCategory(category.id)"
@@ -23,7 +23,7 @@
   </div>
 
   <!-- menu -->
-  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto pt-6 pb-10 px-4 sm:px-0">
+  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto pt-6 pb-10 px-6 lg:px-0">
     
     <!-- categories navigation -->
     <section *ngFor="let category of categories" [id]="category.id" class="scroll-mt-[140px]">
@@ -34,16 +34,16 @@
         <ng-container *ngFor="let dish of dishesByCategory[category.id]; let i = index">
           
           <!-- dish card -->
-          <div class="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 cursor-pointer hover:bg-hover p-5 rounded-lg transition-colors" 
+          <div class="flex flex-row items-start items-center gap-6 md:gap-8 cursor-pointer hover:bg-hover p-2 md:p-5 rounded-lg transition-colors" 
                (click)="openDishModal(dish)">
             <img
               [src]="dish.photoUrl"
               [alt]="dish.name"
-              class="w-full h-40 md:w-32 md:h-32 object-cover rounded"/>
+              class="w-32 h-32 flex-shrink-0 object-cover rounded"/>
             <div class="w-full flex flex-col gap-1 justify-center md:grid md:grid-cols-[1fr_auto] md:auto-rows-min md:gap-x-6">
-              <p class="text-lg font-medium text-g600 md:col-start-1 md:row-start-1">{{ dish.name }}</p>
-              <span class="text-g600 font-medium md:col-start-2 md:row-start-1 md:justify-self-end">{{ formatPrice(dish.price) }} €</span>
-              <p class="text-sm font-regular text-g600 md:col-start-1 md:row-start-2">
+              <p class="text-md md:text-lg font-medium text-g600 md:col-start-1 md:row-start-1">{{ dish.name }}</p>
+              <span class="text-md md:text-lg text-g600 font-medium md:col-start-2 md:row-start-1 md:justify-self-end">{{ formatPrice(dish.price) }} €</span>
+              <p class="text-sm font-regular text-g600 md:col-start-1 md:row-start-2 line-clamp-1">
                 {{ dish.description }}
               </p>
               <div class="flex flex-row gap-2 mt-2 flex-wrap md:col-start-1 md:row-start-3">
@@ -68,30 +68,30 @@
 <div *ngIf="selectedDish" 
      class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" 
      (click)="closeDishModal()">
-  <div class="bg-white rounded-2xl max-w-[1200px] w-full px-4 sm:px-8 pt-5 pb-8 relative" 
+  <div class="bg-white rounded-2xl max-w-[1200px] w-full px-6 sm:px-8 pt-4 md:pt-5 pb-6 md:pb-8 relative" 
        (click)="$event.stopPropagation()">
 
-    <div class="flex flex-col gap-6">
+    <div class="flex flex-col gap-2 md:gap-6">
       <div class="relative flex flex-row items-center justify-between w-full gap-4">
         <!-- title -->
-        <h2 class="flex-1 text-2xl font-medium text-g600 pr-16 break-words">{{ selectedDish.name }}</h2>
+        <h2 class="flex-1 text-xl md:text-2xl font-medium text-g600 pr-16 break-words">{{ selectedDish.name }}</h2>
 
         <!-- close button -->
         <button (click)="closeDishModal()"
               class="flex-shrink-0 text-g600 hover:text-g500 transition-colors">
-          <span class="material-symbols-rounded text-4xl">close</span>
+          <span class="material-symbols-rounded text-2xl md:text-4xl">close</span>
         </button>
       </div>
 
-      <div class="flex flex-col md:flex-row gap-6 md:gap-10 items-start md:items-center">
+      <div class="flex flex-col md:flex-row gap-6 md:gap-10 items-start md:items-start">
         <!-- image -->
         <img
           [src]="selectedDish.photoUrl"
           [alt]="selectedDish.name"
-          class="w-full h-64 md:w-80 md:h-80 object-cover rounded-xl"/>
+          class="w-full h-72 md:w-96 md:h-96 flex-shrink-0 object-cover rounded-xl"/>
 
         <!-- details -->
-        <div class="flex-1 flex flex-col gap-4">
+        <div class="flex-1 flex flex-col gap-4 max-h-96 overflow-y-auto pr-2">
           <!-- price -->
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">euro</span>

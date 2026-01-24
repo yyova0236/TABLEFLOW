@@ -25,14 +25,10 @@ export const categories: Partial<IMenuCategory>[] = [
   { name: "Soups", sortOrder: 2},
   { name: "Main dishes", sortOrder: 3},
   { name: "Side Dishes", sortOrder: 4},
-  { name: "Salads", sortOrder: 5},
-  { name: "Burgers", sortOrder: 6},
-  { name: "Pizza", sortOrder: 7},
-  { name: "Sauces", sortOrder: 8},
-  { name: "Desserts", sortOrder: 9},
-  { name: "Hot Drinks", sortOrder: 10},
-  { name: "Cold Drinks", sortOrder: 11},
-  { name: "Alcohol", sortOrder: 12},
+  { name: "Desserts", sortOrder: 5},
+  { name: "Hot Drinks", sortOrder: 6},
+  { name: "Cold Drinks", sortOrder: 7},
+  { name: "Alcohol Drinks", sortOrder: 8},
 ]
 
 // --- Tables ---
