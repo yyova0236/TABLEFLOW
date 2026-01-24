@@ -21,7 +21,7 @@ export class MailerService {
       secure, // true for 465, false for 587
       auth
     });
-    this.user = user || "TABLEFLOW";
+    this.user = user || "noreply@tableflow.com";
   }
 
   private getTemplate(templateName: string, context: any): string {
@@ -35,7 +35,7 @@ export class MailerService {
     try {
       const {htmlFileName, ...options} = mailData;
       const html = htmlFileName? this.getTemplate(htmlFileName, personalData): undefined;
-      const from = `"TABLEFLOW - " <${this.user}>`;
+      const from = `"TABLEFLOW" <${this.user}>`;
       const info = await this.transporter.sendMail({from, html, ...options});
       console.log("Message sent: %s", info.messageId);
       return info;
