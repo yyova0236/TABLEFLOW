@@ -25,6 +25,7 @@ import { CancelReservationComponent } from './pages/cancel-reservation/cancel-re
 import { ToastComponent } from './shared/components/toast/toast.component';
 import { ContactsComponent } from './pages/contacts/contacts.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
+import { ManagerMenuComponent } from './pages/managerMenu/managerMenu.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +38,8 @@ import { KitchenComponent } from './pages/kitchen/kitchen.component';
     SuccessComponent,
     CancelReservationComponent,
     ContactsComponent,
-    KitchenComponent
+    KitchenComponent,
+    ManagerMenuComponent
   ],
   imports: [
     BrowserModule,

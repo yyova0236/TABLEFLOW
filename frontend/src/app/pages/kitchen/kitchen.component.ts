@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { OrdersService, OrderDataUsed } from '../../services/orders.service';
+import { OrdersService, OrderData } from '../../services/orders.service';
 
 @Component({
   selector: 'app-kitchen',
@@ -15,7 +15,7 @@ export class KitchenComponent implements OnInit {
     loading: 'KITCHEN.LOADING'
   }
 
-  orders: OrderDataUsed[] = [];
+  orders: OrderData[] = [];
   isLoading = true;
 
   constructor(private ordersService: OrdersService) {}
@@ -25,7 +25,7 @@ export class KitchenComponent implements OnInit {
   }
 
 
-  // Polling for real-time Order retrieval
+  // Polling for real-time Order retrieval  Currently: 3 Seconds
   start() {
     const intervalId = setInterval(async () => {
       this.ordersService.getOrders().subscribe({
@@ -34,9 +34,18 @@ export class KitchenComponent implements OnInit {
             id: order.id,
             quantity: order.quantity,
             status: order.status,
-            dishName: this.getDishName(order.id),
-            table: this.getOrderTable(order.id)
+            dishName: order.dishName,
+            table: order.table,
+            orderTime: order.orderTime,
+            serveTime: order.serveTime
           }));
+
+
+          // Filter out non-relevant Orders
+          this.orders = this.orders.filter(order => {
+            order.status == "preparing" || order.status == "ready";
+          })
+
 
           this.isLoading = false;
         },
@@ -45,34 +54,6 @@ export class KitchenComponent implements OnInit {
           this.isLoading = false;
         }
       });
-    }, 10000);
+    }, 3000);
   }
-
-  // Returns name of given orders dish
-  getDishName( id : string ) : string {
-    this.ordersService.getDishNameService(id).subscribe({
-      next: (response) => {
-        return response.name;
-      },
-      error: (err) => {
-        console.log('Failed to load order dish name', err);
-      }
-    })
-
-    return "Dish Name Could Not Be Loaded";
-  }
-
-  getOrderTable( id : string ) : string {
-    this.ordersService.getOrderTableService(id).subscribe({
-      next: (response) => {
-        return response.table;
-      },
-      error: (err) => {
-        console.log('Failed to load order table', err);
-      }
-    })
-
-    return "Table Could Not Be Loaded";
-  }
-
 }

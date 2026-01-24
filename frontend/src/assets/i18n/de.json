@@ -46,5 +46,8 @@
   "KITCHEN": {
     "ORDERS": "Bestellungen",
     "LOADING": "Bestellungen werden geladen..."
+  },
+  "MANAGER": {
+    "LOADING": "Managersicht wird geladen..."
   }
 }

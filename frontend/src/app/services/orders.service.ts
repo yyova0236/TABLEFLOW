@@ -3,21 +3,15 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@/environments/environment';
 
-export interface OrderData {
-  id: string;
-  bookingId: string;
-  dishId: string;
-  guestId: string;
-  quantity: number;
-  status: string;
-}
 
-export interface OrderDataUsed {
+export interface OrderData {
   id: string;
   dishName: string;
   quantity: number;
   table: string;
   status: string;
+  orderTime: number;
+  serveTime: number;
 }
 
 @Injectable({
@@ -31,15 +25,5 @@ export class OrdersService {
   // Returns Array with all items of "orderItems"
   getOrders(): Observable<{ Orders: OrderData[] }> {
     return this.http.get<{ Orders: OrderData[] }>(`${this.baseUrl}/orders`);
-  }
-
-  // Returns Name of given orders Dish
-  getDishNameService(orderId : string): Observable<{ name : string }> {
-    return this.http.get<{ name : string }>(`${this.baseUrl}/orders/${orderId}`);
-  }
-
-  // Returns Table of given order
-  getOrderTableService(orderId : string): Observable<{ table : string}> {
-    return this.http.get<{ table : string }>(`${this.baseUrl}/orderTable/${orderId}`);
   }
 }
