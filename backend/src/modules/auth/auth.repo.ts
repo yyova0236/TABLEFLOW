@@ -5,11 +5,13 @@ export default class AuthRepo {
   async findStaffByEmail(emailToFind: string): Promise<Staff | null> {
     const result = await StaffModel.findOne({email: emailToFind}).exec();
     if (!result) return null;
-    return {
-      ...result,
-      id: result._id.toString(),
-      createdAt: result.createdAt.toISOString(),
-    };
+    const obj = result.toObject();
+
+  return {
+    ...obj,
+    id: obj._id.toString(),
+    createdAt: obj.createdAt.toISOString(),
+  };
   }
 
   async findStaff(id: string): Promise<Staff | null> {

@@ -3,12 +3,14 @@ import { Router, Request, Response } from 'express';
 // routers
 import {menuRouter} from "@/modules/menu";
 import {guestRouter} from "@/modules/guest";
-import { waiterRouter } from '@/modules/waiter';
+import {waiterRouter} from '@/modules/waiter';
+import {authRouter} from "@/modules/auth";
 import {restaurantRouter} from "@/modules/restaurant";
 
 // main router
 const router = Router();
 
+router.use("/auth", authRouter);
 router.use("/menu", menuRouter);
 router.use("/guest", guestRouter);
 router.use("/waiter", waiterRouter);
