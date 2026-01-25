@@ -10,6 +10,6 @@ const orderItemSchema = new Schema<IOrderItem>({
   guestId: { type: String, required: true },
   quantity: { type: Number, required: true, default: 1 },
   status: { type: String, enum: OrderItemStatus, required: true },
-})
+}, {timestamps: true})
 
 export const OrderItemsModel = model<IOrderItem>("OrderItem", orderItemSchema);

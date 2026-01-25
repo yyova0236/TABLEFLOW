@@ -38,7 +38,7 @@ async function seed() {
     { name: "Bob", email: "bob@test.com", passwordHash: await bcrypt.hash("hash2", 10), role: StaffRole.waiter },
     { name: "Charlie", email: "charlie@test.com", passwordHash: await bcrypt.hash("hash3", 10), role: StaffRole.waiter },
     { name: "Dave", email: "dave@test.com", passwordHash: await bcrypt.hash("hash4", 10), role: StaffRole.waiter },
-    { name: "Eve", email: "eve@test.com", passwordHash: await bcrypt.hash("hash5", 10), role: StaffRole.waiter },
+    { name: "kitchen", email: "kitchen@test.com", passwordHash: await bcrypt.hash("hash5", 10), role: StaffRole.kitchen },
   ];
 
   await MenuCategoryModel.insertMany(categories);
@@ -409,10 +409,10 @@ async function seed() {
 
 
   const orderItems = [
-    {bookingId: b1?._id, dishId: d1._id, guestId: g1?._id, quantity: 1, status: OrderItemStatus.served},
-    {bookingId: b1?._id, dishId: d1._id, guestId: g2?._id, quantity: 1, status: OrderItemStatus.served},
-    {bookingId: b2?._id, dishId: d4._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.served},
-    {bookingId: b2?._id, dishId: d4._id, guestId: g4?._id, quantity: 2, status: OrderItemStatus.served},
+    {bookingId: b1?._id, dishId: d1._id, guestId: g1?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b1?._id, dishId: d1._id, guestId: g2?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b2?._id, dishId: d4._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.cancelled},
+    {bookingId: b2?._id, dishId: d4._id, guestId: g4?._id, quantity: 2, status: OrderItemStatus.cancelled},
     {bookingId: b2?._id, dishId: d5._id, guestId: g5?._id, quantity: 1, status: OrderItemStatus.served},
     {bookingId: b2?._id, dishId: d10._id, guestId: g6?._id, quantity: 1, status: OrderItemStatus.served}
   ]

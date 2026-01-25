@@ -30,14 +30,14 @@ export class KitchenComponent implements OnInit {
     const intervalId = setInterval(async () => {
       this.ordersService.getOrders().subscribe({
         next: (response) => {
-          this.orders = response.Orders.map(order => ({
+          this.orders = response.orders.map(order => ({
             id: order.id,
             quantity: order.quantity,
             status: order.status,
             dishName: order.dishName,
-            table: order.table,
-            orderTime: order.orderTime,
-            serveTime: order.serveTime
+            table: order.tableName,
+            orderedAt: order.orderedAt,
+            remainingMinutes: this.calcRemainingMinutes(order.orderedAt, order.preparationTime)
           }));
 
 
@@ -57,11 +57,24 @@ export class KitchenComponent implements OnInit {
     }, 3000);
   }
 
+  calcRemainingMinutes(orderedAt: string, preparationTime: number): number {
+  const now = new Date();
+  const ordered = new Date(orderedAt);
 
-  // Updates status of given order to given status
-  updateStatus(order : OrderData, status: string) {
-    const newStatus: UpdateStatusRequest = { status: status };
-    this.ordersService.updateStatus(order.id, newStatus).subscribe({
+  const passedMinutes = Math.floor(
+    (now.getTime() - ordered.getTime()) / 60000
+  );
+
+  return preparationTime - passedMinutes;
+}
+
+
+  // Returns name of given orders dish
+  getDishName( id : string ) : string {
+    this.ordersService.getDishNameService(id).subscribe({
+      next: (response) => {
+        return response.name;
+      },
       error: (err) => {
         console.error('Failed to update order status:', err);
       }

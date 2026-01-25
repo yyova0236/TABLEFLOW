@@ -142,7 +142,22 @@ export class LoginComponent {
         console.log('Login successful:', response);
         this.isLoading = false;
         this.toastService.show('Login successful!', 'success');
-        this.router.navigate([`/${this.selectedRole?.id}/home`]);
+        switch (this.selectedRole!.id) {
+          case 'kitchen':
+            this.router.navigate(['/kitchen']);
+            break;
+
+          case 'waiter':
+            this.router.navigate(['/waiter']);
+            break;
+
+          case 'manager':
+            this.router.navigate(['/manager']);
+            break;
+
+          default:
+            this.router.navigate(['/login']);
+        }
       },
       error: (error) => {
         console.error('Login failed:', error);
