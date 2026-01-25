@@ -30,12 +30,14 @@ export class KitchenComponent implements OnInit {
     const intervalId = setInterval(async () => {
       this.ordersService.getOrders().subscribe({
         next: (response) => {
-          this.orders = response.Orders.map(order => ({
+          this.orders = response.orders.map(order => ({
             id: order.id,
             quantity: order.quantity,
             status: order.status,
-            dishName: this.getDishName(order.id),
-            table: this.getOrderTable(order.id)
+            dishName: order.dishName,
+            table: order.tableName,
+            orderedAt: order.orderedAt,
+            remainingMinutes: this.calcRemainingMinutes(order.orderedAt, order.preparationTime)
           }));
 
           this.isLoading = false;
@@ -47,6 +49,18 @@ export class KitchenComponent implements OnInit {
       });
     }, 10000);
   }
+
+  calcRemainingMinutes(orderedAt: string, preparationTime: number): number {
+  const now = new Date();
+  const ordered = new Date(orderedAt);
+
+  const passedMinutes = Math.floor(
+    (now.getTime() - ordered.getTime()) / 60000
+  );
+
+  return preparationTime - passedMinutes;
+}
+
 
   // Returns name of given orders dish
   getDishName( id : string ) : string {

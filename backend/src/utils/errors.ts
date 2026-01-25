@@ -41,9 +41,18 @@ export class PasswordIsNotSetError extends Error {
 
 export class PasswordsDoNotMatchError extends Error {
   constructor() {
-      super("Passwords do not match error");
+      super("Passwords do not match");
       this.name = "PasswordsDoNotMatchError";
     }
+}
+
+// =============================== USERS ===============================
+
+export class RoleIsUndefinedError extends Error {
+  constructor() {
+    super("Role is undefined");
+    this.name = "RoleIsUndefinedError";
+  }
 }
 
 // =============================== WAITER ================================

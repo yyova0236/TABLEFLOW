@@ -2,10 +2,18 @@ import bcrypt from "bcrypt";
 import {LoginRequest, Staff} from "./auth.types";
 
 import AuthRepo from "./auth.repo";
-import {PasswordAlreadyExistsError, PasswordIsNotSetError, UserDoesNotExistError, PasswordsDoNotMatchError} from "@/utils/errors";
+import {PasswordAlreadyExistsError, PasswordIsNotSetError, UserDoesNotExistError, PasswordsDoNotMatchError, RoleIsUndefinedError} from "@/utils/errors";
+import { StaffRole } from "@/db/enums";
 
 export default class AuthService {
   private repo = new AuthRepo();
+
+  async getRole(id: string): Promise<StaffRole> {
+    const user = await this.repo.findStaff(id);
+    if (!user) throw new UserDoesNotExistError();
+    if (!user.role) throw new RoleIsUndefinedError();
+    return user?.role;
+  }
 
   async login(data: LoginRequest): Promise<Staff> {
     const existingRecord = await this.repo.findStaffByEmail(data.email);

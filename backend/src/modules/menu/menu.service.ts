@@ -16,7 +16,7 @@ export class MenuService {
 
     const tags = await Promise.all(
       dishTags.map(async t => {
-        const tag = await this.repo.getTag(t.tagId);
+        const tag = await this.repo.getTag(t.tagId.toString());
         return tag?.name || "";
       })
     );

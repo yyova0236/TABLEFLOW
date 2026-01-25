@@ -10,6 +10,10 @@ export interface OrderData {
   guestId: string;
   quantity: number;
   status: string;
+  dishName: string;
+  tableName: string;
+  orderedAt: string;
+  preparationTime: number;
 }
 
 export interface OrderDataUsed {
@@ -18,6 +22,8 @@ export interface OrderDataUsed {
   quantity: number;
   table: string;
   status: string;
+  orderedAt: string;
+  remainingMinutes: number;
 }
 
 @Injectable({
@@ -29,8 +35,8 @@ export class OrdersService {
   constructor(private http: HttpClient) {}
 
   // Returns Array with all items of "orderItems"
-  getOrders(): Observable<{ Orders: OrderData[] }> {
-    return this.http.get<{ Orders: OrderData[] }>(`${this.baseUrl}/orders`);
+  getOrders(): Observable<{ orders: OrderData[] }> {
+    return this.http.get<{ orders: OrderData[] }>(`${this.baseUrl}/orders`);
   }
 
   // Returns Name of given orders Dish
