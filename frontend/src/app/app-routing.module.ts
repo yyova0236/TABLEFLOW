@@ -40,6 +40,8 @@ const routes: Routes = [
   { path: 'home', redirectTo: '/guest/home', pathMatch: 'full' },
   { path: 'menu', redirectTo: '/guest/menu', pathMatch: 'full' },
   { path: 'reservation', redirectTo: '/guest/reservation', pathMatch: 'full' },
+  { path: 'reservation/review', redirectTo: '/guest/reservation/review', pathMatch: 'full' },
+  { path: 'reservation/success', redirectTo: '/guest/reservation/success', pathMatch: 'full' },
   { path: 'contacts', redirectTo: '/guest/contacts', pathMatch: 'full' },
   { path: 'cancel-reservation', redirectTo: '/guest/cancel-reservation', pathMatch: 'full' },
 
