@@ -16,15 +16,10 @@ export interface OrderData {
   preparationTime: number;
 }
 
-export interface OrderData {
-  id: string;
-  dishName: string;
-  quantity: number;
-  table: string;
-  status: string;
-  orderedAt: string;
+export interface OrderDataToUse extends Omit<OrderData, 'preparationTime' | 'bookingId' | 'dishId' | 'guestId'> {
   remainingMinutes: number;
 }
+
 
 @Injectable({
   providedIn: 'root'
@@ -37,10 +32,5 @@ export class OrdersService {
   // Returns Array with all items of "orderItems"
   getOrders(): Observable<{ orders: OrderData[] }> {
     return this.http.get<{ orders: OrderData[] }>(`${this.baseUrl}/orders`);
-  }
-
-  // Updates Status to Parameter 'status' containing new Status
-  updateStatus(id: string, status: UpdateStatusRequest): Observable<UpdateStatusResponse> {
-    return this.http.put<UpdateStatusResponse>(`${this.baseUrl}/orders/${id}`, status);
   }
 }

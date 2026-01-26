@@ -7,7 +7,7 @@
           TABLEFLOW
         </a>
         
-        <div *ngIf="!isLoginPage" class="hidden md:flex items-center gap-6">
+        <div *ngIf="!(isLoginPage || isKitchenPage)" class="hidden md:flex items-center gap-6">
           <a routerLink="/guest/home"
              routerLinkActive="font-semibold"
              [routerLinkActiveOptions]="{exact: true}"
