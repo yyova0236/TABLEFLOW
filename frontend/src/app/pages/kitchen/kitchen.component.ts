@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { OrdersService, OrderData, UpdateStatusRequest, UpdateStatusResponse } from '../../services/orders.service';
+import { OrdersService, OrderData, OrderDataToUse } from '../../services/orders.service';
 
 @Component({
   selector: 'app-kitchen',
@@ -15,7 +15,7 @@ export class KitchenComponent implements OnInit {
     loading: 'KITCHEN.LOADING'
   }
 
-  orders: OrderData[] = [];
+  orders: OrderDataToUse[] = [];
   isLoading = true;
 
   constructor(private ordersService: OrdersService) {}
@@ -35,17 +35,18 @@ export class KitchenComponent implements OnInit {
             quantity: order.quantity,
             status: order.status,
             dishName: order.dishName,
-            table: order.tableName,
+            tableName: order.tableName,
             orderedAt: order.orderedAt,
             remainingMinutes: this.calcRemainingMinutes(order.orderedAt, order.preparationTime)
           }));
 
-
+          console.log("orders: ", this.orders);
           // Filter out non-relevant Orders
           this.orders = this.orders.filter(order => {
-            order.status == "preparing" || order.status == "ready";
+            return order.status == "preparing" || order.status == "ready";
           })
 
+          console.log("orders: ", this.orders);
 
           this.isLoading = false;
         },
@@ -58,26 +59,13 @@ export class KitchenComponent implements OnInit {
   }
 
   calcRemainingMinutes(orderedAt: string, preparationTime: number): number {
-  const now = new Date();
-  const ordered = new Date(orderedAt);
+    const now = new Date();
+    const ordered = new Date(orderedAt);
 
-  const passedMinutes = Math.floor(
-    (now.getTime() - ordered.getTime()) / 60000
-  );
+    const passedMinutes = Math.floor(
+      (now.getTime() - ordered.getTime()) / 60000
+    );
 
-  return preparationTime - passedMinutes;
-}
-
-
-  // Returns name of given orders dish
-  getDishName( id : string ) : string {
-    this.ordersService.getDishNameService(id).subscribe({
-      next: (response) => {
-        return response.name;
-      },
-      error: (err) => {
-        console.error('Failed to update order status:', err);
-      }
-    });
+    return preparationTime - passedMinutes;
   }
 }

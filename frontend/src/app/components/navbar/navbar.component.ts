@@ -11,6 +11,7 @@ import { filter } from 'rxjs/operators';
 export class NavbarComponent {
   isHomePage = false;
   isLoginPage = false;
+  isKitchenPage = false;
   currentLang: string;
   menuOpen = false;
   langOpen = false;
@@ -34,12 +35,15 @@ export class NavbarComponent {
   ) {
     this.isHomePage = this.router.url === '/home' || this.router.url === '/';
     this.isLoginPage = this.router.url === '/login';
+    this.isKitchenPage = this.router.url === '/kitchen';
     
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
       this.isHomePage = event.url === '/home' || event.url === '/' || event.url === '/guest/home';
       this.isLoginPage = event.url === '/login';
+      this.isKitchenPage = event.url === '/kitchen';
+
     });
 
     const storedLang = localStorage.getItem('selectedLanguage');

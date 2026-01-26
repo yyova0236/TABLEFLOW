@@ -9,6 +9,11 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.3);
 }
 
+.orders-table th:first-child,
+.orders-table td:first-child {
+  padding-left: 32px;
+}
+
 .orders-table th {
   font-weight: 600;
   text-transform: uppercase;

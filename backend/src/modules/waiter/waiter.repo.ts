@@ -6,8 +6,9 @@ import { Booking } from "@/types";
 
 export class WaiterRepo {
     async findStaffById(id: string): Promise<User> {
-        const result = await StaffModel.findById(id).exec();
-        if (!result) throw new UserDoesNotExistError();
+        const row = await StaffModel.findById(id).exec();
+        if (!row) throw new UserDoesNotExistError();
+        const result = row.toObject();
         return {
             name: result.name,
             email: result.email,

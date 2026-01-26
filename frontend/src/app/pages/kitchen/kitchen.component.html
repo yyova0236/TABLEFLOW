@@ -20,7 +20,7 @@
       @for (order of orders; track order.id) {
         <tr>
           <td>{{ order.orderedAt | date:'HH:mm' }}</td>
-          <td>{{ order.table }}</td>
+          <td>{{ order.tableName }}</td>
           <td>{{ order.dishName }}</td>
           <td>{{ order.quantity }}</td>
           <td>

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ManagerMenuComponent } from './managerMenu.component';
+import { ManagerMenuComponent } from './manager.component';
 
 describe('ManagerComponent', () => {
   let component: ManagerMenuComponent;

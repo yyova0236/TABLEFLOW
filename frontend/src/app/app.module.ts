@@ -26,7 +26,9 @@ import { ToastComponent } from './shared/components/toast/toast.component';
 import { ContactsComponent } from './pages/guest/contacts/contacts.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
 import { LoginComponent } from './auth/login/login.component';
-import { ManagerMenuComponent } from './pages/managerMenu/managerMenu.component';
+
+import { ManagerComponent } from './pages/manager/manager.component';
+import { StaffTabComponent } from './pages/manager/staff-tab/staff-tab.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +43,8 @@ import { ManagerMenuComponent } from './pages/managerMenu/managerMenu.component'
     ContactsComponent,
     LoginComponent,
     KitchenComponent,
-    ManagerMenuComponent
+    ManagerComponent,
+    StaffTabComponent
   ],
   imports: [
     BrowserModule,
