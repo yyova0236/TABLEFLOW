@@ -26,7 +26,7 @@ import { ToastComponent } from './shared/components/toast/toast.component';
 import { ContactsComponent } from './pages/guest/contacts/contacts.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
 import { LoginComponent } from './auth/login/login.component';
-import { ManagerMenuComponent } from './pages/managerMenu/managerMenu.component';
+import { ManagerMenuComponent } from './pages/manager/managerMenu/managerMenu.component';
 
 @NgModule({
   declarations: [

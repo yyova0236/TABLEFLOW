@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { OrdersService, OrderData } from '../../services/orders.service';
+import { OrdersService, OrderData } from '../../../services/orders.service';
 
 
 @Component({
@@ -33,8 +33,8 @@ export class ManagerMenuComponent {
   start() {
     const intervalId = setInterval(async () => {
       this.ordersService.getOrders().subscribe({
-        next: (response) => {
-          this.orders = response.Orders.map(order => ({
+        next: (response: any) => {
+          this.orders = response.Orders.map((order: any) => ({
             id: order.id,
             quantity: order.quantity,
             status: order.status,
@@ -48,7 +48,7 @@ export class ManagerMenuComponent {
 
           this.isLoading = false;
         },
-        error: (err) => {
+        error: (err: any) => {
           console.error('Failed to load orders:', err);
           this.isLoading = false;
         }
