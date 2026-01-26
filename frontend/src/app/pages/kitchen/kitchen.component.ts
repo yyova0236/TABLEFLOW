@@ -37,7 +37,8 @@ export class KitchenComponent implements OnInit {
             dishName: order.dishName,
             table: order.table,
             orderTime: order.orderTime,
-            serveTime: order.serveTime
+            serveTime: order.serveTime,
+            prepTimeMinutes: order.prepTimeMinutes || 0
           }));
 
 

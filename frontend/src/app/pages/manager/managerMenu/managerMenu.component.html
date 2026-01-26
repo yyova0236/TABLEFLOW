@@ -1,1 +1,85 @@
-<p>manager works!</p>
+<div class="max-w-[1200px] mx-auto py-6 px-6 lg:px-0">
+  
+  <!-- loading -->
+  <div *ngIf="isLoading" class="flex justify-center items-center min-h-[400px]">
+    <p class="text-g500 text-xl">{{ t.loading | translate }}</p>
+  </div>
+
+  <!-- orders table -->
+  <div *ngIf="!isLoading">
+    
+    <!-- header -->
+    <div class="mb-6">
+      <h1 class="text-3xl font-semibold text-g600">{{ t.title | translate }}</h1>
+    </div>
+
+    <!-- table -->
+    <div class="bg-white rounded-xl border border-g200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-g000 border-b border-g200">
+            <tr>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.tableHeader | translate }}</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.quantityHeader | translate }}</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.dishHeader | translate }}</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.orderedAtHeader | translate }}</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.statusHeader | translate }}</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.timeLeftHeader | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="orders.length === 0">
+              <td colspan="6" class="px-6 py-8 text-center text-g500">
+                {{ t.noOrders | translate }}
+              </td>
+            </tr>
+            <tr *ngFor="let order of orders; let i = index" 
+              class="border-b border-g100 transition-colors">
+              <!-- table number -->
+              <td class="px-6 py-4 text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <span class="material-symbols-rounded text-g500 text-xl">table_bar</span>
+                  <span class="font-medium text-g600">{{ order.table }}</span>
+                </div>
+              </td>
+              <!-- quantity -->
+              <td class="px-6 py-4 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <span class="text-xl font-semibold text-g600">{{ order.quantity }}</span>
+                </div>
+              </td>
+              <!-- dish -->
+              <td class="px-6 py-4 text-center">
+                <span class="text-g600 font-medium">{{ order.dishName }}</span>
+              </td>
+              <!-- ordered at -->
+              <td class="px-6 py-4 text-center">
+                <span class="text-g500">{{ formatTime(order.orderTime) }}</span>
+              </td>
+              <!-- status -->
+              <td class="px-6 py-4 text-center">
+                <span [ngClass]="getStatusClass(order.status)" class="status-badge">
+                  {{ getStatusText(order.status) | translate }}
+                </span>
+              </td>
+              <!-- time left -->
+              <td class="px-6 py-4 text-center">
+                <!-- timer only for preparing status -->
+                <div *ngIf="order.status === 'preparing'" class="flex items-center justify-center gap-2">
+                  <span [class.text-red-600]="isOvertime(order.orderTime, order.prepTimeMinutes)"
+                        [class.text-g500]="!isOvertime(order.orderTime, order.prepTimeMinutes)"
+                        [class.font-semibold]="isOvertime(order.orderTime, order.prepTimeMinutes)"
+                        [class.font-medium]="!isOvertime(order.orderTime, order.prepTimeMinutes)">
+                    {{ getTimeElapsed(order.orderTime, order.prepTimeMinutes) }}
+                  </span>
+                </div>
+                <!-- no timer for other statuses -->
+                <span *ngIf="order.status !== 'preparing'" class="text-g400">—</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

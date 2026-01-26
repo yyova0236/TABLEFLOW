@@ -69,6 +69,8 @@ export interface OrderItem {
   guestId: string;
   quantity: number;
   status: OrderItemStatus;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export interface Staff {

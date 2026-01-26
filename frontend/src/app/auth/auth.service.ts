@@ -74,6 +74,10 @@ export class AuthService {
     return this.currentUserSubject.value !== null;
   }
 
+  getUserRole(): string | null {
+    return localStorage.getItem('userRole');
+  }
+
   private loadUserFromStorage(): void {
     const user = localStorage.getItem('currentUser');
     if (user) {

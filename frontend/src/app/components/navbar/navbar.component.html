@@ -3,32 +3,50 @@
     <!-- desktop -->
     <div class="flex items-center justify-between gap-4">
       <div class="flex items-center gap-8">
-        <a routerLink="/guest/home" class="text-g600 text-2xl font-bold tracking-wide transition-colors whitespace-nowrap">
-          TABLEFLOW
-        </a>
+        <ng-container *ngIf="isManager(); else guestBrand">
+          <span class="text-g600 text-2xl font-bold tracking-wide whitespace-nowrap select-none cursor-default">
+            TABLEFLOW
+          </span>
+        </ng-container>
+        <ng-template #guestBrand>
+          <a routerLink="/guest/home" class="text-g600 text-2xl font-bold tracking-wide transition-colors whitespace-nowrap">
+            TABLEFLOW
+          </a>
+        </ng-template>
         
         <div *ngIf="!isLoginPage" class="hidden md:flex items-center gap-6">
-          <a routerLink="/guest/home"
+          <!-- manager navigation -->
+          <a *ngIf="isManager()"
+             routerLink="/manager/orders"
              routerLinkActive="font-semibold"
-             [routerLinkActiveOptions]="{exact: true}"
              class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-             {{ t.home | translate }}
+             {{ t.orders | translate }}
           </a>
-          <a routerLink="/guest/menu"
-             routerLinkActive="!font-semibold"
-             class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-             {{ t.menu | translate }}
-          </a>
-          <a routerLink="/guest/reservation"
-             routerLinkActive="!font-semibold"
-             class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-             {{ t.reservation | translate }}
-          </a>
-          <a routerLink="/guest/contacts"
-             routerLinkActive="!font-semibold"
-             class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-             {{ t.contacts | translate }}
-          </a>
+          
+          <!-- guest navigation -->
+          <ng-container *ngIf="isGuest()">
+            <a routerLink="/guest/home"
+               routerLinkActive="font-semibold"
+               [routerLinkActiveOptions]="{exact: true}"
+               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+               {{ t.home | translate }}
+            </a>
+            <a routerLink="/guest/menu"
+               routerLinkActive="!font-semibold"
+               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+               {{ t.menu | translate }}
+            </a>
+            <a routerLink="/guest/reservation"
+               routerLinkActive="!font-semibold"
+               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+               {{ t.reservation | translate }}
+            </a>
+            <a routerLink="/guest/contacts"
+               routerLinkActive="!font-semibold"
+               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+               {{ t.contacts | translate }}
+            </a>
+          </ng-container>
         </div>
       </div>
 
@@ -71,30 +89,42 @@
     <div 
       *ngIf="menuOpen && !isLoginPage" 
       class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-stroke shadow-lg z-30 flex flex-col gap-2 px-6 py-4">
-      <a (click)="closeMenu()"
-         routerLink="/guest/home"
+      <!-- Manager navigation -->
+      <a *ngIf="isManager()"
+         (click)="closeMenu()"
+        routerLink="/manager/orders"
          routerLinkActive="font-semibold"
-         class="block w-full text-left px-4 py-3 rounded-lg  text-g600 font-regular uppercase tracking-wide">
-         {{ t.home | translate }}
-      </a>
-      <a (click)="closeMenu()"
-         routerLink="/guest/menu"
-         routerLinkActive="!font-semibold"
          class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
-         {{ t.menu | translate }}
+         {{ t.orders | translate }}
       </a>
-      <a (click)="closeMenu()"
-         routerLink="/guest/reservation"
-         routerLinkActive="!font-semibold"
-         class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
-         {{ t.reservation | translate }}
-      </a>
-      <a (click)="closeMenu()"
-         routerLink="/guest/contacts"
-         routerLinkActive="!font-semibold"
-         class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
-         {{ t.contacts | translate }}
-      </a>
+      
+      <!-- Guest navigation -->
+      <ng-container *ngIf="isGuest()">
+        <a (click)="closeMenu()"
+           routerLink="/guest/home"
+           routerLinkActive="font-semibold"
+           class="block w-full text-left px-4 py-3 rounded-lg  text-g600 font-regular uppercase tracking-wide">
+           {{ t.home | translate }}
+        </a>
+        <a (click)="closeMenu()"
+           routerLink="/guest/menu"
+           routerLinkActive="!font-semibold"
+           class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+           {{ t.menu | translate }}
+        </a>
+        <a (click)="closeMenu()"
+           routerLink="/guest/reservation"
+           routerLinkActive="!font-semibold"
+           class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+           {{ t.reservation | translate }}
+        </a>
+        <a (click)="closeMenu()"
+           routerLink="/guest/contacts"
+           routerLinkActive="!font-semibold"
+           class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+           {{ t.contacts | translate }}
+        </a>
+      </ng-container>
     </div>
   </div>
 </nav>

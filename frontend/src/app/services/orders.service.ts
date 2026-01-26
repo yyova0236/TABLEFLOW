@@ -12,13 +12,14 @@ export interface OrderData {
   status: string;
   orderTime: number;
   serveTime: number;
+  prepTimeMinutes: number;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrdersService {
-  private baseUrl = `${environment.apiUrl}/kitchen`;
+  private baseUrl = `${environment.apiUrl}/manager/orders`;
 
   constructor(private http: HttpClient) {}
 

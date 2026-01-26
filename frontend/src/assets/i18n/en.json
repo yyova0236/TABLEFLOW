@@ -3,7 +3,8 @@
     "HOME": "Home",
     "MENU": "Menu",
     "RESERVATION": "Reservation",
-    "CONTACTS": "Contacts"
+    "CONTACTS": "Contacts",
+    "ORDERS": "Orders"
   },
   "FOOTER": {
     "CANCEL_RESERVATION": "Cancel reservation"
@@ -57,6 +58,21 @@
     "LOADING": "Loading orders..."
   },
   "MANAGER": {
-    "LOADING": "Loading Manager Interface..."
+    "LOADING": "Loading...",
+    "TITLE": "Orders Dashboard",
+    "SUBTITLE": "Real-time overview of all orders",
+    "PREPARING": "preparing",
+    "READY": "ready",
+    "SERVED": "served",
+    "CANCELLED": "cancelled",
+    "NO_ORDERS": "No orders",
+    "TABLE": "Table",
+    "QUANTITY": "Quantity",
+    "TABLE_HEADER": "Table",
+    "QUANTITY_HEADER": "Quantity",
+    "DISH_HEADER": "Dish",
+    "ORDERED_AT_HEADER": "Ordered At",
+    "STATUS_HEADER": "Status",
+    "TIME_LEFT_HEADER": "Time Elapsed"
   }
 }
