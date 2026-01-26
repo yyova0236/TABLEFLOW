@@ -69,9 +69,13 @@ export class BookingService {
 
   async getAvailableBookings(params: GetBookingsRequestDTO): Promise<AvailabilityWindow[]> {
     const hasDatetime = !!params.datetime;
+    console.log("hasDatetime: ", hasDatetime);
 
     const start: Date = hasDatetime ? new Date(params.datetime!) : new Date();
     const end = new Date(start.getTime() + this.bookingDuration);
+
+    console.log("start: ", start);
+    console.log("end: ", end);
 
     await this.validateBookingTime(start, end);
 
