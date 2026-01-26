@@ -18,7 +18,7 @@ export class BookingNotFoundError extends Error {
 
 export class RestaurantIsNotWorkingError extends Error {
   constructor() {
-    super("Restarant is not working");
+    super("The restaurant is closed at the selected time. Please choose another time.");
     this.name = "RestaurantIsNotWorkingError";
   }
 }

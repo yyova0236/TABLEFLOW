@@ -47,12 +47,12 @@ export class BookingService {
 
     const openingHours = await this.repo.getOpeningHours(day);
     if (!openingHours || openingHours.openTime === openingHours.closeTime) {
-      throw new RestaurantIsNotWorkingError;
+      throw new RestaurantIsNotWorkingError();
     }
 
     if (!isTimeInRange(start, openingHours.openTime, openingHours.closeTime) ||
       !isTimeInRange(end, openingHours.openTime, openingHours.closeTime)) {
-      throw new RestaurantIsNotWorkingError;
+      throw new RestaurantIsNotWorkingError();
     }
   }
 
