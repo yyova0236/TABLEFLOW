@@ -22,6 +22,10 @@ export class StaffService {
 
   // Returns array with all staff members
   getStaff(): Observable<{ staff: StaffData[] }> {
-  return this.http.get<{ staff: StaffData[] }>(`${this.baseUrl}/staff`, { withCredentials: true });
+    return this.http.get<{ staff: StaffData[] }>(`${this.baseUrl}/staff`, { withCredentials: true });
+  }
+
+  deleteStaff(staffId: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/staff/${staffId}`, { withCredentials: true });
   }
 }

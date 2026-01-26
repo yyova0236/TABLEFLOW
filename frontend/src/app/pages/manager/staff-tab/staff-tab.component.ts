@@ -1,15 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { StaffService } from '../../../services/staff.service';
+import { StaffService, StaffData } from '../../../services/staff.service';
 import { Subscription, interval } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
-
-interface Staff {
-  name: string;
-  email: string;
-  role: 'waiter' | 'kitchen';
-  photo?: string;
-  isWorking: boolean;
-}
 
 @Component({
   selector: 'app-staff-tab',
@@ -19,11 +11,14 @@ interface Staff {
 })
 export class StaffTabComponent implements OnInit, OnDestroy{
   search = '';
-  staffList: Staff[] = [];
+  staffList: StaffData[] = [];
+  staffToDelete?: StaffData;
 
   showAddStaff = false;
   showDeleteStaff = false;
+
   isLoading = true;
+  isDeleting = false;
 
   private pollingSub?: Subscription;
 
@@ -72,11 +67,37 @@ export class StaffTabComponent implements OnInit, OnDestroy{
     );
   }
 
-  deleteStaff(staff: Staff) {
-    this.staffList = this.staffList.filter(s => s !== staff);
+  confirmDelete(staff: StaffData) {
+    this.staffToDelete = staff;
+    this.showDeleteStaff = true;
   }
 
-  addStaff(newStaff: Staff) {
+  cancelDelete() {
+    this.showDeleteStaff = false;
+    this.staffToDelete = undefined;
+  }
+
+  deleteStaff() {
+    if (!this.staffToDelete) return;
+
+    this.isDeleting = true;
+
+    this.staffService.deleteStaff(this.staffToDelete.id).subscribe({
+      next: () => {
+        this.staffList = this.staffList.filter(
+          s => s.id !== this.staffToDelete!.id
+        );
+        this.cancelDelete();
+        this.isDeleting = false;
+      },
+      error: (err) => {
+        console.error('Failed to delete staff:', err);
+        this.isDeleting = false;
+      }
+    });
+  }
+
+  addStaff(newStaff: StaffData) {
     this.staffList.push(newStaff);
   }
 }
