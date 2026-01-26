@@ -1,17 +1,17 @@
-<div class="flex max-w-[1200px] min-h-[calc(100vh-160px)] text-g600 mx-auto items-center grid justify-items-stretch">
-  <section>
-    <div class="h-full flex gap-12 items-center">
+<div class="bg-white text-g600">
+  <section class="max-w-[1200px] mx-auto px-6 md:px-0 py-8 md:py-12">
+    <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
       
       <!-- Left -->
-      <div class="flex-1 w-1/2 py-8">
+      <div class="flex-1 py-4">
         <div class="flex flex-col gap-2">
-          <h1 class="text-2xl font-semibold">{{ t.title | translate }}</h1>
-          <p class="text-middle text-g500 font-regular mb-4">
+          <h1 class="text-2xl sm:text-3xl font-semibold">{{ t.title | translate }}</h1>
+          <p class="text-sm sm:text-base text-g500 font-regular mb-6">
             {{ t.subtitle | translate }}
           </p>
 
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">{{ t.name | translate }}</label>
+            <label class="text-sm font-regular text-g600">{{ t.name | translate }}</label>
             <input 
               type="text" 
               [placeholder]="t.enterName | translate"
@@ -20,7 +20,7 @@
           </div>
           
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">{{ t.email | translate }}</label>
+            <label class="text-sm font-regular text-g600">{{ t.email | translate }}</label>
             <input 
               type="email" 
               [placeholder]="t.enterEmail | translate"
@@ -29,28 +29,28 @@
           </div>
 
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">{{ t.guests | translate }}</label>
+            <label class="text-sm font-regular text-g600">{{ t.guests | translate }}</label>
             <input 
               type="number" 
               placeholder="1"
               min="1"
               [(ngModel)]="guests"
               (input)="onGuestsChange()"
-              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors">
+              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors text-base">
           </div>
 
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">{{ t.date | translate }}</label>
+            <label class="text-sm font-regular text-g600">{{ t.date | translate }}</label>
             <input 
               type="date"
               [(ngModel)]="date"
               [min]="minDate"
               (change)="checkDateAndTimeComplete()"
-              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 transition-colors">
-            </div>
+              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 transition-colors text-base">
+          </div>
 
           <div class="flex flex-col gap-1">
-            <label class="text-medium font-regular text-g600">{{ t.time | translate }}</label>
+            <label class="text-sm font-regular text-g600">{{ t.time | translate }}</label>
             <input 
               type="time"
               [(ngModel)]="time"
@@ -60,44 +60,44 @@
               step="1800"
               [disabled]="isRestaurantClosed(date)"
               (change)="checkDateAndTimeComplete()"
-              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 transition-colors">
+              class="px-4 py-3 border border-stroke rounded focus:outline-none focus:border-g600 transition-colors text-base">
           </div>
         </div>
       </div>
 
       <!-- Vertical divider -->
-      <div class="w-px bg-stroke flex-shrink-0 self-stretch" style="width: 0.6px;"></div>
+      <div class="hidden lg:block w-px bg-stroke flex-shrink-0 self-stretch" style="width: 0.4px;"></div>
 
       <!-- Right -->
-      <div class="w-1/2 py-8">
-        <h2 class="text-xl font-semibold mb-1">{{ t.availableTablesList | translate }}</h2>
-        <p class="text-medium text-g500 mb-6">{{ t.chooseTable | translate }}</p>
+      <div class="flex-1 py-4">
+        <h2 class="text-xl sm:text-2xl font-semibold mb-1">{{ t.availableTablesList | translate }}</h2>
+        <p class="text-sm sm:text-base text-g500 mb-6">{{ t.chooseTable | translate }}</p>
 
         <!-- Container with fixed height and scroll -->
-        <div class="mb-6 h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+        <div class="mb-6 h-64 sm:h-80 lg:h-[400px] overflow-y-auto pr-2 custom-scrollbar">
           
           <!-- Placeholder with icon -->
           <div *ngIf="!showTables" class="flex flex-col items-center justify-center h-full">
-            <span class="material-icons-outlined text-g200 animate-float" style="font-size: 120px;">
+            <span class="material-icons-outlined text-g200 animate-float text-[100px] sm:text-[120px]">
               restaurant_menu
             </span>
-            <p class="text-g400 text-center mt-4">{{ t.fillDetails | translate }}</p>
+            <p class="text-g400 text-center mt-4 px-2 text-sm sm:text-base">{{ t.fillDetails | translate }}</p>
           </div>
 
           <!-- Loading state -->
           <div *ngIf="loading" class="flex flex-col items-center justify-center h-full">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-g600"></div>
-            <p class="text-g400 text-center mt-4">Завантаження...</p>
+            <p class="text-g400 text-center mt-4 text-sm">Loading...</p>
           </div>
 
           <!-- Error state -->
           <div *ngIf="error && !loading" class="flex flex-col items-center justify-center h-full">
-            <span class="material-icons-outlined text-red-500" style="font-size: 60px;">error_outline</span>
-            <p class="text-red-500 text-center mt-4">{{ error }}</p>
+            <span class="material-icons-outlined text-red-500 text-[50px] sm:text-[60px]">error_outline</span>
+            <p class="text-red-500 text-center mt-4 px-2 text-sm sm:text-base">{{ error }}</p>
           </div>
 
           <!-- Available tables list -->
-          <div *ngIf="showTables && !loading && availableTables.length > 0" class="flex flex-col gap-3 animate-fadeIn">
+          <div *ngIf="showTables && !loading && availableTables.length > 0" class="flex flex-col gap-2 sm:gap-3 animate-fadeIn">
             <div 
               *ngFor="let table of availableTables; let i = index"
               (click)="selectTable(table)"
@@ -106,7 +106,7 @@
                 'border-stroke hover:bg-hover hover:shadow-sm': !isTableSelected(table)
               }"
               [style.animation-delay]="i * 50 + 'ms'"
-              class="border rounded p-4 cursor-pointer transition-all duration-200 transform hover:scale-[1.01] animate-slideIn"
+              class="border rounded p-3 sm:p-4 cursor-pointer transition-all duration-200 transform hover:scale-[1.01] animate-slideIn"
               matRipple>
               
               <h3 
@@ -114,7 +114,7 @@
                   'text-white': isTableSelected(table),
                   'text-g600': !isTableSelected(table)
                 }"
-                class="font-medium mb-2">
+                class="font-medium mb-2 text-sm sm:text-base">
                 {{ t.tableNumber | translate }} {{ table.number }}
               </h3>
               
@@ -123,7 +123,7 @@
                   'text-white': isTableSelected(table),
                   'text-g500': !isTableSelected(table)
                 }"
-                class="flex items-center gap-4 text-sm">
+                class="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm">
                 <span class="flex items-center gap-1">
                   <span class="material-icons-outlined text-base">chair_alt</span>
                   {{ t.seats | translate }}: {{ table.seats }}
@@ -135,12 +135,6 @@
               </div>
             </div>
           </div>
-
-          <!-- No tables available -->
-          <div *ngIf="showTables && !loading && availableTables.length === 0" class="flex flex-col items-center justify-center h-full">
-            <span class="material-icons-outlined text-g200" style="font-size: 60px;">block</span>
-            <p class="text-g400 text-center mt-4">Нема доступних столиків на цей час</p>
-          </div>
         </div>
 
         <button 
@@ -148,7 +142,7 @@
           [disabled]="!selectedTable || loading"
           [class.opacity-50]="!selectedTable || loading"
           [class.cursor-not-allowed]="!selectedTable || loading"
-          class="w-80 bg-g600 text-white py-3 font-regular rounded hover:bg-g500 transition-all duration-200 disabled:hover:bg-g600 hover:shadow-lg"
+          class="w-full sm:w-80 bg-g600 text-white py-3 font-regular rounded hover:bg-g500 transition-all duration-200 disabled:hover:bg-g600 hover:shadow-lg text-sm sm:text-base"
           matRipple>
           {{ t.submit | translate }}
         </button>

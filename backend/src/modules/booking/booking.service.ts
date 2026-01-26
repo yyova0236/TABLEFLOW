@@ -11,15 +11,21 @@ import {MailerController} from "@/modules/mailer";
 import { BookingNotFoundError, RestaurantIsNotWorkingError } from "@/utils/errors";
 import { error } from "console";
 import { BookingStatus } from "@/db/enums";
+import { RestaurantRepo } from "@/modules/restaurant/restaurant.repo";
 
 function formatDate(date: Date, locale: string, timeZone: string): string {
   return new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: 'long', // January, Februar...
     day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone,
+  }).format(date);
+}
+
+function formatTime(date: Date, locale: string, timeZone: string): string {
+  return new Intl.DateTimeFormat(locale, {
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
     timeZone,
   }).format(date);
 }
@@ -28,6 +34,7 @@ function formatDate(date: Date, locale: string, timeZone: string): string {
 export class BookingService {
   private bookingDuration = 1800000;
   private repo = new BookingRepo();
+  private restaurantRepo = new RestaurantRepo();
   private mailer = new MailerController();
 
   private generateBookingCode(length = 8): string {
@@ -135,15 +142,19 @@ export class BookingService {
     });
 
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; 
+    const restaurant = await this.restaurantRepo.getInfo();
+    const address = `${restaurant.street} ${restaurant.houseNumber}, ${restaurant.city}, ${restaurant.postalCode}, ${restaurant.country}`;
 
     await this.mailer.sendBookingConfirmationEmail({
       personName: request.mainGuestName,
       personEmail: request.mainGuestEmail,
       numberOfGuests: request.numberOfGuests,
       tableName: table.name,
+      tableDetails: table.label ?? undefined,
       bookingCode,
-      start: formatDate(start, locale, timeZone),
-      end: formatDate(end, locale, timeZone),
+      date: formatDate(start, locale, timeZone),
+      time: formatTime(start, locale, timeZone),
+      restaurantAddress: address,
       url: getClientAddress()
     })
 
@@ -161,15 +172,19 @@ export class BookingService {
     await this.repo.deleteBooking(bookingCode);
 
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; 
+    const restaurant = await this.restaurantRepo.getInfo();
+    const address = `${restaurant.street} ${restaurant.houseNumber}, ${restaurant.city}, ${restaurant.postalCode}, ${restaurant.country}`;
 
     await this.mailer.sendCancelConfirmationEmail({
       personName: booking.guestName,
       personEmail: booking.guestEmail,
       numberOfGuests: booking.guestCount,
       tableName: table.name,
+      tableDetails: table.label ?? undefined,
       bookingCode,
-      start: formatDate(booking.start, locale, timeZone),
-      end: formatDate(booking.end, locale, timeZone),
+      date: formatDate(booking.start, locale, timeZone),
+      time: formatTime(booking.start, locale, timeZone),
+      restaurantAddress: address,
       url: getClientAddress()
     })
   }

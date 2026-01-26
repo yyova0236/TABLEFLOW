@@ -55,5 +55,8 @@
   "KITCHEN": {
     "ORDERS": "",
     "LOADING": ""
+  },
+  "MANAGER": {
+    "LOADING": ""
   }
 }

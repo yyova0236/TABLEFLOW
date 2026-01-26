@@ -16,7 +16,7 @@ export interface OrderData {
   preparationTime: number;
 }
 
-export interface OrderDataUsed {
+export interface OrderData {
   id: string;
   dishName: string;
   quantity: number;
@@ -39,13 +39,8 @@ export class OrdersService {
     return this.http.get<{ orders: OrderData[] }>(`${this.baseUrl}/orders`);
   }
 
-  // Returns Name of given orders Dish
-  getDishNameService(orderId : string): Observable<{ name : string }> {
-    return this.http.get<{ name : string }>(`${this.baseUrl}/orders/${orderId}`);
-  }
-
-  // Returns Table of given order
-  getOrderTableService(orderId : string): Observable<{ table : string}> {
-    return this.http.get<{ table : string }>(`${this.baseUrl}/orderTable/${orderId}`);
+  // Updates Status to Parameter 'status' containing new Status
+  updateStatus(id: string, status: UpdateStatusRequest): Observable<UpdateStatusResponse> {
+    return this.http.put<UpdateStatusResponse>(`${this.baseUrl}/orders/${id}`, status);
   }
 }

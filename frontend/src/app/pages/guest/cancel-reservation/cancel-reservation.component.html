@@ -1,55 +1,55 @@
 <div class="flex max-w-[1200px] min-h-[calc(100vh-160px)] mx-auto gap-20 items-center justify-center">
 
-  <div class="w-1/2 py-6">
-    <section class="min-w-[420px] text-g600">
+  <div class="w-full sm:w-full md:w-3/4 lg:w-2/3 px-4 sm:px-6 md:px-0 py-6 flex justify-center">
+    <section class="w-full max-w-none md:max-w-[500px] lg:max-w-[600px] text-g600">
 
       <!-- Sad Icon -->
       <div class="flex justify-center mb-6">
-        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center">
-          <span class="material-icons-outlined text-g500" style="font-size: 46px;">
+        <div class="w-16 sm:w-20 h-16 sm:h-20 bg-gray-100 rounded-full flex items-center justify-center">
+          <span class="material-icons-outlined text-g500 text-[40px] sm:text-[46px]">
             sentiment_dissatisfied
           </span>
         </div>
       </div>
 
       <!-- Title -->
-      <h1 class="text-2xl font-semibold mb-2 text-center">{{ 'RESERVATION.CANCEL_TITLE' | translate }}</h1>
-      <p class="text-medium text-g500 font-regular mb-6 text-center">
+      <h1 class="text-2xl sm:text-3xl font-semibold mb-2 text-center">{{ 'RESERVATION.CANCEL_TITLE' | translate }}</h1>
+      <p class="text-sm sm:text-base text-g500 font-regular mb-6 text-center">
         {{ 'RESERVATION.CANCEL_SUBTITLE' | translate }}
       </p>
 
       <!-- Booking Code Input -->
       <div class="mb-6 flex flex-col gap-1">
-        <label class="text-medium font-regular text-g600">
+        <label class="text-sm sm:text-base font-regular text-g600">
           {{ 'RESERVATION.BOOKING_CODE' | translate }}
         </label>
         <input 
           type="text"
           [(ngModel)]="bookingCode"
           [placeholder]="'RESERVATION.BOOKING_CODE_PLACEHOLDER' | translate"
-          class="w-full px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors uppercase"
+          class="w-full px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors uppercase text-base"
         />
       </div>
 
       <!-- Buttons -->
-      <div class="flex gap-3 mb-6">
+      <div class="flex flex-col-reverse sm:flex-row gap-3 mb-6">
         <button 
           (click)="goBack()"
-          class="flex-1 bg-g100 text-g600 py-3 font-regular rounded hover:bg-hover transition-colors"
+          class="flex-1 bg-g100 text-g600 py-3 font-regular rounded hover:bg-hover transition-colors text-sm sm:text-base"
           matRipple>
           {{ 'RESERVATION.BACK_BTN' | translate }}
         </button>
         <button 
           (click)="cancelBooking()"
           [disabled]="!bookingCode"
-          class="flex-1 bg-[#DD0000] text-white py-3 font-regular rounded hover:bg-[#BB0000] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          class="flex-1 bg-[#DD0000] text-white py-3 font-regular rounded hover:bg-[#BB0000] transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
           matRipple>
           {{ 'RESERVATION.CANCEL_BOOKING_BTN' | translate }}
         </button>
       </div>
 
       <!-- Help Section -->
-      <div class="text-center text-sm text-g500">
+      <div class="text-center text-xs sm:text-sm text-g500">
         {{ 'RESERVATION.NEED_HELP' | translate }} 
         <a href="mailto:support@tableflow.com" class="text-g600 font-medium hover:underline">
           support&#64;tableflow.com

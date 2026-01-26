@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { OrdersService, OrderDataUsed } from '../../services/orders.service';
+import { OrdersService, OrderData, UpdateStatusRequest, UpdateStatusResponse } from '../../services/orders.service';
 
 @Component({
   selector: 'app-kitchen',
@@ -15,7 +15,7 @@ export class KitchenComponent implements OnInit {
     loading: 'KITCHEN.LOADING'
   }
 
-  orders: OrderDataUsed[] = [];
+  orders: OrderData[] = [];
   isLoading = true;
 
   constructor(private ordersService: OrdersService) {}
@@ -25,7 +25,7 @@ export class KitchenComponent implements OnInit {
   }
 
 
-  // Polling for real-time Order retrieval
+  // Polling for real-time Order retrieval  Currently: 3 Seconds
   start() {
     const intervalId = setInterval(async () => {
       this.ordersService.getOrders().subscribe({
@@ -40,6 +40,13 @@ export class KitchenComponent implements OnInit {
             remainingMinutes: this.calcRemainingMinutes(order.orderedAt, order.preparationTime)
           }));
 
+
+          // Filter out non-relevant Orders
+          this.orders = this.orders.filter(order => {
+            order.status == "preparing" || order.status == "ready";
+          })
+
+
           this.isLoading = false;
         },
         error: (err) => {
@@ -47,7 +54,7 @@ export class KitchenComponent implements OnInit {
           this.isLoading = false;
         }
       });
-    }, 10000);
+    }, 3000);
   }
 
   calcRemainingMinutes(orderedAt: string, preparationTime: number): number {
@@ -69,24 +76,8 @@ export class KitchenComponent implements OnInit {
         return response.name;
       },
       error: (err) => {
-        console.log('Failed to load order dish name', err);
+        console.error('Failed to update order status:', err);
       }
-    })
-
-    return "Dish Name Could Not Be Loaded";
+    });
   }
-
-  getOrderTable( id : string ) : string {
-    this.ordersService.getOrderTableService(id).subscribe({
-      next: (response) => {
-        return response.table;
-      },
-      error: (err) => {
-        console.log('Failed to load order table', err);
-      }
-    })
-
-    return "Table Could Not Be Loaded";
-  }
-
 }

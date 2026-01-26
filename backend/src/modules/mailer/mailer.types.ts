@@ -10,8 +10,10 @@ export interface SendBookingConfirmation {
   personEmail: string;
   bookingCode: string;
   tableName: string;
-  start: string;
-  end: string;
+  tableDetails?: string | undefined;
+  date: string;
+  time: string;
   numberOfGuests: number;
   url: string;
+  restaurantAddress: string;
 }

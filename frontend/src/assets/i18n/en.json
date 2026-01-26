@@ -55,5 +55,8 @@
   "KITCHEN": {
     "ORDERS": "Orders",
     "LOADING": "Loading orders..."
+  },
+  "MANAGER": {
+    "LOADING": "Loading Manager Interface..."
   }
 }

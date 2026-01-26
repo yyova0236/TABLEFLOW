@@ -41,10 +41,22 @@
     "DETAILS": "Details",
     "SEATS": "Sitze",
     "FILL_DETAILS": "Füllen Sie die Angaben aus, um verfügbare Tische zu sehen",
-    "SUBMIT": "Weiter"
+    "SUBMIT": "Weiter",
+    "REVIEW_TITLE": "Überprüfen Sie Ihre Reservierungsdetails",
+    "REVIEW_SUBTITLE": "Bitte überprüfen Sie Ihre Buchungsinformationen vor der Bestätigung",
+    "CANCEL_TITLE": "Stornieren Sie Ihre Reservierung",
+    "CANCEL_SUBTITLE": "Es tut uns leid, dass Sie gehen. Bitte geben Sie unten Ihren Buchungscode ein, um Ihre Reservierung zu stornieren.",
+    "BOOKING_CODE": "Buchungscode",
+    "BOOKING_CODE_PLACEHOLDER": "UFRQ0W1B",
+    "BACK_BTN": "Zurück",
+    "CANCEL_BOOKING_BTN": "Buchung stornieren",
+    "NEED_HELP": "Benötigen Sie Hilfe? Kontaktieren Sie uns unter"
   },
   "KITCHEN": {
     "ORDERS": "Bestellungen",
     "LOADING": "Bestellungen werden geladen..."
+  },
+  "MANAGER": {
+    "LOADING": "Managersicht wird geladen..."
   }
 }
