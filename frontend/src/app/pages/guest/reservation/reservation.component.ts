@@ -296,9 +296,7 @@ export class ReservationComponent implements OnInit {
   }
 
   checkFormComplete() {
-    if (this.name && this.email && this.guests > 0 && this.date && this.time) {
-      this.loadAvailableTables();
-    } else {
+    if (!(this.name && this.email && this.guests > 0 && this.date && this.time)) {
       this.showTables = false;
     }
   }
