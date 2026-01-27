@@ -28,8 +28,6 @@ import { KitchenComponent } from './pages/kitchen/kitchen.component';
 import { LoginComponent } from './auth/login/login.component';
 import { ManagerComponent } from './pages/manager/manager.component';
 import { StaffTabComponent } from './pages/manager/staff-tab/staff-tab.component';
-import { ManagerComponent } from './pages/manager/manager.component';
-import { StaffTabComponent } from './pages/manager/staff-tab/staff-tab.component';
 import { ManagerMenuComponent } from './pages/manager/managerMenu/managerMenu.component';
 
 @NgModule({
