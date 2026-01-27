@@ -13,6 +13,7 @@ export class NavbarComponent {
   isHomePage = false;
   isLoginPage = false;
   isKitchenPage = false;
+  currentUrl = '';
   currentLang: string;
   menuOpen = false;
   langOpen = false;
@@ -36,17 +37,18 @@ export class NavbarComponent {
     private translate: TranslateService,
     private authService: AuthService
   ) {
-    this.isHomePage = this.router.url === '/home' || this.router.url === '/';
-    this.isLoginPage = this.router.url === '/login';
-    this.isKitchenPage = this.router.url === '/kitchen';
+    this.currentUrl = this.router.url;
+    this.isHomePage = this.currentUrl === '/home' || this.currentUrl === '/';
+    this.isLoginPage = this.currentUrl === '/login';
+    this.isKitchenPage = this.currentUrl === '/kitchen';
     
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
-      this.isHomePage = event.url === '/home' || event.url === '/' || event.url === '/guest/home';
-      this.isLoginPage = event.url === '/login';
-      this.isKitchenPage = event.url === '/kitchen';
-
+      this.currentUrl = event.url;
+      this.isHomePage = this.currentUrl === '/home' || this.currentUrl === '/' || this.currentUrl === '/guest/home';
+      this.isLoginPage = this.currentUrl === '/login';
+      this.isKitchenPage = this.currentUrl === '/kitchen';
     });
 
     const storedLang = localStorage.getItem('selectedLanguage');
@@ -79,11 +81,12 @@ export class NavbarComponent {
 
   isManager(): boolean {
     const role = this.authService.getUserRole();
-    return role === 'manager';
+    return role === 'manager' && this.currentUrl.startsWith('/manager');
   }
 
   isGuest(): boolean {
     const role = this.authService.getUserRole();
-    return !role || role === 'guest';
+    const onGuestRoute = this.currentUrl === '/' || this.currentUrl.startsWith('/home') || this.currentUrl.startsWith('/guest');
+    return onGuestRoute || !role || (role !== 'manager' && role !== 'waiter' && role !== 'kitchen');
   }
 }
