@@ -66,6 +66,12 @@ export class AuthService {
     );
   }
 
+  changePassword(currentPassword: string, newPassword: string): Observable<{message: string}> {
+    return this.http.post<{message: string}>(`${this.apiUrl}/change-password`, { currentPassword, newPassword }, {
+      withCredentials: true
+    });
+  }
+
   getCurrentUser(): LoginResponse | null {
     return this.currentUserSubject.value;
   }

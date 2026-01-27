@@ -93,7 +93,10 @@ export class NavbarComponent {
 
   isGuest(): boolean {
     const role = this.authService.getUserRole();
-    const onGuestRoute = this.currentUrl === '/' || this.currentUrl.startsWith('/home') || this.currentUrl.startsWith('/guest');
+    const onGuestRoute = this.currentUrl === '/' 
+      || this.currentUrl.startsWith('/home') 
+      || this.currentUrl.startsWith('/guest')
+      || this.currentUrl.startsWith('/cancel-reservation');
     return onGuestRoute || !role || (role !== 'manager' && role !== 'waiter' && role !== 'kitchen');
   }
 

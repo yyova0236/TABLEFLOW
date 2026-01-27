@@ -13,6 +13,7 @@ export class AppComponent implements OnInit {
   title = 'webtech-projekt';
   isLoginPage = false;
   isKitchenPage = false;
+  isManagerPage = false;
 
   constructor(
     private translate: TranslateService,
@@ -37,5 +38,6 @@ export class AppComponent implements OnInit {
   private checkCurrentPage(): void {
     this.isLoginPage = this.router.url === '/login';
     this.isKitchenPage = this.router.url.includes('/kitchen');
+    this.isManagerPage = this.router.url.includes('/manager');
   }
 }
