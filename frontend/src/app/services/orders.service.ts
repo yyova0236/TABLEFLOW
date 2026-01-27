@@ -23,7 +23,6 @@ export interface OrderData {
 export interface OrderDataToUse {
   id: string;
   quantity: number;
-  status: string;
   dishName: string;
   tableName?: string;
   orderedAt?: string;
