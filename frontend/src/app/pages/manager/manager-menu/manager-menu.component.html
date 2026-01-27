@@ -1,12 +1,12 @@
 <div class="min-h-screen">
-  <div class="bg-white sticky top-[52px] sm:top-[88px] z-30 shadow-sm">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-0 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+  <div class="bg-white sticky top-[77px] sm:top-[89px] z-30 shadow-sm">
+    <div class="max-w-[1200px] mx-auto px-6 lg:px-0 py-4 flex flex-row items-center justify-between gap-3">
       <div>
         <h1 class="text-2xl font-semibold text-g600">Menu management</h1>
       </div>
       <button
         (click)="addCategory()"
-        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-g600 text-white hover:bg-g500 transition shadow-sm"
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-g600 text-white hover:bg-g500 transition shadow-sm flex-shrink-0"
         matRipple
       >
         <span class="material-symbols-rounded text-[18px]">add_2</span>
@@ -25,7 +25,7 @@
 
   <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto pt-6 pb-10 px-6 lg:px-0">
     <section *ngFor="let category of categories" class="scroll-mt-[140px]">
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
+      <div class="flex gap-2 sm:items-center sm:justify-between mb-6">
         <div class="flex-1">
           <ng-container *ngIf="category.editing; else categoryTitle">
             <input
@@ -70,62 +70,62 @@
         <ng-container *ngFor="let dish of category.dishes; let i = index">
           <ng-container *ngIf="dish.editing; else dishView">
             <!-- edit mode -->
-            <div class="flex flex-col md:flex-row gap-6 md:gap-8 p-2 md:p-5 rounded-lg border border-stroke">
-              <div class="flex-shrink-0">
+            <div class="flex flex-col gap-3 sm:gap-4 p-3 sm:p-5 rounded-lg border border-stroke">
+              <div class="flex-shrink-0 w-full sm:w-32">
                 <img
                   [src]="dish.photoUrl || 'https://via.placeholder.com/150?text=No+Image'"
                   [alt]="dish.name"
-                  class="w-full md:w-32 h-32 object-cover rounded"
+                  class="w-full h-32 object-cover rounded"
                 />
               </div>
 
-              <div class="flex-1 flex flex-col gap-3">
-                <div class="flex flex-col sm:flex-row gap-2">
+              <div class="flex-1 flex flex-col gap-2">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
                   <input
                     [(ngModel)]="dish.name"
-                    class="flex-1 min-w-0 px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                    class="sm:flex-1 px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600"
                     placeholder="Dish name"
                   />
-                  <div class="flex items-center gap-1">
+                  <div class="flex items-center gap-1 w-full sm:w-[140px] sm:justify-end flex-shrink-0">
                     <input
                       type="number"
                       [(ngModel)]="dish.price"
-                      class="w-24 px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      class="flex-1 px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       min="0"
                       step="0.5"
                       placeholder="Price"
                     />
-                    <span class="material-icons-outlined text-g500 text-xl">euro</span>
+                    <span class="material-icons-outlined text-g500 text-lg flex-shrink-0">euro</span>
                   </div>
                 </div>
               
                 <textarea
                   [(ngModel)]="dish.description"
-                  class="w-full px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600 resize-none"
+                  class="w-full px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600 resize-none"
                   rows="2"
                   placeholder="Description"
                 ></textarea>
 
                 <input
                   [(ngModel)]="dish.photoUrl"
-                  class="w-full px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                  class="w-full px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600"
                   placeholder="Photo URL"
                 />
 
-                <div class="flex flex-col gap-2">
-                  <label class="text-sm text-g500">Tags (comma separated)</label>
+                <div class="flex flex-col gap-1">
+                  <label class="text-xs sm:text-sm text-g500">Tags (comma separated)</label>
                   <input
                     [value]="dish.tags.join(', ')"
                     (input)="updateDishTags(dish, $event)"
-                    class="w-full px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                    class="w-full px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600"
                     placeholder="vegan, spicy, gluten-free"
                   />
                 </div>
 
-                <div class="flex gap-2 justify-end">
+                <div class="flex flex-row gap-2 justify-end mt-2">
                   <button
                     (click)="deleteDish(category, dish)"
-                    class="w-[120px] px-4 py-2 rounded bg-accent-error text-white hover:bg-red-10 transition"
+                    class="w-full sm:w-[120px] px-3 py-3 sm:py-2 rounded text-sm bg-accent-error text-white hover:bg-red-600 transition"
                     matRipple
                   >
                     Delete
@@ -133,7 +133,7 @@
                   <button
                     (click)="stopEditDish(dish)"
                     [disabled]="!isDishValid(dish)"
-                    class="w-[120px] px-4 py-2 rounded bg-g600 text-white hover:bg-g500 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-g600"
+                    class="w-full sm:w-[120px] px-3 py-3 sm:py-2 rounded text-sm bg-g600 text-white hover:bg-g500 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-g600"
                     matRipple
                   >
                     Save
@@ -146,24 +146,26 @@
           <ng-template #dishView>
             <!-- card -->
             <div 
-              class="flex flex-row items-start items-center gap-6 md:gap-8 cursor-pointer hover:bg-hover p-2 md:p-5 rounded transition-colors"
+              class="flex flex-col sm:flex-row gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg border border-stroke cursor-pointer hover:bg-g100 transition"
               (click)="startEditDish(dish)"
             >
               <img
                 [src]="dish.photoUrl || 'https://via.placeholder.com/150?text=No+Image'"
                 [alt]="dish.name"
-                class="w-32 h-32 flex-shrink-0 object-cover rounded"
+                class="w-full sm:w-28 h-28 flex-shrink-0 object-cover rounded"
               />
-              <div class="w-full flex flex-col gap-1 justify-center md:grid md:grid-cols-[1fr_auto] md:auto-rows-min md:gap-x-6">
-                <p class="text-md md:text-lg font-medium text-g600 md:col-start-1 md:row-start-1">{{ dish.name || 'No name' }}</p>
-                <span class="text-md md:text-lg text-g600 font-medium md:col-start-2 md:row-start-1 md:justify-self-end">{{ dish.price | number:'1.2-2' }} €</span>
-                <p class="text-sm font-regular text-g600 md:col-start-1 md:row-start-2 line-clamp-1">
+              <div class="flex-1 flex flex-col gap-2 sm:gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                  <p class="text-sm sm:text-md font-medium text-g600 truncate">{{ dish.name || 'No name' }}</p>
+                  <span class="text-sm sm:text-md text-g600 font-medium flex-shrink-0">{{ dish.price | number:'1.2-2' }} €</span>
+                </div>
+                <p class="text-xs sm:text-sm font-regular text-g500 line-clamp-2">
                   {{ dish.description }}
                 </p>
-                <div class="flex flex-row gap-2 mt-2 flex-wrap md:col-start-1 md:row-start-3">
-                  <div *ngFor="let tag of dish.tags" class="flex px-4 py-2 bg-g000 rounded-3xl w-max">
-                    <p class="text-g500 font-medium text-sm uppercase">{{ tag }}</p>
-                  </div>
+                <div class="flex flex-wrap gap-1 sm:gap-2">
+                  <span *ngFor="let tag of dish.tags" class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-g100 text-xs sm:text-sm font-medium text-g600 uppercase">
+                    {{ tag }}
+                  </span>
                 </div>
               </div>
             </div>
