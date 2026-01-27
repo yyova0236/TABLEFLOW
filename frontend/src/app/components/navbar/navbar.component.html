@@ -14,13 +14,40 @@
           </a>
         </ng-template>
         
-        <div *ngIf="!(isLoginPage || isKitchenPage)" class="hidden md:flex items-center gap-6">
-          <a *ngIf="isManager()"
-             routerLink="/manager/orders"
-             routerLinkActive="font-semibold"
-             class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-             {{ t.orders | translate }}
-          </a>
+          <div *ngIf="!(isLoginPage || isKitchenPage)" class="hidden md:flex items-center gap-6">
+           <!-- manager navigation -->
+           <ng-container *ngIf="isManager()">
+            <a routerLink="/manager/staff"
+              routerLinkActive="font-semibold"
+              class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+              Staff
+            </a>
+            <a routerLink="/manager/orders"
+              routerLinkActive="font-semibold"
+              class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+              Orders
+            </a>
+            <a routerLink="/manager/tables"
+              routerLinkActive="font-semibold"
+              class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+              Tables
+            </a>
+            <a routerLink="/manager/menu"
+              routerLinkActive="font-semibold"
+              class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+              Menu
+            </a>
+            <a routerLink="/manager/stats"
+              routerLinkActive="font-semibold"
+              class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+              Stats
+            </a>
+            <a routerLink="/manager/settings"
+              routerLinkActive="font-semibold"
+              class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
+              Settings
+            </a>
+           </ng-container>
           
           <!-- guest navigation -->
           <ng-container *ngIf="isGuest()">
@@ -88,14 +115,45 @@
     <div 
       *ngIf="menuOpen && !(isLoginPage || isKitchenPage)" 
       class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-stroke shadow-lg z-30 flex flex-col gap-2 px-6 py-4">
-      <!-- Manager navigation -->
-      <a *ngIf="isManager()"
-         (click)="closeMenu()"
-        routerLink="/manager/orders"
-         routerLinkActive="font-semibold"
-         class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
-         {{ t.orders | translate }}
-      </a>
+      <!-- manager navigation -->
+      <ng-container *ngIf="isManager()">
+        <a (click)="closeMenu()"
+          routerLink="/manager/staff"
+          routerLinkActive="font-semibold"
+          class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+          Staff
+        </a>
+        <a (click)="closeMenu()"
+          routerLink="/manager/orders"
+          routerLinkActive="font-semibold"
+          class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+          Orders
+        </a>
+        <a (click)="closeMenu()"
+          routerLink="/manager/tables"
+          routerLinkActive="font-semibold"
+          class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+          Tables
+        </a>
+        <a (click)="closeMenu()"
+          routerLink="/manager/menu"
+          routerLinkActive="font-semibold"
+          class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+          Menu
+        </a>
+        <a (click)="closeMenu()"
+          routerLink="/manager/stats"
+          routerLinkActive="font-semibold"
+          class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+          Stats
+        </a>
+        <a (click)="closeMenu()"
+          routerLink="/manager/settings"
+          routerLinkActive="font-semibold"
+          class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
+          Settings
+        </a>
+      </ng-container>
       
       <!-- Guest navigation -->
       <ng-container *ngIf="isGuest()">

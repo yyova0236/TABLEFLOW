@@ -54,16 +54,16 @@ export class ManagerMenuComponent {
     const intervalId = setInterval(async () => {
       this.ordersService.getOrders().subscribe({
         next: (response: any) => {
-          console.log('Orders from API:', response.Orders);
-          this.orders = response.Orders.map((order: any) => ({
+          console.log('Orders from API:', response.orders);
+          this.orders = (response.orders ?? []).map((order: any) => ({
             id: order.id,
             quantity: order.quantity,
             status: order.status,
             dishName: order.dishName,
-            table: order.table,
-            orderTime: order.orderTime,
+            table: order.tableName ?? order.table,
+            orderTime: order.orderedAt ? new Date(order.orderedAt).getTime() : order.orderTime,
             serveTime: order.serveTime,
-            prepTimeMinutes: order.prepTimeMinutes || 0
+            prepTimeMinutes: order.preparationTime ?? order.prepTimeMinutes ?? 0
           }));
 
           this.isLoading = false;

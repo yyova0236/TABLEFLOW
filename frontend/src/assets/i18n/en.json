@@ -73,6 +73,7 @@
     "DISH_HEADER": "Dish",
     "ORDERED_AT_HEADER": "Ordered At",
     "STATUS_HEADER": "Status",
-    "TIME_LEFT_HEADER": "Time Elapsed"
+    "TIME_LEFT_HEADER": "Time Elapsed",
+    "STAFF_TITLE": "Staff Management"
   }
 }

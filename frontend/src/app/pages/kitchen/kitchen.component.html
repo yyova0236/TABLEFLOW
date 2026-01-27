@@ -16,13 +16,12 @@
               <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.quantityHeader | translate }}</th>
               <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.dishHeader | translate }}</th>
               <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.orderedAtHeader | translate }}</th>
-              <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.statusHeader | translate }}</th>
               <th class="px-6 py-4 text-center text-sm font-semibold text-g600">{{ t.timeLeftHeader | translate }}</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngIf="orders.length === 0">
-              <td colspan="6" class="px-6 py-8 text-center text-g500">
+              <td colspan="5" class="px-6 py-8 text-center text-g500">
                 {{ t.noOrders | translate }}
               </td>
             </tr>
@@ -49,16 +48,9 @@
               <td class="px-6 py-4 text-center">
                 <span class="text-g500">{{ order.orderedAt | date:'HH:mm' }}</span>
               </td>
-              <!-- status -->
-              <td class="px-6 py-4 text-center">
-                <span [ngClass]="getStatusClass(order.status)" class="status-badge">
-                  {{ getStatusText(order.status) | translate }}
-                </span>
-              </td>
               <!-- time left -->
               <td class="px-6 py-4 text-center">
-                <!-- timer only for preparing status -->
-                <div *ngIf="order.status === 'preparing'" class="flex items-center justify-center gap-2">
+                <div class="flex items-center justify-center gap-2">
                   <span [class.text-red-600]="order.remainingMinutes <= 0"
                         [class.text-g500]="order.remainingMinutes > 0"
                         [class.font-semibold]="order.remainingMinutes <= 0"
@@ -66,8 +58,6 @@
                     {{ getTimeDisplay(order.remainingMinutes) }}
                   </span>
                 </div>
-                <!-- no timer for other statuses -->
-                <span *ngIf="order.status !== 'preparing'" class="text-g400">—</span>
               </td>
             </tr>
           </tbody>

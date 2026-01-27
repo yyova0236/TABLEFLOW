@@ -16,13 +16,9 @@ export class KitchenComponent implements OnInit {
     quantityHeader: 'MANAGER.QUANTITY_HEADER',
     dishHeader: 'MANAGER.DISH_HEADER',
     orderedAtHeader: 'MANAGER.ORDERED_AT_HEADER',
-    statusHeader: 'MANAGER.STATUS_HEADER',
     timeLeftHeader: 'MANAGER.TIME_LEFT_HEADER',
     noOrders: 'MANAGER.NO_ORDERS',
-    preparing: 'MANAGER.PREPARING',
-    ready: 'MANAGER.READY',
-    served: 'MANAGER.SERVED',
-    cancelled: 'MANAGER.CANCELLED'
+    
   }
 
   orders: OrderDataToUse[] = [];
@@ -43,7 +39,6 @@ export class KitchenComponent implements OnInit {
           this.orders = response.orders.map(order => ({
             id: order.id,
             quantity: order.quantity,
-            status: order.status,
             dishName: order.dishName,
             tableName: order.tableName,
             orderedAt: order.orderedAt,
@@ -51,10 +46,7 @@ export class KitchenComponent implements OnInit {
           }));
 
           console.log("orders: ", this.orders);
-          // Filter out non-relevant Orders
-          this.orders = this.orders.filter(order => {
-            return order.status == "preparing" || order.status == "ready";
-          })
+          // Statuses removed: show all orders
 
           console.log("orders: ", this.orders);
 
@@ -79,37 +71,7 @@ export class KitchenComponent implements OnInit {
     return preparationTime - passedMinutes;
   }
 
-  // get status badge class
-  getStatusClass(status: string): string {
-    switch(status) {
-      case 'preparing':
-        return 'status-preparing';
-      case 'ready':
-        return 'status-ready';
-      case 'served':
-        return 'status-served';
-      case 'cancelled':
-        return 'status-cancelled';
-      default:
-        return '';
-    }
-  }
-
-  // get status translation
-  getStatusText(status: string): string {
-    switch(status) {
-      case 'preparing':
-        return 'MANAGER.PREPARING';
-      case 'ready':
-        return 'MANAGER.READY';
-      case 'served':
-        return 'MANAGER.SERVED';
-      case 'cancelled':
-        return 'MANAGER.CANCELLED';
-      default:
-        return status;
-    }
-  }
+  
 
   // get time display for remaining minutes
   getTimeDisplay(remainingMinutes: number): string {
