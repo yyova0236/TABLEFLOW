@@ -31,7 +31,7 @@ export class MailerService {
     return template(context);
   }
 
-  async sendMail(mailData: SendMailOptions, personalData: SendBookingConfirmation) {
+  async sendMail(mailData: SendMailOptions, personalData: any) {
     try {
       const {htmlFileName, ...options} = mailData;
       const html = htmlFileName? this.getTemplate(htmlFileName, personalData): undefined;

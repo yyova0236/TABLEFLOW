@@ -17,3 +17,18 @@ export interface SendBookingConfirmation {
   url: string;
   restaurantAddress: string;
 }
+
+export interface SendUserConfirmationManager {
+  managerName: string;
+  managerEmail: string;
+  userName: string;
+  userEmail: string;
+  userRole: string;
+}
+
+export interface SendUserConfirmationUser {
+  userName: string;
+  userEmail: string;
+  userRole: string;
+  userPassword: string;
+}

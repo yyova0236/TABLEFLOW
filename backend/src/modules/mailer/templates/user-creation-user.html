@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Tableflow Account</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F5F4F4;
+      font-family: 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #362F2F;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border: 1px solid #E4E2E2;
+    }
+
+    .header {
+      padding: 24px 32px;
+      border-bottom: 1px solid #E4E2E2;
+      text-align: center;
+      color: #161212;
+    }
+
+    .header .brand {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #161212;
+    }
+
+    .hero p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #594F4F;
+      margin: 0;
+    }
+
+    .details {
+      padding: 0 32px 32px;
+    }
+
+    .card {
+      background: #F5F4F4;
+      border-radius: 8px;
+      padding: 20px;
+      border: 1px solid #E4E2E2;
+      margin-top: 16px;
+    }
+
+    .label {
+      font-size: 11px;
+      color: #7E7171;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-size: 14px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid #E4E2E2;
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #362F2F;
+    }
+
+    .password-block {
+      background: #CEEDCC;
+      border: 1px solid #08A400;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .password-block .label {
+      color: #08A400;
+      margin-bottom: 8px;
+    }
+
+    .password {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-family: monospace;
+      color: #08A400;
+      word-break: break-all;
+    }
+
+    .cta {
+      padding: 0 32px 40px;
+      text-align: center;
+    }
+
+    .cta p {
+      font-size: 14px;
+      color: #594F4F;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .cta a {
+      display: inline-block;
+      padding: 12px 28px;
+      background: #DD0000;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .cta a:hover {
+      background: #BB0000;
+      box-shadow: 0 2px 8px rgba(221,0,0,0.2);
+    }
+
+    .footer {
+      padding: 20px 32px;
+      background: #362F2F;
+      color: #ffffff;
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<table width="100%" cellpadding="0" cellspacing="0">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+
+      <table class="container" width="100%" cellpadding="0" cellspacing="0">
+
+        <!-- Header -->
+        <tr>
+          <td class="header">
+            <span class="brand">TABLEFLOW</span>
+          </td>
+        </tr>
+
+        <!-- Hero -->
+        <tr>
+          <td class="hero">
+            <h1>Your account is ready</h1>
+            <p>
+              Hi <b>{{userName}}</b>,<br>
+              an account has been created for you on the Tableflow platform.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Details -->
+        <tr>
+          <td class="details">
+            <div class="card">
+              <p class="label">Role</p>
+              <div class="value">{{userRole}}</div>
+
+              <p class="label">Login email</p>
+              <div class="value">{{userEmail}}</div>
+
+              <div class="password-block">
+                <p class="label">Temporary password</p>
+                <div class="password">{{userPassword}}</div>
+              </div>
+
+              <p style="margin-top:16px; font-size:14px; color:#362F2F;">
+                For security reasons, please change your password after your first login.
+              </p>
+            </div>
+          </td>
+        </tr>
+
+        <!-- CTA -->
+        <tr>
+          <td class="cta">
+            <p>You can access the platform using the button below:</p>
+            <a href="{{url}}">Go to Tableflow</a>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td class="footer">
+            © Tableflow 2026<br>
+            If you did not expect this email, please contact your manager.
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
