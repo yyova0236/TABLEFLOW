@@ -3,7 +3,8 @@
     "HOME": "Головна",
     "MENU": "Меню",
     "RESERVATION": "Бронювання",
-    "CONTACTS": "Контакти"
+    "CONTACTS": "Контакти",
+    "ORDERS": "Замовлення"
   },
   "FOOTER": {
     "CANCEL_RESERVATION": "Скасувати бронювання"
@@ -57,6 +58,21 @@
     "LOADING": ""
   },
   "MANAGER": {
-    "LOADING": ""
+    "LOADING": "Завантаження...",
+    "TITLE": "Панель замовлень",
+    "SUBTITLE": "Огляд всіх замовлень в реальному часі",
+    "PREPARING": "готується",
+    "READY": "готово",
+    "SERVED": "подано",
+    "CANCELLED": "скасовано",
+    "NO_ORDERS": "Немає замовлень",
+    "TABLE": "Столик",
+    "QUANTITY": "Кількість",
+    "TABLE_HEADER": "Столик",
+    "QUANTITY_HEADER": "Кількість",
+    "DISH_HEADER": "Страва",
+    "ORDERED_AT_HEADER": "Замовлено",
+    "STATUS_HEADER": "Статус",
+    "TIME_LEFT_HEADER": "Минуло"
   }
 }

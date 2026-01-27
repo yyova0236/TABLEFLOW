@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs/operators';
+import { AuthService } from '@/app/auth/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -26,12 +27,14 @@ export class NavbarComponent {
     home: 'NAV.HOME',
     menu: 'NAV.MENU',
     reservation: 'NAV.RESERVATION',
-    contacts: 'NAV.CONTACTS'
+    contacts: 'NAV.CONTACTS',
+    orders: 'NAV.ORDERS'
   };
 
   constructor(
     private router: Router,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private authService: AuthService
   ) {
     this.isHomePage = this.router.url === '/home' || this.router.url === '/';
     this.isLoginPage = this.router.url === '/login';
@@ -72,5 +75,15 @@ export class NavbarComponent {
     this.translate.use(lang);
     localStorage.setItem('selectedLanguage', lang);
     this.langOpen = false;
+  }
+
+  isManager(): boolean {
+    const role = this.authService.getUserRole();
+    return role === 'manager';
+  }
+
+  isGuest(): boolean {
+    const role = this.authService.getUserRole();
+    return !role || role === 'guest';
   }
 }

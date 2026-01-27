@@ -11,9 +11,13 @@ export interface OrderData {
   quantity: number;
   status: string;
   dishName: string;
-  tableName: string;
-  orderedAt: string;
-  preparationTime: number;
+  table: string;
+  tableName?: string;
+  orderTime: number;
+  serveTime?: number;
+  orderedAt?: string;
+  prepTimeMinutes: number;
+  preparationTime?: number;
 }
 
 export interface OrderDataToUse extends Omit<OrderData, 'preparationTime' | 'bookingId' | 'dishId' | 'guestId'> {
@@ -25,7 +29,7 @@ export interface OrderDataToUse extends Omit<OrderData, 'preparationTime' | 'boo
   providedIn: 'root'
 })
 export class OrdersService {
-  private baseUrl = `${environment.apiUrl}/kitchen`;
+  private baseUrl = `${environment.apiUrl}/manager/orders`;
 
   constructor(private http: HttpClient) {}
 

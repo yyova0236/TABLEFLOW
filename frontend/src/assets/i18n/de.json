@@ -3,7 +3,8 @@
     "HOME": "Startseite",
     "MENU": "Menü",
     "RESERVATION": "Reservierung",
-    "CONTACTS": "Kontakte"
+    "CONTACTS": "Kontakte",
+    "ORDERS": "Bestellungen"
   },
   "FOOTER": {
     "CANCEL_RESERVATION": "Reservierung stornieren"
@@ -57,6 +58,21 @@
     "LOADING": "Bestellungen werden geladen..."
   },
   "MANAGER": {
-    "LOADING": "Managersicht wird geladen..."
+    "LOADING": "Wird geladen...",
+    "TITLE": "Bestellungen Dashboard",
+    "SUBTITLE": "Echtzeit-Übersicht aller Bestellungen",
+    "PREPARING": "in vorbereitung",
+    "READY": "bereit",
+    "SERVED": "serviert",
+    "CANCELLED": "storniert",
+    "NO_ORDERS": "Keine Bestellungen",
+    "TABLE": "Tisch",
+    "QUANTITY": "Menge",
+    "TABLE_HEADER": "Tisch",
+    "QUANTITY_HEADER": "Anzahl",
+    "DISH_HEADER": "Gericht",
+    "ORDERED_AT_HEADER": "Bestellt um",
+    "STATUS_HEADER": "Status",
+    "TIME_LEFT_HEADER": "Verstrichene Zeit"
   }
 }

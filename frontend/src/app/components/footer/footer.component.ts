@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'app-footer',
@@ -11,4 +12,11 @@ export class FooterComponent {
   t = {
     cancelReservation: 'FOOTER.CANCEL_RESERVATION'
   };
+
+  constructor(private authService: AuthService) {}
+
+  isGuest(): boolean {
+    const role = this.authService.getUserRole();
+    return !role || role === 'guest';
+  }
 }

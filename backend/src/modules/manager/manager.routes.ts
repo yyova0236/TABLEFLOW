@@ -5,7 +5,6 @@ import {auth} from "@/middleware/auth";
 const router = Router();
 const controller = new ManagerController();
 
-
 router.get('/staff', auth, controller.getStaff.bind(controller));
 
 export default router;

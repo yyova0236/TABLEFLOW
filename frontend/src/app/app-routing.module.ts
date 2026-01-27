@@ -14,6 +14,7 @@ import { SuccessComponent } from './pages/guest/success/success.component';
 
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
 import { ManagerComponent } from "./pages/manager/manager.component";
+import { ManagerMenuComponent } from './pages/manager/managerMenu/managerMenu.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/guest/home', pathMatch: 'full' },
@@ -63,7 +64,8 @@ const routes: Routes = [
     canActivate: [RoleGuard],
     data: { role: 'manager' },
     children: [
-      { path: '', component: ManagerComponent }
+    { path: 'orders', component: ManagerMenuComponent },
+    { path: '', component: ManagerComponent }
     ]
   },
 
