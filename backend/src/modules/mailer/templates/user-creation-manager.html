@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Created</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
+    body {
+      margin:0;
+      padding:0;
+      background-color:#F5F4F4;
+      font-family: 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color:#362F2F;
+    }
+    a {
+      color:#ffffff;
+      text-decoration:none;
+    }
+    .container {
+      max-width:600px;
+      margin:0 auto;
+      background:#ffffff;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+      border:1px solid #E4E2E2;
+    }
+    .header {
+      padding:24px 32px;
+      border-bottom:1px solid #E4E2E2;
+      text-align:center;
+      color:#161212;
+    }
+    .header .brand {
+      font-weight:700;
+      font-size:20px;
+      letter-spacing:0.5px;
+      margin:0;
+      display:block;
+    }
+    .hero {
+      padding:32px 32px 16px 32px;
+      text-align:center;
+    }
+    .hero h1 {
+      margin:0 0 16px 0;
+      font-size:24px;
+      font-weight:600;
+      color:#161212;
+    }
+    .hero p {
+      font-size:15px;
+      line-height:1.6;
+      margin:0;
+      color:#594F4F;
+    }
+    .details {
+      padding:0 32px 32px;
+    }
+    .card {
+      background:#F5F4F4;
+      border-radius:8px;
+      padding:20px;
+      margin-top:16px;
+      border:1px solid #E4E2E2;
+    }
+    .card p.label {
+      font-size:11px;
+      color:#7E7171;
+      margin:0 0 6px 0;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      font-weight:600;
+    }
+    .card p.info {
+      font-size:14px;
+      margin:6px 0 12px 0;
+      color:#362F2F;
+      font-weight:500;
+    }
+    .cta {
+      padding:0 32px 40px;
+      text-align:center;
+    }
+    .cta p {
+      font-size:14px;
+      margin-bottom:20px;
+      color:#594F4F;
+      line-height:1.5;
+    }
+    .cta a.button {
+      display:inline-block;
+      padding:12px 28px;
+      background:#08A400; 
+      border-radius:6px;
+      font-weight:600;
+      font-size:14px;
+      transition: all 0.2s;
+      text-decoration:none;
+      color:#ffffff;
+    }
+    .cta a.button:hover {
+      background:#068A00;
+      box-shadow:0 2px 8px rgba(8,164,0,0.2);
+    }
+    .footer {
+      padding:20px 32px;
+      background:#362F2F;
+      color:#ffffff;
+      font-size:12px;
+      text-align:center;
+      line-height:1.6;
+    }
+  </style>
+</head>
+<body>
+
+<table width="100%" cellpadding="0" cellspacing="0">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+
+      <table class="container" width="100%" cellpadding="0" cellspacing="0">
+
+        <!-- Header -->
+        <tr>
+          <td class="header">
+            <span class="brand">TABLEFLOW</span>
+          </td>
+        </tr>
+
+        <!-- Hero -->
+        <tr>
+          <td class="hero">
+            <h1>User successfully created</h1>
+            <p>
+              Hello <b>{{managerName}}</b>,<br>
+              you have successfully created a new user in the system.
+            </p>
+          </td>
+        </tr>
+
+        <!-- User Details -->
+        <tr>
+          <td class="details">
+            <div class="card">
+
+              <p class="label">User name</p>
+              <p class="info">{{userName}}</p>
+
+              <p class="label">Email</p>
+              <p class="info">{{userEmail}}</p>
+
+              <p class="label">Role</p>
+              <p class="info">{{userRole}}</p>
+
+            </div>
+          </td>
+        </tr>
+
+        <!-- CTA -->
+        <tr>
+          <td class="cta">
+            <p>
+              The user has been notified separately and received access instructions
+              for the Tableflow platform.
+            </p>
+            <a href="{{platformUrl}}" class="button">
+              Go to platform
+            </a>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td class="footer">
+            © Tableflow 2026<br>
+            Restaurant management made simple
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

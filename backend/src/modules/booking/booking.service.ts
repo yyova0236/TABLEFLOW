@@ -8,10 +8,10 @@ import {
 } from "./booking.types";
 import {dayMap, getClientAddress, isTimeInRange} from "@/utils";
 import {MailerController} from "@/modules/mailer";
-import { BookingNotFoundError, RestaurantIsNotWorkingError } from "@/utils/errors";
-import { error } from "console";
+import { RestaurantIsNotWorkingError } from "@/utils/errors";
 import { BookingStatus } from "@/db/enums";
 import { RestaurantRepo } from "@/modules/restaurant/restaurant.repo";
+import { generateRandomeCode } from "@/utils/generator";
 
 function formatDate(date: Date, locale: string, timeZone: string): string {
   return new Intl.DateTimeFormat(locale, {
@@ -36,17 +36,6 @@ export class BookingService {
   private repo = new BookingRepo();
   private restaurantRepo = new RestaurantRepo();
   private mailer = new MailerController();
-
-  private generateBookingCode(length = 8): string {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let result = "";
-
-    for (let i = 0; i < length; i++) {
-      result += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-
-    return result;
-  }
 
   private async validateBookingTime(start: Date, end: Date) {
     const day = dayMap[start.getDay()];
@@ -129,7 +118,7 @@ export class BookingService {
     const table = await this.repo.getTableById(request.tableId);
     this.validateTable(table, request.numberOfGuests);
 
-    const bookingCode = this.generateBookingCode();
+    const bookingCode = generateRandomeCode();
 
     const booking = await this.repo.createBooking({
       tableId: request.tableId,

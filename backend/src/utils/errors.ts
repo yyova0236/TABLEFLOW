@@ -62,6 +62,13 @@ export class InvalideIdError extends Error {
   }
 }
 
+export class UserAlreadyExistsError extends Error {
+  constructor() {
+    super("User with given input data already exists");
+    this.name = "UserAlreadyExistsError";
+  }
+}
+
 // =============================== WAITER ================================
 
 export class AlreadyWorkingError extends Error {
