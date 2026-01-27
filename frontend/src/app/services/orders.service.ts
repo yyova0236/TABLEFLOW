@@ -20,7 +20,13 @@ export interface OrderData {
   preparationTime?: number;
 }
 
-export interface OrderDataToUse extends Omit<OrderData, 'preparationTime' | 'bookingId' | 'dishId' | 'guestId'> {
+export interface OrderDataToUse {
+  id: string;
+  quantity: number;
+  status: string;
+  dishName: string;
+  tableName?: string;
+  orderedAt?: string;
   remainingMinutes: number;
 }
 

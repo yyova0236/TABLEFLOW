@@ -37,7 +37,7 @@ export class KitchenComponent implements OnInit {
             dishName: order.dishName,
             tableName: order.tableName,
             orderedAt: order.orderedAt,
-            remainingMinutes: this.calcRemainingMinutes(order.orderedAt, order.preparationTime)
+            remainingMinutes: this.calcRemainingMinutes(order.orderedAt ?? new Date().toISOString(), order.preparationTime ?? 0)
           }));
 
           console.log("orders: ", this.orders);
