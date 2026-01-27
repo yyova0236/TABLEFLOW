@@ -42,11 +42,6 @@
               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
               Stats
             </a>
-            <a routerLink="/manager/settings"
-              routerLinkActive="font-semibold"
-              class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-              Settings
-            </a>
            </ng-container>
           
           <!-- guest navigation -->
@@ -76,9 +71,11 @@
         </div>
       </div>
 
-      <!-- lang + burger -->
+      <!-- lang + profile + burger -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <div class="relative">
+
+        <!-- lang switcher -->
+        <div class="relative" #langMenu>
           <button
             *ngIf="!isLoginPage"
             (click)="toggleLangMenu()"
@@ -89,13 +86,50 @@
 
           <div
             *ngIf="langOpen && !isLoginPage"
-            class="absolute right-0 mt-2 w-40 bg-white border border-stroke rounded-md shadow-lg p-2 flex flex-col gap-1 z-20">
+            class="absolute right-0 mt-2 flex flex-col items-start gap-1 w-[160px] p-2 rounded-[6px] border border-stroke bg-white shadow-[2px_4px_8px_0_rgba(82,81,82,0.20)] z-20">
             <button
               *ngFor="let lang of languages"
               (click)="switchLanguage(lang.code)"
               [class.bg-g000]="currentLang === lang.code"
-              class="w-full text-left px-4 py-2 rounded-lg text-sm text-g600 hover:bg-hover transition-colors">
+              class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-g500 font-regular rounded-[6px] hover:bg-g000 transition-colors">
               {{ lang.label }}
+            </button>
+          </div>
+        </div>
+
+        <!-- profile menu (manager) -->
+        <div class="relative" #profileMenu *ngIf="isManager() && !isLoginPage">
+          <button
+            (click)="toggleProfileMenu()"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl text-g600 transition-all duration-200">
+            <span class="material-icons-outlined text-3xl sm:text-4xl">account_circle</span>
+            <div class="hidden sm:flex flex-col items-start">
+              <span class="text-sm font-medium leading-tight">{{ getUserName() }}</span>
+              <div class="flex items-center gap-1">
+                <span class="material-icons-outlined text-sm">{{ getRoleIcon() }}</span>
+                <span class="text-xs font-regular text-g500 uppercase tracking-wide">{{ getUserRole() }}</span>
+              </div>
+            </div>
+          </button>
+
+          <div
+            *ngIf="profileOpen"
+            class="absolute right-0 mt-2 flex flex-col items-start gap-1 w-[160px] p-2 rounded-[6px] border border-stroke bg-white shadow-[2px_4px_8px_0_rgba(82,81,82,0.20)] z-20">
+            <a
+              routerLink="/manager/settings"
+              (click)="closeProfileMenu()"
+              class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-g500 font-regular rounded-[6px] hover:bg-g000 transition-colors">
+              <span class="material-icons-outlined text-lg">settings</span>
+              <span>Settings</span>
+            </a>
+            <div
+               class="bg-g100 flex-shrink-0 self-stretch" 
+               style="height: 0.6px;"></div>
+            <button
+              (click)="logout()"
+              class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-[#E80000] font-regular rounded-[6px] hover:bg-[rgba(232,0,0,0.05)] transition-colors border-none bg-transparent cursor-pointer">
+              <span class="material-icons-outlined text-lg">logout</span>
+              <span>Sign Out</span>
             </button>
           </div>
         </div>
@@ -146,12 +180,6 @@
           routerLinkActive="font-semibold"
           class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
           Stats
-        </a>
-        <a (click)="closeMenu()"
-          routerLink="/manager/settings"
-          routerLinkActive="font-semibold"
-          class="block w-full text-left px-4 py-3 rounded-lg text-g600 font-regular uppercase tracking-wide">
-          Settings
         </a>
       </ng-container>
       
