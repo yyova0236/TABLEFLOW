@@ -1,4 +1,212 @@
-<div class="max-w-[1200px] mx-auto py-6 px-6 lg:px-0">
-  <h1 class="text-2xl font-semibold text-g600 mb-4">Tables</h1>
-  <p class="text-g500">This page is under development.</p>
+<div class="max-w-[1200px] mx-auto py-6 px-6 lg:px-0 flex flex-col gap-6">
+  <!-- header -->
+  <div class="flex items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold text-g600">Tables</h1>
+    </div>
+    <div class="flex gap-2">
+      <button
+        (click)="toggleDeleteMode()"
+        [ngClass]="deleteMode ? 'bg-g000 hover:bg-g100 text-g600' : 'bg-accent-error hover:bg-red-600 text-white'"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded transition"
+        matRipple
+      >
+        <span class="material-symbols-rounded text-[18px]">{{ deleteMode ? 'close' : 'delete' }}</span>
+        <span>{{ deleteMode ? 'Cancel' : 'Delete' }}</span>
+      </button>
+      <button
+        (click)="openAddModal()"
+        *ngIf="!deleteMode"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-g600 text-white hover:bg-g500 transition"
+        matRipple
+      >
+        <span class="material-symbols-rounded text-[18px]">add</span>
+        <span>Add table</span>
+      </button>
+      <button
+        (click)="deleteSelectedTables()"
+        *ngIf="deleteMode && selectedTableIds.size > 0"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-accent-error text-white hover:bg-red-600 transition"
+        matRipple
+      >
+        <span class="material-symbols-rounded text-[18px]">delete</span>
+        <span>Delete ({{ selectedTableIds.size }})</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- loading -->
+  <div *ngIf="loading" class="flex justify-center py-10">
+    <app-loading-animation></app-loading-animation>
+  </div>
+
+  <!-- empty state -->
+  <div *ngIf="!loading && tables.length === 0" class="flex flex-col items-center justify-center py-16 text-center">
+    <span class="material-symbols-rounded text-6xl text-g300 mb-3">table_restaurant</span>
+    <p class="text-g500 text-lg">No tables yet</p>
+    <p class="text-g400 text-sm">Add your first table to get started</p>
+  </div>
+
+  <!-- tables grid -->
+  <div *ngIf="!loading && tables.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div
+      *ngFor="let table of tables"
+      [ngClass]="deleteMode && selectedTableIds.has(table.id) ? 'ring-[0.6px] ring-accent-error bg-red-50' : ''"
+      class="flex flex-col gap-3 p-4 border border-stroke rounded-lg bg-white hover:shadow-sm transition cursor-pointer"
+      (click)="deleteMode && toggleTableSelection(table.id)"
+    >
+      <!-- checkboxs in delete mode -->
+      <div *ngIf="deleteMode" class="flex items-start gap-3">
+        <input
+          type="checkbox"
+          [checked]="selectedTableIds.has(table.id)"
+          class="w-4 h-4 rounded mt-1"
+          (click)="toggleTableSelection(table.id); $event.stopPropagation()"
+        />
+        <div class="flex-1">
+          <h3 class="text-lg font-semibold text-g600">Table {{ table.name }}</h3>
+          <p class="text-sm text-g500">{{ table.seats }} seats</p>
+          <p *ngIf="table.label" class="text-sm text-g500 italic">{{ table.label }}</p>
+        </div>
+      </div>
+
+      <!-- normal view mode -->
+      <ng-container *ngIf="!deleteMode">
+        <!-- view mode -->
+        <ng-container *ngIf="!table.isEditing">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-semibold text-g600">Table {{ table.name }}</h3>
+              <p class="text-sm text-g500">{{ table.seats }} seats</p>
+            </div>
+
+            <div class="flex gap-1">
+              <button
+                (click)="startEdit(table)"
+                class="w-8 h-8 flex items-center justify-center rounded hover:bg-g100 text-g600 transition"
+                title="Edit"
+              >
+                <span class="material-icons-outlined text-[20px]">edit</span>
+              </button>
+            </div>
+          </div>
+          <p *ngIf="table.label" class="text-sm text-g500 italic">{{ table.label }}</p>
+        </ng-container>
+
+        <!-- edit mode -->
+        <ng-container *ngIf="table.isEditing">
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-1">
+              <label class="text-sm text-g500 font-medium">Table name</label>
+              <input
+                [(ngModel)]="table.name"
+                class="w-full px-3 py-2 rounded border border-stroke placeholder:text-sm placeholder:text-g300 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                placeholder="Table number"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="text-sm text-g500 font-medium">Seats</label>
+              <input
+                [(ngModel)]="table.seats"
+                type="number"
+                min="1"
+                class="w-full px-3 py-2 rounded border border-stroke placeholder:text-sm placeholder:text-g300 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                placeholder="Number of seats"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="text-sm text-g500 font-medium">Label (optional)</label>
+              <input
+                [(ngModel)]="table.label"
+                class="w-full px-3 py-2 rounded border border-stroke placeholder:text-sm placeholder:text-g300 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                placeholder="e.g. by the window"
+              />
+            </div>
+            <div class="flex gap-2 justify-end">
+              <button
+                (click)="table.isEditing = false"
+                class="w-full px-3 py-2 rounded bg-g000 hover:bg-g100 text-g600 transition text-sm"
+              >
+                Cancel
+              </button>
+              <button
+                (click)="stopEdit(table)"
+                class="w-full px-3 py-2 rounded bg-g600 text-white hover:bg-g500 transition text-sm"
+                matRipple
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<!-- add table modal -->
+<div
+  *ngIf="showAddModal"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+  (click)="closeAddModal()"
+>
+  <div
+    class="bg-white rounded-lg shadow-xl max-w-md w-full p-6 flex flex-col gap-4"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold text-g600">Add new table</h2>
+      <button
+        (click)="closeAddModal()"
+        class="w-8 h-8 flex items-center justify-center rounded hover:bg-g100 text-g600 transition"
+      >
+        <span class="material-icons-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-1">
+        <label class="text-sm text-g500 font-medium">Table name</label>
+        <input
+          [(ngModel)]="newTable.name"
+          class="w-full px-3 py-2 rounded border border-stroke placeholder:text-sm placeholder:text-g300 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+          placeholder="Table number"
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="text-sm text-g500 font-medium">Seats</label>
+        <input
+          [(ngModel)]="newTable.seats"
+          type="number"
+          min="1"
+          class="w-full px-3 py-2 rounded border border-stroke placeholder:text-sm placeholder:text-g300 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+          placeholder="Number of seats"
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="text-sm text-g500 font-medium">Label (optional)</label>
+        <input
+          [(ngModel)]="newTable.label"
+          class="w-full px-3 py-2 rounded border border-stroke placeholder:text-sm placeholder:text-g300 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+          placeholder="e.g. by the window"
+        />
+      </div>
+    </div>
+
+    <div class="flex gap-2 justify-end pt-2">
+      <button
+        (click)="closeAddModal()"
+        class="w-full px-4 py-2 rounded bg-g000 hover:bg-g100 text-g600 transition"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="createTable()"
+        class="w-full px-4 py-2 rounded bg-g600 text-white hover:bg-g500 transition"
+        matRipple
+      >
+        Create table
+      </button>
+    </div>
+  </div>
 </div>
