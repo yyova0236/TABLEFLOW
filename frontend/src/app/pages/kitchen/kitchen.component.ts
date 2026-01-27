@@ -11,8 +11,18 @@ export class KitchenComponent implements OnInit {
   
   // Translations
   t = {
-    orders: 'KITCHEN.ORDERS',
-    loading: 'KITCHEN.LOADING'
+    loading: 'KITCHEN.LOADING',
+    tableHeader: 'MANAGER.TABLE_HEADER',
+    quantityHeader: 'MANAGER.QUANTITY_HEADER',
+    dishHeader: 'MANAGER.DISH_HEADER',
+    orderedAtHeader: 'MANAGER.ORDERED_AT_HEADER',
+    statusHeader: 'MANAGER.STATUS_HEADER',
+    timeLeftHeader: 'MANAGER.TIME_LEFT_HEADER',
+    noOrders: 'MANAGER.NO_ORDERS',
+    preparing: 'MANAGER.PREPARING',
+    ready: 'MANAGER.READY',
+    served: 'MANAGER.SERVED',
+    cancelled: 'MANAGER.CANCELLED'
   }
 
   orders: OrderDataToUse[] = [];
@@ -67,5 +77,46 @@ export class KitchenComponent implements OnInit {
     );
 
     return preparationTime - passedMinutes;
+  }
+
+  // get status badge class
+  getStatusClass(status: string): string {
+    switch(status) {
+      case 'preparing':
+        return 'status-preparing';
+      case 'ready':
+        return 'status-ready';
+      case 'served':
+        return 'status-served';
+      case 'cancelled':
+        return 'status-cancelled';
+      default:
+        return '';
+    }
+  }
+
+  // get status translation
+  getStatusText(status: string): string {
+    switch(status) {
+      case 'preparing':
+        return 'MANAGER.PREPARING';
+      case 'ready':
+        return 'MANAGER.READY';
+      case 'served':
+        return 'MANAGER.SERVED';
+      case 'cancelled':
+        return 'MANAGER.CANCELLED';
+      default:
+        return status;
+    }
+  }
+
+  // get time display for remaining minutes
+  getTimeDisplay(remainingMinutes: number): string {
+    if (remainingMinutes > 0) {
+      return remainingMinutes + ' min';
+    } else {
+      return '+ ' + (remainingMinutes * -1) + ' min';
+    }
   }
 }

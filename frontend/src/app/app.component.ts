@@ -12,6 +12,7 @@ import { filter } from 'rxjs/operators';
 export class AppComponent implements OnInit {
   title = 'webtech-projekt';
   isLoginPage = false;
+  isKitchenPage = false;
 
   constructor(
     private translate: TranslateService,
@@ -20,16 +21,21 @@ export class AppComponent implements OnInit {
     this.translate.addLangs(['en', 'ua', 'de']);
     this.translate.setDefaultLang('en');
     
-    this.isLoginPage = this.router.url === '/login';
+    this.checkCurrentPage();
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
-      this.isLoginPage = event.url === '/login';
+      this.checkCurrentPage();
     });
   }
 
   ngOnInit() {
     const savedLang = localStorage.getItem('selectedLanguage') || 'en';
     this.translate.use(savedLang);
+  }
+
+  private checkCurrentPage(): void {
+    this.isLoginPage = this.router.url === '/login';
+    this.isKitchenPage = this.router.url.includes('/kitchen');
   }
 }
