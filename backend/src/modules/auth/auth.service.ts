@@ -20,6 +20,10 @@ export default class AuthService {
     if (!existingRecord) throw new UserDoesNotExistError();
     if (!existingRecord.passwordHash) throw new PasswordIsNotSetError();
     if (!(await bcrypt.compare(data.password, existingRecord.passwordHash))) throw new PasswordsDoNotMatchError();
+    
+    // check if the role matches
+    if (existingRecord.role !== data.role) throw new PasswordsDoNotMatchError();
+    
     return existingRecord;
   }
 

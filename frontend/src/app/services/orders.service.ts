@@ -35,7 +35,7 @@ export interface OrderDataToUse {
   providedIn: 'root'
 })
 export class OrdersService {
-  private baseUrl = `${environment.apiUrl}/manager/orders`;
+  private baseUrl = `${environment.apiUrl}/kitchen`;
 
   constructor(private http: HttpClient) {}
 
