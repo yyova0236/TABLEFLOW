@@ -95,8 +95,9 @@
   *ngIf="showAddStaff"
   class="fixed inset-0 z-50 flex items-center justify-center
          bg-black/50 backdrop-blur-sm p-4"
+  (click)="cancelAddStaff()"
 >
-  <div class="w-full max-w-md max-h-[90vh] rounded-2xl bg-white shadow-xl flex flex-col overflow-hidden">
+  <div class="w-full max-w-md max-h-[90vh] rounded-2xl bg-white shadow-xl flex flex-col overflow-hidden" (click)="$event.stopPropagation()">
 
     <!-- header-->
     <div class="flex-shrink-0 p-6 border-b border-stroke">
@@ -110,7 +111,7 @@
 
     <!-- name -->
     <div class="mb-4">
-      <label class="block text-sm font-medium text-g600 mb-2">
+      <label class="block text-sm font-regular text-g600 mb-2">
         Name
       </label>
       <input
@@ -123,7 +124,7 @@
 
     <!-- email -->
     <div class="mb-4">
-      <label class="block text-sm font-medium text-g600 mb-2">
+      <label class="block text-sm font-regular text-g600 mb-2">
         Email
       </label>
       <input
@@ -136,7 +137,7 @@
 
     <!-- photo -->
     <div class="mb-4">
-      <label class="block text-sm font-medium text-g600 mb-2">
+      <label class="block text-sm font-regular text-g600 mb-2">
         Photo
       </label>
       
@@ -190,7 +191,7 @@
 
     <!-- role -->
     <div class="mb-6">
-      <label class="block text-sm font-medium text-g600 mb-2">
+      <label class="block text-sm font-regular text-g600 mb-2">
         Role
       </label>
       <div class="flex flex-nowrap w-full">
@@ -253,8 +254,9 @@
   *ngIf="showDeleteStaff"
   class="fixed inset-0 z-50 flex items-center justify-center
          bg-black/50 backdrop-blur-sm p-4"
+  (click)="cancelDelete()"
 >
-  <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+  <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" (click)="$event.stopPropagation()">
 
     <h3 class="text-lg font-semibold mb-2">
       Delete employee
