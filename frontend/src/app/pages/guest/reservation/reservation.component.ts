@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ReservationService, AvailabilityWindow, Table } from '../../../services/reservation.service';
 import { ToastService } from '../../../shared/services/toast.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-reservation',
@@ -295,9 +296,7 @@ export class ReservationComponent implements OnInit {
   }
 
   checkFormComplete() {
-    if (this.name && this.email && this.guests > 0 && this.date && this.time) {
-      this.loadAvailableTables();
-    } else {
+    if (!(this.name && this.email && this.guests > 0 && this.date && this.time)) {
       this.showTables = false;
     }
   }
@@ -402,7 +401,7 @@ export class ReservationComponent implements OnInit {
       seats: this.selectedTable.seats
     });
 
-    this.router.navigate(['/reservation/review']);
+    this.router.navigate(['/guest/reservation/review']);
   }
 
   // load nearest 10 available windows
@@ -427,10 +426,17 @@ export class ReservationComponent implements OnInit {
           this.error = 'No available tables right now';
         }
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
         this.loading = false;
         this.availableTables = [];
         this.showTables = false;
+
+        if (err.status === 400) {
+          const message = err.error?.error || err.error?.message || 'Bad request';
+          this.toastService.show(message, 'error');
+        } else {
+          this.toastService.show('Something went wrong. Please try again.', 'error');
+        }
       }
     });
   }

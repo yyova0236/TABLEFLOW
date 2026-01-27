@@ -1,0 +1,22 @@
+<div class="manager-page flex-1 flex min-h-0">
+  <aside class="sidebar bg-g400">
+    <button *ngFor="let tab of tabs"
+            (click)="selectTab(tab.key)"
+            [ngClass]="{
+              'bg-g600': activeTab === tab.key,
+            }"
+            [class.active]="activeTab === tab.key"
+    >
+      <span class="material-icons">{{tab.icon}}</span>
+      <span>{{tab.label}}</span>
+    </button>
+  </aside>
+
+  <main class="content">
+    <app-staff-tab *ngIf="activeTab === 'staff'"></app-staff-tab>
+    
+    <div *ngIf="activeTab !== 'staff'">
+      <p>In development</p>
+    </div>
+  </main>
+</div>

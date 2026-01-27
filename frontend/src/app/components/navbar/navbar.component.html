@@ -14,8 +14,7 @@
           </a>
         </ng-template>
         
-        <div *ngIf="!isLoginPage" class="hidden md:flex items-center gap-6">
-          <!-- manager navigation -->
+        <div *ngIf="!(isLoginPage || isKitchenPage)" class="hidden md:flex items-center gap-6">
           <a *ngIf="isManager()"
              routerLink="/manager/orders"
              routerLinkActive="font-semibold"
@@ -87,7 +86,7 @@
 
     <!-- mobile -->
     <div 
-      *ngIf="menuOpen && !isLoginPage" 
+      *ngIf="menuOpen && !(isLoginPage || isKitchenPage)" 
       class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-stroke shadow-lg z-30 flex flex-col gap-2 px-6 py-4">
       <!-- Manager navigation -->
       <a *ngIf="isManager()"

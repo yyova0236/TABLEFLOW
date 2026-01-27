@@ -1,3 +1,3 @@
-import managerOrdersRouter from './manager.routes';
+import managerRouter from "./manager.routes";
 
-export { managerOrdersRouter };
+export {managerRouter};

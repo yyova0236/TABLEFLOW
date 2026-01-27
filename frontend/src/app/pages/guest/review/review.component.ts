@@ -105,7 +105,7 @@ export class ReviewComponent implements OnInit {
         
         localStorage.setItem('lastBooking', JSON.stringify(bookingData));
         this.reservationService.clearReservation();
-        this.router.navigate(['/reservation/success']);
+        this.router.navigate(['/guest/reservation/success']);
       },
       error: (err) => {
         console.error('Error creating booking:', err);

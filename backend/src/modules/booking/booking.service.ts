@@ -54,12 +54,12 @@ export class BookingService {
 
     const openingHours = await this.repo.getOpeningHours(day);
     if (!openingHours || openingHours.openTime === openingHours.closeTime) {
-      throw new RestaurantIsNotWorkingError;
+      throw new RestaurantIsNotWorkingError();
     }
 
     if (!isTimeInRange(start, openingHours.openTime, openingHours.closeTime) ||
       !isTimeInRange(end, openingHours.openTime, openingHours.closeTime)) {
-      throw new RestaurantIsNotWorkingError;
+      throw new RestaurantIsNotWorkingError();
     }
   }
 
@@ -76,9 +76,13 @@ export class BookingService {
 
   async getAvailableBookings(params: GetBookingsRequestDTO): Promise<AvailabilityWindow[]> {
     const hasDatetime = !!params.datetime;
+    console.log("hasDatetime: ", hasDatetime);
 
     const start: Date = hasDatetime ? new Date(params.datetime!) : new Date();
     const end = new Date(start.getTime() + this.bookingDuration);
+
+    console.log("start: ", start);
+    console.log("end: ", end);
 
     await this.validateBookingTime(start, end);
 

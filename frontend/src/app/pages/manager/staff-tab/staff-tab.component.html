@@ -1,0 +1,134 @@
+<div class="staff-tab">
+  <div class="staff-actions flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
+  <!-- Search -->
+    <div class="relative flex-1">
+      <span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-g300 text-[20px]">
+        search
+      </span>
+      <input
+        type="text"
+        placeholder="Search by name or email"
+        [(ngModel)]="search"
+        class="w-full pl-10 pr-4 py-2.5 rounded-xl
+              bg-g100 text-g600 placeholder-g300
+              border border-g600
+              focus:outline-none focus:ring-2 focus:ring-g500
+              transition"
+      />
+    </div>
+
+    <!-- Add button -->
+    <button
+      (click)="showAddStaff = true"
+      class="flex items-center justify-center gap-2
+            px-5 py-2.5 rounded-xl
+            bg-g500 hover:bg-g400
+            text-white font-medium
+            transition-all duration-200
+            shadow-md hover:shadow-lg
+            active:scale-95"
+    >
+      <span class="material-icons text-[20px]">person_add</span>
+      <span>Add employee</span>
+    </button>
+  </div>
+
+
+  <div class="staff-list">
+    <div
+      *ngFor="let staff of filteredStaff"
+      class="flex items-center justify-between gap-4 p-4 rounded-xl bg-g700/40 hover:bg-g100 transition-colors"
+    >
+
+      <div class="flex items-center gap-4 min-w-0">
+
+        <img
+          [src]="staff.photo || 'https://api.dicebear.com/7.x/initials/svg?seed=' + staff.name"
+          alt="avatar"
+          class="w-12 h-12 rounded-full object-cover bg-g500"
+        />
+
+        <div class="min-w-0">
+          <p class="font-semibold text-base truncate">
+            {{ staff.name }}
+          </p>
+          <p class="text-sm text-g600 truncate">
+            {{ staff.email }}
+          </p>
+          <p class="text-xs text-g600 uppercase tracking-wide">
+            {{ staff.role }}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+
+        <span
+          class="px-3 py-1 text-xs font-medium rounded-full"
+          [ngClass]="staff.isWorking? 'bg-green-500/20 text-green-400': 'bg-red-500/20 text-red-400'"
+        >
+          {{ staff.isWorking ? 'Working' : 'Not working' }}
+        </span>
+
+        <button
+          (click)="confirmDelete(staff)"
+          class="w-9 h-9 flex items-center justify-center rounded-lg
+          bg-red-500/10 hover:bg-red-500/20
+          text-red-400 transition"
+          title="Delete"
+        >
+          <span class="material-icons text-base">delete</span>
+        </button>
+
+
+      </div>
+    </div>
+  </div>
+
+  <!-- <app-add-staff-dialog *ngIf="showAddStaff" 
+                        (close)="showAddStaff = false" 
+                        (add)="addStaff($event)">
+  </app-add-staff-dialog> -->
+</div>
+
+<!-- Delete confirmation -->
+<div
+  *ngIf="showDeleteStaff"
+  class="fixed inset-0 z-50 flex items-center justify-center
+         bg-black/50 backdrop-blur-sm"
+>
+  <div class="w-full max-w-md rounded-2xl bg-g100 p-6 shadow-xl">
+
+    <h3 class="text-lg font-semibold mb-2">
+      Delete employee
+    </h3>
+
+    <p class="text-sm text-g600 mb-6">
+      Are you sure you want to delete
+      <strong>{{ staffToDelete?.name }}</strong>?
+      This action cannot be undone.
+    </p>
+
+    <div class="flex justify-end gap-3">
+      <button
+        (click)="cancelDelete()"
+        class="px-4 py-2 rounded-xl border border-g600
+               text-g600 hover:bg-g200 transition"
+      >
+        Cancel
+      </button>
+
+      <button
+        (click)="deleteStaff()"
+        [disabled]="isDeleting"
+        class="px-4 py-2 rounded-xl
+               bg-red-500 hover:bg-red-400
+               text-white font-medium
+               transition disabled:opacity-50"
+      >
+        {{ isDeleting ? 'Deleting…' : 'Delete' }}
+      </button>
+    </div>
+  </div>
+</div>
+

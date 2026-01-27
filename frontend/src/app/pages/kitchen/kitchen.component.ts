@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { OrdersService, OrderData } from '../../services/orders.service';
+import { OrdersService, OrderData, OrderDataToUse } from '../../services/orders.service';
 
 @Component({
   selector: 'app-kitchen',
@@ -15,7 +15,7 @@ export class KitchenComponent implements OnInit {
     loading: 'KITCHEN.LOADING'
   }
 
-  orders: OrderData[] = [];
+  orders: OrderDataToUse[] = [];
   isLoading = true;
 
   constructor(private ordersService: OrdersService) {}
@@ -30,23 +30,23 @@ export class KitchenComponent implements OnInit {
     const intervalId = setInterval(async () => {
       this.ordersService.getOrders().subscribe({
         next: (response) => {
-          this.orders = response.Orders.map(order => ({
+          this.orders = response.orders.map(order => ({
             id: order.id,
             quantity: order.quantity,
             status: order.status,
             dishName: order.dishName,
-            table: order.table,
-            orderTime: order.orderTime,
-            serveTime: order.serveTime,
-            prepTimeMinutes: order.prepTimeMinutes || 0
+            tableName: order.tableName,
+            orderedAt: order.orderedAt,
+            remainingMinutes: this.calcRemainingMinutes(order.orderedAt, order.preparationTime)
           }));
 
-
+          console.log("orders: ", this.orders);
           // Filter out non-relevant Orders
           this.orders = this.orders.filter(order => {
-            order.status == "preparing" || order.status == "ready";
+            return order.status == "preparing" || order.status == "ready";
           })
 
+          console.log("orders: ", this.orders);
 
           this.isLoading = false;
         },
@@ -56,5 +56,16 @@ export class KitchenComponent implements OnInit {
         }
       });
     }, 3000);
+  }
+
+  calcRemainingMinutes(orderedAt: string, preparationTime: number): number {
+    const now = new Date();
+    const ordered = new Date(orderedAt);
+
+    const passedMinutes = Math.floor(
+      (now.getTime() - ordered.getTime()) / 60000
+    );
+
+    return preparationTime - passedMinutes;
   }
 }

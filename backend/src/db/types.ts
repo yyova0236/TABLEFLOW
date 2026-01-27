@@ -30,8 +30,8 @@ export interface Booking {
 }
 
 export interface Dish_DishTag {
-  dishId: string;
-  tagId: string;
+  dishId: Types.ObjectId;
+  tagId: Types.ObjectId;
 }
 
 export interface Dish {
@@ -69,8 +69,8 @@ export interface OrderItem {
   guestId: string;
   quantity: number;
   status: OrderItemStatus;
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface Staff {

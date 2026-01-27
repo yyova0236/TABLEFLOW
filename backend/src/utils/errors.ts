@@ -18,7 +18,7 @@ export class BookingNotFoundError extends Error {
 
 export class RestaurantIsNotWorkingError extends Error {
   constructor() {
-    super("Restarant is not working");
+    super("The restaurant is closed at the selected time. Please choose another time.");
     this.name = "RestaurantIsNotWorkingError";
   }
 }
@@ -41,9 +41,18 @@ export class PasswordIsNotSetError extends Error {
 
 export class PasswordsDoNotMatchError extends Error {
   constructor() {
-      super("Passwords do not match error");
+      super("Passwords do not match");
       this.name = "PasswordsDoNotMatchError";
     }
+}
+
+// =============================== USERS ===============================
+
+export class RoleIsUndefinedError extends Error {
+  constructor() {
+    super("Role is undefined");
+    this.name = "RoleIsUndefinedError";
+  }
 }
 
 // =============================== WAITER ================================

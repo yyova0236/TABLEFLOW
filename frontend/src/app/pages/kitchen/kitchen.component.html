@@ -1,37 +1,38 @@
 <!-- loading -->
-  <div *ngIf="isLoading" class="loading">
-    <p class="text-g500 text-xl">{{ t.loading | translate }}</p>
-  </div>
+<div *ngIf="isLoading" class="loading">
+  <p class="text-g500 text-xl">{{ t.loading | translate }}</p>
+</div>
 
-<!-- background -->
- <div *ngIf="!isLoading" class="background">
-  <div class="dim">
-    
-    <!-- header -->
-    <div class="header">{{ t.orders | translate }}</div>
+<!-- orders table -->
+<div class="dim" *ngIf="!isLoading">
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Table</th>
+        <th>Dish</th>
+        <th>Qty</th>
+        <th>Remaining</th>
+      </tr>
+    </thead>
 
-      <!-- orders list -->
-      <ul class="order_List">
-        <!-- order loop -->
-        @for (order of orders; track order.id) {
-          @if (order.status == "preparing") {
-            <li class="orderPrep">
-              <div class="tables">{{ order.table }}</div>
-              <div class="quantity">{{ order.quantity }}</div>
-              <div class="dish">{{ order.dishName }}</div>
-              <div class="time">{{ order.orderTime }}</div>
-            </li>
-          }
-          @if (order.status == "ready") {
-            <li class="orderReady">
-              <div class="tables">{{ order.table }}</div>
-              <div class="quantity">{{ order.quantity }}</div>
-              <div class="dish">{{ order.dishName }}</div>
-              <div class="time">{{ order.orderTime }}</div>
-            </li>
-          }
-
-        }
-    </ul>
-  </div>
- </div>
+    <tbody>
+      @for (order of orders; track order.id) {
+        <tr>
+          <td>{{ order.orderedAt | date:'HH:mm' }}</td>
+          <td>{{ order.tableName }}</td>
+          <td>{{ order.dishName }}</td>
+          <td>{{ order.quantity }}</td>
+          <td>
+            <span 
+              [class.expired]="order.remainingMinutes <= 0">
+              {{ order.remainingMinutes > 0
+                ? order.remainingMinutes + ' min'
+                : 'OVERDUE' + order.remainingMinutes + ' min'}}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

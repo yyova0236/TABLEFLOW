@@ -11,7 +11,9 @@ import { ContactsComponent } from './pages/guest/contacts/contacts.component';
 import { CancelReservationComponent } from './pages/guest/cancel-reservation/cancel-reservation.component';
 import { ReviewComponent } from './pages/guest/review/review.component';
 import { SuccessComponent } from './pages/guest/success/success.component';
+
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
+import { ManagerComponent } from "./pages/manager/manager.component";
 import { ManagerMenuComponent } from './pages/manager/managerMenu/managerMenu.component';
 
 const routes: Routes = [
@@ -62,10 +64,8 @@ const routes: Routes = [
     canActivate: [RoleGuard],
     data: { role: 'manager' },
     children: [
-      { path: 'orders', component: ManagerMenuComponent },
-      { path: 'home', redirectTo: 'orders', pathMatch: 'full' },
-      { path: 'dashboard', redirectTo: 'orders', pathMatch: 'full' },
-      { path: '', redirectTo: 'orders', pathMatch: 'full' }
+    { path: 'orders', component: ManagerMenuComponent },
+    { path: '', component: ManagerComponent }
     ]
   },
 

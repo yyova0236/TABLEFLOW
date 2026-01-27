@@ -3,17 +3,23 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '@/environments/environment';
 
-
 export interface OrderData {
   id: string;
-  dishName: string;
+  bookingId: string;
+  dishId: string;
+  guestId: string;
   quantity: number;
-  table: string;
   status: string;
-  orderTime: number;
-  serveTime: number;
-  prepTimeMinutes: number;
+  dishName: string;
+  tableName: string;
+  orderedAt: string;
+  preparationTime: number;
 }
+
+export interface OrderDataToUse extends Omit<OrderData, 'preparationTime' | 'bookingId' | 'dishId' | 'guestId'> {
+  remainingMinutes: number;
+}
+
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +30,7 @@ export class OrdersService {
   constructor(private http: HttpClient) {}
 
   // Returns Array with all items of "orderItems"
-  getOrders(): Observable<{ Orders: OrderData[] }> {
-    return this.http.get<{ Orders: OrderData[] }>(`${this.baseUrl}/orders`);
+  getOrders(): Observable<{ orders: OrderData[] }> {
+    return this.http.get<{ orders: OrderData[] }>(`${this.baseUrl}/orders`);
   }
 }
