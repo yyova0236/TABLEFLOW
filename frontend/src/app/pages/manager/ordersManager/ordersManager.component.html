@@ -66,7 +66,7 @@
               <td class="px-6 py-4 text-center">
                 <!-- timer only for preparing status -->
                 <div *ngIf="order.status === 'preparing'" class="flex items-center justify-center gap-2">
-                  <span [class.text-red-600]="isOvertime(order.orderTime, order.prepTimeMinutes)"
+                  <span [class.text-accent-error]="isOvertime(order.orderTime, order.prepTimeMinutes)"
                         [class.text-g500]="!isOvertime(order.orderTime, order.prepTimeMinutes)"
                         [class.font-semibold]="isOvertime(order.orderTime, order.prepTimeMinutes)"
                         [class.font-medium]="!isOvertime(order.orderTime, order.prepTimeMinutes)">
@@ -74,7 +74,7 @@
                   </span>
                 </div>
                 <!-- no timer for other statuses -->
-                <span *ngIf="order.status !== 'preparing'" class="text-g400">—</span>
+                <span *ngIf="order.status !== 'preparing'" class="text-accent-warning">—</span>
               </td>
             </tr>
           </tbody>

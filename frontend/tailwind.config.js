@@ -21,7 +21,9 @@ module.exports = {
         "bg-error": "var(--bg-error)",
         "accent-error": "var(--accent-error)",
         "bg-warning": "var(--bg-warning)",
-        "accent-warning": "var(--accent-warning)"
+        "accent-warning": "var(--accent-warning)",
+        "bg-info": "var(--bg-info)",
+        "accent-info": "var(--accent-info)"
       },
     },
   },
