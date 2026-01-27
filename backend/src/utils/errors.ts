@@ -55,6 +55,13 @@ export class RoleIsUndefinedError extends Error {
   }
 }
 
+export class InvalideIdError extends Error { 
+  constructor(message = 'Invalid id') {
+    super(message);
+    this.name = 'InvalidIdError';
+  }
+}
+
 // =============================== WAITER ================================
 
 export class AlreadyWorkingError extends Error {

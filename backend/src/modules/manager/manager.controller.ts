@@ -24,4 +24,17 @@ export class ManagerController {
             return res.status(500).json({message});
         }
     }
+
+    async deleteStaff(req: Request, res: Response) {
+        try {
+            const { staffId } = req.params;
+            if (!staffId) return res.status(400).json({message: "Staff id is needed to delete staff member"});
+            await this.service.deleteStaff(staffId);
+            return res.status(200).json({message: "Staff memner succesfully deleted"});
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            return res.status(500).json({message});
+        }
+    }
 }
