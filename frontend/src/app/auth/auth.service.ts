@@ -75,6 +75,9 @@ export class AuthService {
   }
 
   getUserRole(): string | null {
+    if (!this.getCurrentUser()) {
+      return null;
+    }
     return localStorage.getItem('userRole');
   }
 
@@ -85,7 +88,10 @@ export class AuthService {
         this.currentUserSubject.next(JSON.parse(user));
       } catch (e) {
         localStorage.removeItem('currentUser');
+        localStorage.removeItem('userRole');
       }
+    } else {
+      localStorage.removeItem('userRole');
     }
   }
 }
