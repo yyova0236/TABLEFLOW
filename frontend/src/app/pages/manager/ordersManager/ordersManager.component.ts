@@ -4,12 +4,12 @@ import { AuthService } from '@/app/auth/auth.service';
 
 
 @Component({
-  selector: 'app-manager',
+  selector: 'app-orders-manager',
   standalone: false,
-  templateUrl: './managerMenu.component.html',
-  styleUrl: './managerMenu.component.css'
+  templateUrl: './ordersManager.component.html',
+  styleUrl: './ordersManager.component.css'
 })
-export class ManagerMenuComponent {
+export class OrdersManagerComponent {
   // translations
   t = {
     loading: 'MANAGER.LOADING',
@@ -88,13 +88,13 @@ export class ManagerMenuComponent {
   getStatusClass(status: string): string {
     switch(status) {
       case 'preparing':
-        return 'status-preparing';
+        return 'bg-bg-warning text-accent-warning rounded-2xl px-3 py-1 font-medium';
       case 'ready':
-        return 'status-ready';
+        return 'bg-success text-accent-success rounded-xl px-3 py-1 font-medium';
       case 'served':
-        return 'status-served';
+        return 'bg-info text-accent-info rounded-xl px-3 py-1 font-medium';
       case 'cancelled':
-        return 'status-cancelled';
+        return 'bg-error text-accent-error rounded-xl px-3 py-1 font-medium';
       default:
         return '';
     }

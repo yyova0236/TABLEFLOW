@@ -13,12 +13,12 @@ import { ReviewComponent } from './pages/guest/review/review.component';
 import { SuccessComponent } from './pages/guest/success/success.component';
 
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
-import { ManagerMenuComponent } from './pages/manager/managerMenu/managerMenu.component';
+import { OrdersManagerComponent } from './pages/manager/ordersManager/ordersManager.component';
 import { StaffTabComponent } from './pages/manager/staff-tab/staff-tab.component';
 import { ManagerSettingsComponent } from './pages/manager/settings/settings.component';
 import { ManagerTablesComponent } from './pages/manager/tables/tables.component';
 import { ManagerStatsComponent } from './pages/manager/stats/stats.component';
-import { MenuAdminComponent } from './pages/manager/menu-admin/menu-admin.component';
+import { ManagerMenuComponent } from './pages/manager/manager-menu/manager-menu.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/guest/home', pathMatch: 'full' },
@@ -68,11 +68,11 @@ const routes: Routes = [
     canActivate: [RoleGuard],
     data: { role: 'manager' },
     children: [
-      { path: 'orders', component: ManagerMenuComponent },
+      { path: 'orders', component: OrdersManagerComponent },
       { path: 'staff', component: StaffTabComponent },
       { path: 'settings', component: ManagerSettingsComponent },
       { path: 'tables', component: ManagerTablesComponent },
-      { path: 'menu', component: MenuAdminComponent },
+      { path: 'menu', component: ManagerMenuComponent },
       { path: 'stats', component: ManagerStatsComponent },
       { path: '', redirectTo: 'staff', pathMatch: 'full' }
     ]

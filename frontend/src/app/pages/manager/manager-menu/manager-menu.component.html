@@ -1,0 +1,200 @@
+<div class="min-h-screen">
+  <div class="bg-white sticky top-[85px] sm:top-[105px] z-30 shadow-sm">
+    <div class="max-w-[1200px] mx-auto px-6 lg:px-0 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-semibold text-g600">Menu management</h1>
+      </div>
+      <button
+        (click)="addCategory()"
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-g600 text-white hover:bg-g500 transition shadow-sm"
+        matRipple
+      >
+        <span class="material-symbols-rounded text-[18px]">add_2</span>
+        <span>Add category</span>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="flex justify-center items-center min-h-[400px]">
+    <app-loading-animation></app-loading-animation>
+  </div>
+
+  <div *ngIf="!isLoading && categories.length === 0" class="max-w-[1200px] mx-auto px-6 lg:px-0 py-16 text-center text-g500">
+    No categories yet. Add the first one to build the menu.
+  </div>
+
+  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto pt-6 pb-10 px-6 lg:px-0">
+    <section *ngFor="let category of categories" class="scroll-mt-[140px]">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div class="flex-1">
+          <ng-container *ngIf="category.editing; else categoryTitle">
+            <input
+              [(ngModel)]="category.name"
+              (blur)="stopEditCategory(category)"
+              (keydown.enter)="stopEditCategory(category)"
+              class="w-full text-2xl font-semibold text-g600 px-3 py-2 border-b border-stroke focus:outline-none focus:border-g600"
+              placeholder="Category name"
+            />
+          </ng-container>
+          <ng-template #categoryTitle>
+            <h2 
+              class="text-2xl font-semibold text-g600 cursor-pointer hover:text-g500 transition"
+              (click)="startEditCategory(category)"
+            >
+              {{ category.name || 'No name' }}
+            </h2>
+          </ng-template>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            (click)="addDish(category)"
+            class="w-10 h-10 flex items-center justify-center border-[0.6px] border-stroke rounded hover:bg-g100 text-g600 transition"
+            title="Add dish"
+            matRipple
+          >
+            <span class="material-symbols-rounded text-[24px]">
+            add_2
+            </span>
+          </button>
+          <button
+            (click)="deleteCategory(category)"
+            class="w-10 h-10 flex items-center justify-center border-[0.6px] border-bg-error rounded hover:bg-bg-error text-accent-error transition"
+            title="Delete category"
+          >
+            <span class="material-icons text-[24px]">delete</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-4">
+        <ng-container *ngFor="let dish of category.dishes; let i = index">
+          <ng-container *ngIf="dish.editing; else dishView">
+            <!-- edit mode -->
+            <div class="flex flex-col md:flex-row gap-6 md:gap-8 p-2 md:p-5 rounded-lg border border-stroke">
+              <div class="flex-shrink-0">
+                <img
+                  [src]="dish.photoUrl || 'https://via.placeholder.com/150?text=No+Image'"
+                  [alt]="dish.name"
+                  class="w-full md:w-32 h-32 object-cover rounded"
+                />
+              </div>
+
+              <div class="flex-1 flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    [(ngModel)]="dish.name"
+                    class="flex-1 min-w-0 px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                    placeholder="Dish name"
+                  />
+                  <div class="flex items-center gap-1">
+                    <input
+                      type="number"
+                      [(ngModel)]="dish.price"
+                      class="w-24 px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      min="0"
+                      step="0.5"
+                      placeholder="Price"
+                    />
+                    <span class="material-icons-outlined text-g500 text-xl">euro</span>
+                  </div>
+                </div>
+              
+                <textarea
+                  [(ngModel)]="dish.description"
+                  class="w-full px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600 resize-none"
+                  rows="2"
+                  placeholder="Description"
+                ></textarea>
+
+                <input
+                  [(ngModel)]="dish.photoUrl"
+                  class="w-full px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                  placeholder="Photo URL"
+                />
+
+                <div class="flex flex-col gap-2">
+                  <label class="text-sm text-g500">Tags (comma separated)</label>
+                  <input
+                    [value]="dish.tags.join(', ')"
+                    (input)="updateDishTags(dish, $event)"
+                    class="w-full px-3 py-2 rounded border border-stroke focus:outline-none focus:ring-[0.6px] focus:ring-g600"
+                    placeholder="vegan, spicy, gluten-free"
+                  />
+                </div>
+
+                <div class="flex gap-2 justify-end">
+                  <button
+                    (click)="deleteDish(category, dish)"
+                    class="w-[120px] px-4 py-2 rounded bg-accent-error text-white hover:bg-red-10 transition"
+                    matRipple
+                  >
+                    Delete
+                  </button>
+                  <button
+                    (click)="stopEditDish(dish)"
+                    [disabled]="!isDishValid(dish)"
+                    class="w-[120px] px-4 py-2 rounded bg-g600 text-white hover:bg-g500 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-g600"
+                    matRipple
+                  >
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-template #dishView>
+            <!-- card -->
+            <div 
+              class="flex flex-row items-start items-center gap-6 md:gap-8 cursor-pointer hover:bg-hover p-2 md:p-5 rounded transition-colors"
+              (click)="startEditDish(dish)"
+            >
+              <img
+                [src]="dish.photoUrl || 'https://via.placeholder.com/150?text=No+Image'"
+                [alt]="dish.name"
+                class="w-32 h-32 flex-shrink-0 object-cover rounded"
+              />
+              <div class="w-full flex flex-col gap-1 justify-center md:grid md:grid-cols-[1fr_auto] md:auto-rows-min md:gap-x-6">
+                <p class="text-md md:text-lg font-medium text-g600 md:col-start-1 md:row-start-1">{{ dish.name || 'No name' }}</p>
+                <span class="text-md md:text-lg text-g600 font-medium md:col-start-2 md:row-start-1 md:justify-self-end">{{ dish.price | number:'1.2-2' }} €</span>
+                <p class="text-sm font-regular text-g600 md:col-start-1 md:row-start-2 line-clamp-1">
+                  {{ dish.description }}
+                </p>
+                <div class="flex flex-row gap-2 mt-2 flex-wrap md:col-start-1 md:row-start-3">
+                  <div *ngFor="let tag of dish.tags" class="flex px-4 py-2 bg-g000 rounded-3xl w-max">
+                    <p class="text-g500 font-medium text-sm uppercase">{{ tag }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+
+          <!-- horizontal divider -->
+          <div *ngIf="i < category.dishes.length - 1" 
+               class="bg-g100 flex-shrink-0 self-stretch" 
+               style="height: 0.6px;"></div>
+        </ng-container>
+
+        <button
+          (click)="addDish(category)"
+          class="w-full flex items-center justify-center gap-2 border border-dashed border-g200 rounded py-3 text-g500 mat-ripple hover:bg-g000 hover:text-g600 hover:border-g400 transition"
+          matRipple
+        >
+          <span class="material-symbols-rounded text-[24px]">add</span>
+          <span>Add dish</span>
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- scroll to bottom -->
+<button
+  (click)="scrollToBottom()"
+  class="w-14 h-14 flex items-center justify-center rounded-full bg-g600 text-white shadow-lg hover:bg-g500 transition-all hover:scale-110"
+  style="position: fixed !important; bottom: 1.5rem !important; right: 1.5rem !important; z-index: 9999 !important;"
+  title="Scroll to bottom"
+  matRipple
+>
+  <span class="material-symbols-rounded text-[28px]">arrow_downward</span>
+</button>

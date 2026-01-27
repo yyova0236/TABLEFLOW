@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ManagerMenuComponent } from './manager.component';
+import { OrdersManagerComponent } from './ordersManager.component';
 
-describe('ManagerComponent', () => {
-  let component: ManagerMenuComponent;
-  let fixture: ComponentFixture<ManagerMenuComponent>;
+describe('OrdersManagerComponent', () => {
+  let component: OrdersManagerComponent;
+  let fixture: ComponentFixture<OrdersManagerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ManagerMenuComponent]
+      declarations: [OrdersManagerComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ManagerMenuComponent);
+    fixture = TestBed.createComponent(OrdersManagerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
