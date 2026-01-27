@@ -73,6 +73,7 @@
     "DISH_HEADER": "Gericht",
     "ORDERED_AT_HEADER": "Bestellt um",
     "STATUS_HEADER": "Status",
-    "TIME_LEFT_HEADER": "Verstrichene Zeit"
+    "TIME_LEFT_HEADER": "Verstrichene Zeit",
+    "STAFF_TITLE": "Mitarbeiterverwaltung"
   }
 }

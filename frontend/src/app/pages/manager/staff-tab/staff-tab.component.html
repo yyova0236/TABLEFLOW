@@ -1,43 +1,40 @@
-<div class="staff-tab">
-  <div class="staff-actions flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
-  <!-- Search -->
+<div class="max-w-[1200px] mx-auto py-6 px-6 lg:px-0">
+  <!-- header -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-semibold text-g600 mb-4">{{ t.title | translate }}</h1>
+  </div>
+
+  <div class="staff-actions flex flex-col mb-4 sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
+    <!-- Search -->
     <div class="relative flex-1">
-      <span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-g300 text-[20px]">
-        search
-      </span>
-      <input
-        type="text"
-        placeholder="Search by name or email"
-        [(ngModel)]="search"
-        class="w-full pl-10 pr-4 py-2.5 rounded-xl
-              bg-g100 text-g600 placeholder-g300
-              border border-g600
-              focus:outline-none focus:ring-2 focus:ring-g500
-              transition"
-      />
+      <span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-g300 text-[20px]">search</span>
+        <input
+          type="text"
+          placeholder="Search by name or email"
+          [(ngModel)]="search"
+          class="w-full pl-10 pr-4 py-3 rounded bg-white text-g600 placeholder:text-g300 border border-stroke focus:outline-none focus:border-g600 transition-colors"
+        />
     </div>
 
-    <!-- Add button -->
+    <!-- add button -->
     <button
       (click)="showAddStaff = true"
-      class="flex items-center justify-center gap-2
-            px-5 py-2.5 rounded-xl
-            bg-g500 hover:bg-g400
-            text-white font-medium
-            transition-all duration-200
-            shadow-md hover:shadow-lg
-            active:scale-95"
+      class="w-full sm:w-44 bg-g600 text-white py-3 px-5 font-regular rounded hover:bg-g500 transition-all duration-200 hover:shadow-lg flex items-center justify-center gap-2"
+      matRipple
     >
       <span class="material-icons text-[20px]">person_add</span>
       <span>Add employee</span>
     </button>
   </div>
 
+  <div *ngIf="isLoading" class="flex justify-center items-center py-10">
+    <p class="text-g500">Loading...</p>
+  </div>
 
-  <div class="staff-list">
+  <div class="staff-list space-y-3" *ngIf="!isLoading">
     <div
       *ngFor="let staff of filteredStaff"
-      class="flex items-center justify-between gap-4 p-4 rounded-xl bg-g700/40 hover:bg-g100 transition-colors"
+      class="flex items-center justify-between gap-4 p-4 transition-all"
     >
 
       <div class="flex items-center gap-4 min-w-0">
@@ -55,7 +52,9 @@
           <p class="text-sm text-g600 truncate">
             {{ staff.email }}
           </p>
-          <p class="text-xs text-g600 uppercase tracking-wide">
+          <p class="text-xs text-g600 uppercase tracking-wide flex items-center gap-1">
+            <span *ngIf="staff.role === 'waiter'" class="material-symbols-rounded text-base text-g500">room_service</span>
+            <span *ngIf="staff.role === 'kitchen'" class="material-symbols-rounded text-base text-g500">skillet</span>
             {{ staff.role }}
           </p>
         </div>
@@ -65,19 +64,20 @@
 
         <span
           class="px-3 py-1 text-xs font-medium rounded-full"
-          [ngClass]="staff.isWorking? 'bg-green-500/20 text-green-400': 'bg-red-500/20 text-red-400'"
+          [ngClass]="staff.isWorking
+            ? 'bg-green-100 text-green-700'
+            : 'bg-red-100 text-red-700'"
         >
           {{ staff.isWorking ? 'Working' : 'Not working' }}
         </span>
 
         <button
           (click)="confirmDelete(staff)"
-          class="w-9 h-9 flex items-center justify-center rounded-lg
-          bg-red-500/10 hover:bg-red-500/20
+          class="w-12 h-12 flex items-center justify-center rounded-lg hover:bg-red-500/10
           text-red-400 transition"
           title="Delete"
         >
-          <span class="material-icons text-base">delete</span>
+          <span class="material-icons text-lg">delete</span>
         </button>
 
 
@@ -97,7 +97,7 @@
   class="fixed inset-0 z-50 flex items-center justify-center
          bg-black/50 backdrop-blur-sm"
 >
-  <div class="w-full max-w-md rounded-2xl bg-g100 p-6 shadow-xl">
+  <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
 
     <h3 class="text-lg font-semibold mb-2">
       Delete employee
@@ -112,8 +112,7 @@
     <div class="flex justify-end gap-3">
       <button
         (click)="cancelDelete()"
-        class="px-4 py-2 rounded-xl border border-g600
-               text-g600 hover:bg-g200 transition"
+        class="w-full px-4 py-3 rounded text-g600 bg-g000 hover:bg-g100 transition-colors font-medium"
       >
         Cancel
       </button>
@@ -121,10 +120,7 @@
       <button
         (click)="deleteStaff()"
         [disabled]="isDeleting"
-        class="px-4 py-2 rounded-xl
-               bg-red-500 hover:bg-red-400
-               text-white font-medium
-               transition disabled:opacity-50"
+        class="w-full px-4 py-3 rounded bg-red-500 hover:bg-red-400 text-white font-regular tracking-wide transition-colors disabled:opacity-50"
       >
         {{ isDeleting ? 'Deleting…' : 'Delete' }}
       </button>

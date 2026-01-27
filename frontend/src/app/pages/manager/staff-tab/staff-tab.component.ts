@@ -10,6 +10,10 @@ import { switchMap } from 'rxjs/operators';
   styleUrls: ['./staff-tab.component.css']
 })
 export class StaffTabComponent implements OnInit, OnDestroy{
+  // translation
+  t = {
+    title: 'MANAGER.STAFF_TITLE'
+  }
   search = '';
   staffList: StaffData[] = [];
   staffToDelete?: StaffData;

@@ -73,6 +73,7 @@
     "DISH_HEADER": "Страва",
     "ORDERED_AT_HEADER": "Замовлено",
     "STATUS_HEADER": "Статус",
-    "TIME_LEFT_HEADER": "Минуло"
+    "TIME_LEFT_HEADER": "Минуло",
+    "STAFF_TITLE": "Управління персоналом"
   }
 }

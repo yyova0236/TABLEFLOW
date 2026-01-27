@@ -29,6 +29,10 @@ import { LoginComponent } from './auth/login/login.component';
 import { ManagerComponent } from './pages/manager/manager.component';
 import { StaffTabComponent } from './pages/manager/staff-tab/staff-tab.component';
 import { ManagerMenuComponent } from './pages/manager/managerMenu/managerMenu.component';
+import { ManagerSettingsComponent } from './pages/manager/settings/settings.component';
+import { ManagerTablesComponent } from './pages/manager/tables/tables.component';
+import { ManagerStatsComponent } from './pages/manager/stats/stats.component';
+import { MenuAdminComponent } from './pages/manager/menu-admin/menu-admin.component';
 
 @NgModule({
   declarations: [
@@ -45,7 +49,11 @@ import { ManagerMenuComponent } from './pages/manager/managerMenu/managerMenu.co
     KitchenComponent,
     ManagerComponent,
     StaffTabComponent,
-    ManagerMenuComponent
+    ManagerMenuComponent,
+    ManagerSettingsComponent,
+    ManagerTablesComponent,
+    ManagerStatsComponent,
+    MenuAdminComponent
   ],
   imports: [
     BrowserModule,

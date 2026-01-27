@@ -1,22 +1,4 @@
-<div class="manager-page flex-1 flex min-h-0">
-  <aside class="sidebar bg-g400">
-    <button *ngFor="let tab of tabs"
-            (click)="selectTab(tab.key)"
-            [ngClass]="{
-              'bg-g600': activeTab === tab.key,
-            }"
-            [class.active]="activeTab === tab.key"
-    >
-      <span class="material-icons">{{tab.icon}}</span>
-      <span>{{tab.label}}</span>
-    </button>
-  </aside>
-
-  <main class="content">
-    <app-staff-tab *ngIf="activeTab === 'staff'"></app-staff-tab>
-    
-    <div *ngIf="activeTab !== 'staff'">
-      <p>In development</p>
-    </div>
-  </main>
+<div class="max-w-[1200px] mx-auto py-6 px-6 lg:px-0">
+  <h1 class="text-2xl font-semibold text-g600 mb-4">Manager</h1>
+  <p class="text-g500">Use the navbar to navigate manager pages.</p>
 </div>
