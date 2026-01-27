@@ -7,7 +7,7 @@ export interface StaffData {
   id: string;
   name: string;
   email: string;
-  role: 'waiter' | 'kitchen';
+  role: 'manager' | 'waiter' | 'kitchen';
   photo?: string;
   isWorking: boolean;
 }
@@ -23,6 +23,10 @@ export class StaffService {
   // Returns array with all staff members
   getStaff(): Observable<{ staff: StaffData[] }> {
     return this.http.get<{ staff: StaffData[] }>(`${this.baseUrl}/staff`, { withCredentials: true });
+  }
+
+  createStaff(staffData: { name: string; email: string; photo: string; role: 'manager' | 'waiter' | 'kitchen' }): Observable<{ staff: StaffData }> {
+    return this.http.post<{ staff: StaffData }>(`${this.baseUrl}/staff`, staffData, { withCredentials: true });
   }
 
   deleteStaff(staffId: string): Observable<void> {
