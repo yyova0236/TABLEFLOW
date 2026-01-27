@@ -17,19 +17,33 @@ export interface RestaurantDTO {
   city: string;
   country: string;
   phone: string;
+  fax?: string;
   email: string;
   openingHours: Record<string, OpeningHoursDTO>;
 }
+
+export type RestaurantUpdateDTO = Partial<RestaurantDTO> & {
+  openingHours?: Record<string, OpeningHoursDTO>;
+};
 
 @Injectable({
   providedIn: 'root'
 })
 export class RestaurantService {
   private baseUrl = `${environment.apiUrl}/restaurant`;
+  private managerBaseUrl = `${environment.apiUrl}/manager/restaurant-info`;
 
   constructor(private http: HttpClient) {}
 
   getRestaurantInfo(): Observable<RestaurantDTO> {
     return this.http.get<RestaurantDTO>(this.baseUrl);
+  }
+
+  getManagerRestaurantInfo(): Observable<RestaurantDTO> {
+    return this.http.get<RestaurantDTO>(this.managerBaseUrl);
+  }
+
+  updateRestaurantInfo(payload: RestaurantUpdateDTO): Observable<{message: string}> {
+    return this.http.put<{message: string}>(this.managerBaseUrl, payload);
   }
 }
