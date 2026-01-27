@@ -1,7 +1,7 @@
 <div class="max-w-[1200px] mx-auto py-6 px-6 lg:px-0">
   <!-- loading -->
   <div *ngIf="isLoading" class="flex justify-center items-center min-h-[400px]">
-    <p class="text-g500 text-xl">{{ t.loading | translate }}</p>
+    <app-loading-animation></app-loading-animation>
   </div>
 
   <!-- orders table -->

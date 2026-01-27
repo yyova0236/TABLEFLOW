@@ -27,8 +27,8 @@
     </button>
   </div>
 
-  <div *ngIf="isLoading" class="flex justify-center items-center py-10">
-    <p class="text-g500">Loading...</p>
+  <div *ngIf="isLoading" class="flex justify-center items-center min-h-[240px]">
+    <app-loading-animation></app-loading-animation>
   </div>
 
   <div class="staff-list space-y-3" *ngIf="!isLoading">

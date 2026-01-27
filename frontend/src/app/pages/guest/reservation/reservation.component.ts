@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
+import { LoadingAnimationComponent } from '@/app/shared/components/loading-animation/loading-animation.component';
 import { ReservationService, AvailabilityWindow, Table } from '../../../services/reservation.service';
 import { ToastService } from '../../../shared/services/toast.service';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,7 +13,7 @@ import { HttpErrorResponse } from '@angular/common/http';
   standalone: true,
   templateUrl: './reservation.component.html',
   styleUrl: './reservation.component.css',
-  imports: [CommonModule, FormsModule, TranslateModule]
+  imports: [CommonModule, FormsModule, TranslateModule, LoadingAnimationComponent]
 })
 export class ReservationComponent implements OnInit {
   name: string = '';

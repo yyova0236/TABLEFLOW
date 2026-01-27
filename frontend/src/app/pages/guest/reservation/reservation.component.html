@@ -85,9 +85,8 @@
           </div>
 
           <!-- Loading state -->
-          <div *ngIf="loading" class="flex flex-col items-center justify-center h-full">
-            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-g600"></div>
-            <p class="text-g400 text-center mt-4 text-sm">Loading...</p>
+          <div *ngIf="loading" class="flex items-center justify-center h-full">
+            <app-loading-animation></app-loading-animation>
           </div>
 
           <!-- Error state -->

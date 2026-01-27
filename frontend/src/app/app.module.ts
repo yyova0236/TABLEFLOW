@@ -23,6 +23,7 @@ import { ReviewComponent } from './pages/guest/review/review.component';
 import { SuccessComponent } from './pages/guest/success/success.component';
 import { CancelReservationComponent } from './pages/guest/cancel-reservation/cancel-reservation.component';
 import { ToastComponent } from './shared/components/toast/toast.component';
+import { LoadingAnimationComponent } from './shared/components/loading-animation/loading-animation.component';
 import { ContactsComponent } from './pages/guest/contacts/contacts.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
 import { LoginComponent } from './auth/login/login.component';
@@ -65,6 +66,7 @@ import { MenuAdminComponent } from './pages/manager/menu-admin/menu-admin.compon
     MatInputModule,
     MatRippleModule,
     ToastComponent,
+    LoadingAnimationComponent,
     TranslateModule.forRoot({
       defaultLanguage: 'en',
       loader: {
