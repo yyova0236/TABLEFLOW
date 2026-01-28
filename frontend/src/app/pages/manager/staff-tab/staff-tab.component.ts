@@ -29,7 +29,6 @@ export class StaffTabComponent implements OnInit, OnDestroy{
   // photo upload
   photoPreview: string | null = null;
   photoError: string = '';
-  isDragOver: boolean = false;
   private maxFileSize = 5 * 1024 * 1024;
   private minImageWidth = 200; // px
   private minImageHeight = 200; // px
@@ -137,16 +136,6 @@ export class StaffTabComponent implements OnInit, OnDestroy{
               this.newStaff.role);
   }
 
-  onDragOver(event: DragEvent): void {
-    event.preventDefault();
-    event.stopPropagation();
-    this.isDragOver = true;
-  }
-
-  onDragLeave(): void {
-    this.isDragOver = false;
-  }
-
   private validateImage(file: File): Promise<boolean> {
     return new Promise((resolve) => {
       // validate file type
@@ -195,28 +184,6 @@ export class StaffTabComponent implements OnInit, OnDestroy{
     });
   }
 
-  onDrop(event: DragEvent): void {
-  event.preventDefault();
-  event.stopPropagation();
-  this.isDragOver = false;
-
-  const files = event.dataTransfer?.files;
-  if (files && files.length > 0) {
-    const file = files[0];
-    this.validateImage(file).then((isValid) => {
-      if (isValid) {
-        this.newStaff.photoFile = file;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          this.photoPreview = e.target?.result as string;
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-  }
-}
-
-
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
@@ -257,8 +224,11 @@ export class StaffTabComponent implements OnInit, OnDestroy{
         this.isCreating = false;
         this.toast.show('Employee created', 'success');
       },
-      error: () => {
-        this.toast.show('Failed to create employee', 'error');
+      error: (err) => {
+        const message = err.status === 409 
+          ? 'User with this email already exists' 
+          : 'Failed to create employee';
+        this.toast.show(message, 'error');
         this.isCreating = false;
       }
     });
