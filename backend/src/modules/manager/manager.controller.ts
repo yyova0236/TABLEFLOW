@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { ManagerService } from "./manager.service";
 import { getServerAddress } from "@/utils";
-import { UserAlreadyExistsError } from "@/utils/errors";
+import { InvalideIdError, UserAlreadyExistsError } from "@/utils/errors";
 
 export class ManagerController {
     private service = new ManagerService();
@@ -57,6 +57,61 @@ export class ManagerController {
             console.log(err);
             const message = err instanceof Error ? err.message : 'Unknown error';
             if (err instanceof UserAlreadyExistsError) return res.status(409).json({message});
+            return res.status(500).json({message});
+        }
+    }
+
+    async getTables(req: Request, res: Response) {
+        try {
+            const tables = await this.service.getTables();
+            return res.status(200).json({tables});
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            return res.status(500).json({message});
+        }
+    }
+
+    async createTable(req: Request, res: Response) {
+        try {
+            const {name, seats, label} = req.body;
+            if (!name || !seats) 
+                return res.status(400).json({ message: "Necessary data were not provided" });
+            const table = await this.service.createTable({name, seats, label});
+            return res.status(200).json({ table, message: "The new table has been created successfully!" });
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            return res.status(500).json({message});
+        }
+    }
+
+    async deleteTable(req: Request, res: Response) {
+        try {
+            const { tableId } = req.params;
+            if (!tableId) return res.status(400).json({message: "Table id is needed to delete the table"});
+            await this.service.deleteTable(tableId);
+            return res.status(200).json({ message: "The table has been deleted successfully!" });
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            if (err instanceof InvalideIdError) return res.status(400).json({message});
+            return res.status(500).json({message});
+        }
+    }
+
+    async updateTable(req: Request, res: Response) {
+        try {
+            const { tableId } = req.params;
+            const {name, seats, label} = req.body;
+
+            if (!tableId) return res.status(400).json({message: "Table id is needed to delete the table"});
+            const table = await this.service.updateTable({id: tableId, name, seats, label});
+            return res.status(200).json({ table, message: "The table has been updated successfully!" });
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            if (err instanceof InvalideIdError) return res.status(400).json({message});
             return res.status(500).json({message});
         }
     }
