@@ -30,7 +30,7 @@ export const getDatabase = (): string => {
 export const getServerAddress = (): string => {
   if (!process.env.SERVER) {
     console.error("ENV error: Missing SERVER ADDRESS. The application may not function correctly.");
-    return "http://localhost:5001";
+    return "http://localhost:3000";
   }
   return process.env.SERVER;
 }
