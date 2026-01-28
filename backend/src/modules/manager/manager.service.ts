@@ -39,7 +39,7 @@ export class ManagerService {
                 userRole: data.role
             });
             await this.mailer.sendUserCreationUserEmail({
-                userName: data.email,
+                userName: data.name,
                 userEmail: data.email,
                 userRole: data.role,
                 userPassword: password,

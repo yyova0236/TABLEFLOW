@@ -72,12 +72,18 @@
       letter-spacing:0.5px;
       font-weight:600;
     }
-    .card p.info {
+
+    .card .info {
       font-size:14px;
       margin:6px 0 12px 0;
       color:#362F2F;
       font-weight:500;
     }
+    
+    .card .info.last {
+      margin-bottom:0;
+    }
+
     .cta {
       padding:0 32px 40px;
       text-align:center;
@@ -91,7 +97,7 @@
     .cta a.button {
       display:inline-block;
       padding:12px 28px;
-      background:#08A400; 
+      background:#362F2F; 
       border-radius:6px;
       font-weight:600;
       font-size:14px;
@@ -100,8 +106,8 @@
       color:#ffffff;
     }
     .cta a.button:hover {
-      background:#068A00;
-      box-shadow:0 2px 8px rgba(8,164,0,0.2);
+      background:#362F2F;
+      box-shadow:0 2px 8px rgba(54,47,47,0.2);
     }
     .footer {
       padding:20px 32px;
@@ -145,13 +151,13 @@
             <div class="card">
 
               <p class="label">User name</p>
-              <p class="info">{{userName}}</p>
+              <div class="info">{{userName}}</div>
 
               <p class="label">Email</p>
-              <p class="info">{{userEmail}}</p>
+              <div class="info">{{userEmail}}</div>
 
               <p class="label">Role</p>
-              <p class="info">{{userRole}}</p>
+              <div class="info last" style="text-transform: uppercase;">{{userRole}}</div>
 
             </div>
           </td>
@@ -173,8 +179,7 @@
         <!-- Footer -->
         <tr>
           <td class="footer">
-            © Tableflow 2026<br>
-            Restaurant management made simple
+            © Tableflow 2026
           </td>
         </tr>
 

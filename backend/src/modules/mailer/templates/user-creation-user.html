@@ -77,16 +77,15 @@
       margin-bottom: 6px;
     }
 
-    .value {
-      font-size: 14px;
-      font-weight: 600;
-      background: #ffffff;
-      border: 1px solid #E4E2E2;
-      border-radius: 6px;
-      padding: 10px 12px;
-      display: inline-block;
-      margin-bottom: 12px;
-      color: #362F2F;
+    .card .info {
+      font-size:14px;
+      margin:6px 0 12px 0;
+      color:#362F2F;
+      font-weight:500;
+    }
+
+    .card .info.last {
+      margin-bottom:0;
     }
 
     .password-block {
@@ -95,7 +94,6 @@
       border-radius: 8px;
       padding: 16px;
       text-align: center;
-      margin-top: 16px;
     }
 
     .password-block .label {
@@ -127,7 +125,7 @@
     .cta a {
       display: inline-block;
       padding: 12px 28px;
-      background: #DD0000;
+      background: #362F2F;
       border-radius: 6px;
       font-weight: 600;
       font-size: 14px;
@@ -136,8 +134,8 @@
     }
 
     .cta a:hover {
-      background: #BB0000;
-      box-shadow: 0 2px 8px rgba(221,0,0,0.2);
+      background: #362F2F;
+      box-shadow: 0 2px 8px rgba(54,47,47,0.2);
     }
 
     .footer {
@@ -180,20 +178,20 @@
         <tr>
           <td class="details">
             <div class="card">
-              <p class="label">Role</p>
-              <div class="value">{{userRole}}</div>
-
-              <p class="label">Login email</p>
-              <div class="value">{{userEmail}}</div>
-
               <div class="password-block">
                 <p class="label">Temporary password</p>
                 <div class="password">{{userPassword}}</div>
               </div>
-
-              <p style="margin-top:16px; font-size:14px; color:#362F2F;">
+              <p style="margin-top:8px; font-size:14px; color:#5e5a5a;">
                 For security reasons, please change your password after your first login.
               </p>
+
+              <p class="label">Role</p>
+              <div class="info" style="text-transform: uppercase;">{{userRole}}</div>
+
+              <p class="label">Login email</p>
+              <div class="info last">{{userEmail}}</div>
+
             </div>
           </td>
         </tr>

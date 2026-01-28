@@ -73,7 +73,7 @@ export class OrdersManagerComponent {
           this.isLoading = false;
         }
       });
-    }, 3000);
+    }, 15000);
   }
 
   // format timestamp to HH:MM
