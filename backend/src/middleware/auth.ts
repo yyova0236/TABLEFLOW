@@ -4,6 +4,7 @@ import {verifyAccessToken} from "@/utils/jwt";
 export const auth = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { accessToken } = req.cookies;
+    console.log(accessToken);
     const payload = verifyAccessToken(accessToken);
     req.user = {id: payload.id};
     return next();

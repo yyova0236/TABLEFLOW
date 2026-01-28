@@ -27,6 +27,14 @@ export const getDatabase = (): string => {
   return process.env.DATABASE;
 }
 
+export const getServerAddress = (): string => {
+  if (!process.env.SERVER) {
+    console.error("ENV error: Missing SERVER ADDRESS. The application may not function correctly.");
+    return "http://localhost:5001";
+  }
+  return process.env.SERVER;
+}
+
 export const getClientAddress = (): string => {
   if (!process.env.CLIENT) {
     console.error("ENV error: Missing CLIENT ADDRESS. The application may not function correctly.");

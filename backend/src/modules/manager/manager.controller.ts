@@ -1,9 +1,11 @@
 import { Request, Response } from "express";
 import { ManagerService } from "./manager.service";
+import { getServerAddress } from "@/utils";
 import { UserAlreadyExistsError } from "@/utils/errors";
 
 export class ManagerController {
     private service = new ManagerService();
+    private address = getServerAddress();
 
     async getStaff(req: Request, res: Response) {
         try {
@@ -15,7 +17,7 @@ export class ManagerController {
                     name: sd.name,
                     email: sd.email,
                     role: sd.role,
-                    photo: sd.photo,
+                    photoUrl: sd.photoUrl? `${this.address}/uploads/avatars/${sd.photoUrl}`: sd.photoUrl,
                     isWorking: sd.isWorking, 
                 }
             })})
@@ -49,8 +51,8 @@ export class ManagerController {
             if (!id) return res.status(401).json({message: "Authorisation failed"});
             if (!name || !email || !role) return res.status(400).json({message: "User data is incomplete."});
 
-            const user = await this.service.createStaff(id, {name, email, role, ...(photoUrl ? { photoUrl } : {})});
-            return res.status(200).json({user});
+            const staff = await this.service.createStaff(id, {name, email, role, ...(photoUrl ? { photoUrl } : {})});
+            return res.status(200).json({staff});
         } catch (err) {
             console.log(err);
             const message = err instanceof Error ? err.message : 'Unknown error';

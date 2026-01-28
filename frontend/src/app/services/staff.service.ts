@@ -8,7 +8,7 @@ export interface StaffData {
   name: string;
   email: string;
   role: 'manager' | 'waiter' | 'kitchen';
-  photo?: string;
+  photoUrl?: string;
   isWorking: boolean;
 }
 
@@ -25,9 +25,15 @@ export class StaffService {
     return this.http.get<{ staff: StaffData[] }>(`${this.baseUrl}/staff`, { withCredentials: true });
   }
 
-  createStaff(staffData: { name: string; email: string; photo: string; role: 'manager' | 'waiter' | 'kitchen' }): Observable<{ staff: StaffData }> {
-    return this.http.post<{ staff: StaffData }>(`${this.baseUrl}/staff`, staffData, { withCredentials: true });
-  }
+  createStaff(staffData: { name: string; email: string; photoFile?: File; role: 'manager' | 'waiter' | 'kitchen' }): Observable<{ staff: StaffData }> {
+  const formData = new FormData();
+  formData.append('name', staffData.name);
+  formData.append('email', staffData.email);
+  formData.append('role', staffData.role);
+  if (staffData.photoFile) {formData.append('avatar', staffData.photoFile);}
+
+  return this.http.post<{ staff: StaffData }>(`${this.baseUrl}/staff`, formData, { withCredentials: true });
+}
 
   deleteStaff(staffId: string): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/staff/${staffId}`, { withCredentials: true });

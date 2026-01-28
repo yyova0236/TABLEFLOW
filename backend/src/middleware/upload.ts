@@ -3,7 +3,7 @@ import path from "path";
 import { InvalideIdError } from "@/utils/errors";
 
 const storage = multer.diskStorage({
-  destination: "uploads/avatars",
+  destination: path.join(__dirname, '..', 'public', 'uploads', 'avatars'),
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname);
     cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
@@ -22,6 +22,6 @@ export const uploadAvatar = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 4 * 1024 * 1024, // 4MB
+    fileSize: 5 * 1024 * 1024, // 5MB
   },
 });

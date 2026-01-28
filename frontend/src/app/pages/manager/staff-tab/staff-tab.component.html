@@ -40,9 +40,10 @@
       <div class="flex items-center gap-4 min-w-0">
 
         <img
-          [src]="staff.photo || 'https://api.dicebear.com/7.x/initials/svg?seed=' + staff.name"
+          [src]="staff.photoUrl || 'https://api.dicebear.com/7.x/initials/svg?seed=' + staff.name"
           alt="avatar"
           class="w-20 h-20 rounded-full object-cover bg-g500 flex-shrink-0"
+          (error)="setInitials($event, staff.name)"
         />
 
         <div class="min-w-0">
