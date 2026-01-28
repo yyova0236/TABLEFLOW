@@ -1,5 +1,7 @@
 import { StaffRole } from "@/db/enums";
 
+// ========================== STAFF ==========================
+
 export interface CreateUserRequest {
     name: string;
     email: string;
@@ -14,4 +16,19 @@ export interface CreateUserData extends CreateUserRequest {
 export interface CreateUserResponse extends CreateUserRequest {
     id: string;
     isWorking: false;
+}
+
+// ========================== TABLES =========================
+
+export interface CreateTableRequest {
+    name: string;
+    seats: number;
+    label?: string;
+}
+
+export interface UpdateTableRequest {
+    id: string;
+    name?: string;
+    seats?: number;
+    label?: string;
 }

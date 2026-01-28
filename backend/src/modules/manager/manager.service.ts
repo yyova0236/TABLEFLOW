@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import { ManagerRepo } from "./manager.repo";
 import { generateRandomeCode } from "@/utils/generator";
-import { CreateUserRequest, CreateUserResponse } from "./manager.types";
+import { CreateTableRequest, CreateUserRequest, CreateUserResponse, UpdateTableRequest } from "./manager.types";
 import { UserAlreadyExistsError } from "@/utils/errors";
 import {MailerController} from "@/modules/mailer";
 
@@ -50,5 +50,22 @@ export class ManagerService {
 
         // return user
         return {...data, id, isWorking: false};
+    }
+
+    async getTables() {
+        return await this.repo.getAllTables();
+    }
+
+    async createTable(data: CreateTableRequest) {
+        const id = await this.repo.createTable(data);
+        return {...data, id};
+    }
+
+    async updateTable(data: UpdateTableRequest) {
+        return await this.repo.updateTable(data);
+    }
+
+    async deleteTable(id: string) {
+        return await this.repo.deleteOneTable(id);
     }
 }
