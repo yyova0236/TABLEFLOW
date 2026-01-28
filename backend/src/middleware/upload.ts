@@ -12,9 +12,18 @@ const storage = multer.diskStorage({
 
 const fileFilter: multer.Options["fileFilter"] = (_req, file, cb) => {
   if (!file.mimetype.startsWith("image/")) {
-    cb(new Error("Only images are allowed"));
+    cb(new Error("Only image files are allowed (JPG, PNG, WebP, etc.)"));
     return;
   }
+  
+  // check file extension to prevent spoofing
+  const allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+  const ext = file.originalname.toLowerCase().substring(file.originalname.lastIndexOf('.'));
+  if (!allowedExtensions.includes(ext)) {
+    cb(new Error("File extension not allowed. Use: JPG, PNG, WebP, GIF"));
+    return;
+  }
+  
   cb(null, true);
 };
 
