@@ -17,6 +17,7 @@ export class ManagerTablesComponent implements OnInit {
   loading = true;
   showAddModal = false;
   deleteMode = false;
+  showDeleteConfirm = false;
   selectedTableIds = new Set<string>();
 
   newTable: CreateTableDTO = {
@@ -42,19 +43,8 @@ export class ManagerTablesComponent implements OnInit {
         this.loading = false;
       },
       error: (err) => {
-        // DATA FOR TESTING
-        this.tables = [
-          { id: 'table_1', name: '1', seats: 2, label: 'by the window', isEditing: false },
-          { id: 'table_2', name: '2', seats: 4, label: 'near entrance', isEditing: false },
-          { id: 'table_3', name: '3', seats: 4, label: '', isEditing: false },
-          { id: 'table_4', name: '4', seats: 6, label: 'VIP section', isEditing: false },
-          { id: 'table_5', name: '5', seats: 8, label: 'center hall', isEditing: false },
-          { id: 'table_6', name: '6', seats: 2, label: 'bar area', isEditing: false },
-          { id: 'table_7', name: '7', seats: 4, label: '', isEditing: false },
-          { id: 'table_8', name: '8', seats: 6, label: 'outdoor terrace', isEditing: false },
-        ];
+        this.toast.show('Failed to load tables', 'error');
         this.loading = false;
-        this.toast.show('Using test data (backend not available)', 'error');
       }
     });
   }
@@ -74,17 +64,83 @@ export class ManagerTablesComponent implements OnInit {
       return;
     }
 
-    this.tableService.createTable(this.newTable).subscribe({
-      next: (res) => {
-        this.toast.show(res.message || 'Table created', 'success');
-        this.tables.push({ ...res.table, isEditing: false });
-        this.closeAddModal();
-      },
-      error: (err) => {
-        const msg = err?.error?.message || 'Failed to create table';
-        this.toast.show(msg, 'error');
-      }
+    // parse table names for range (1-5 creates 1 2 3 4 5)
+    const tableNames = this.parseTableNames(this.newTable.name);
+    
+    if (tableNames.length === 0) {
+      this.toast.show('Invalid table name format', 'error');
+      return;
+    }
+
+    // check for duplicates
+    const existingNames = new Set(this.tables.map(t => t.name));
+    const duplicates = tableNames.filter(name => existingNames.has(name));
+    
+    if (duplicates.length > 0) {
+      this.toast.show(`Table${duplicates.length > 1 ? 's' : ''} ${duplicates.join(', ')} already exist${duplicates.length > 1 ? '' : 's'}`, 'error');
+      return;
+    }
+
+    let createdCount = 0;
+    const totalCount = tableNames.length;
+
+    tableNames.forEach((name, index) => {
+      const table: CreateTableDTO = {
+        name,
+        seats: this.newTable.seats,
+        label: this.newTable.label
+      };
+
+      this.tableService.createTable(table).subscribe({
+        next: (res) => {
+          createdCount++;
+          this.tables.push({ ...res.table, isEditing: false });
+          
+          if (createdCount === totalCount) {
+            const message = totalCount === 1 
+              ? 'Table created' 
+              : `${totalCount} tables created`;
+            this.toast.show(message, 'success');
+            this.closeAddModal();
+          }
+        },
+        error: (err) => {
+          this.toast.show(`Failed to create table ${name}`, 'error');
+        }
+      });
     });
+  }
+
+  private parseTableNames(input: string): string[] {
+    const input_trimmed = input.trim();
+    
+    // check if range
+    const rangeMatch = input_trimmed.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (rangeMatch) {
+      const start = parseInt(rangeMatch[1], 10);
+      const end = parseInt(rangeMatch[2], 10);
+      
+      if (start > end) {
+        return [];
+      }
+      
+      const names: string[] = [];
+      for (let i = start; i <= end; i++) {
+        names.push(i.toString());
+      }
+      return names;
+    }
+
+    // check if comma 
+    if (input_trimmed.includes(',')) {
+      return input_trimmed.split(',').map(name => name.trim()).filter(name => name.length > 0);
+    }
+
+    if (input_trimmed.length > 0) {
+      return [input_trimmed];
+    }
+
+    return [];
   }
 
   startEdit(table: TableWithEdit): void {
@@ -147,15 +203,17 @@ export class ManagerTablesComponent implements OnInit {
       return;
     }
 
-    const count = this.selectedTableIds.size;
-    const tableNames = this.tables
-      .filter(t => this.selectedTableIds.has(t.id))
-      .map(t => t.name)
-      .join(', ');
-    
-    if (!confirm(`Delete tables: ${tableNames}?`)) return;
+    this.showDeleteConfirm = true;
+  }
 
+  cancelDeleteConfirmOld(): void {
+    this.showDeleteConfirm = false;
+  }
+
+  confirmDeleteTables(): void {
+    const count = this.selectedTableIds.size;
     let deleted = 0;
+
     this.selectedTableIds.forEach(tableId => {
       this.tableService.deleteTable(tableId).subscribe({
         next: () => {
@@ -165,6 +223,7 @@ export class ManagerTablesComponent implements OnInit {
             this.toast.show(`Deleted ${count} table(s)`, 'success');
             this.selectedTableIds.clear();
             this.deleteMode = false;
+            this.showDeleteConfirm = false;
           }
         },
         error: (err) => {
@@ -173,4 +232,11 @@ export class ManagerTablesComponent implements OnInit {
       });
     });
   }
-}
+
+  getSelectedTables(): TableWithEdit[] {
+    return this.tables.filter(t => this.selectedTableIds.has(t.id));
+  }
+
+  cancelDeleteConfirm(): void {
+    this.showDeleteConfirm = false;
+  }}
