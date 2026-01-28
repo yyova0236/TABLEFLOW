@@ -45,14 +45,25 @@ export class ManagerController {
     async createStaff(req: Request, res: Response) {
         try {
             const {name, email, role} = req.body;
-            const photoUrl = req.file?.filename ?? undefined;
+            const photoUrl = (req as any).file?.filename ?? undefined;
             const id = req.user?.id;
 
             if (!id) return res.status(401).json({message: "Authorisation failed"});
             if (!name || !email || !role) return res.status(400).json({message: "User data is incomplete."});
 
             const staff = await this.service.createStaff(id, {name, email, role, ...(photoUrl ? { photoUrl } : {})});
-            return res.status(200).json({staff});
+            
+            // map response with full photoUrl
+            return res.status(200).json({
+                staff: {
+                    id: staff.id,
+                    name: staff.name,
+                    email: staff.email,
+                    role: staff.role,
+                    photoUrl: staff.photoUrl ? `${this.address}/uploads/avatars/${staff.photoUrl}` : staff.photoUrl,
+                    isWorking: staff.isWorking
+                }
+            });
         } catch (err) {
             console.log(err);
             const message = err instanceof Error ? err.message : 'Unknown error';

@@ -31,6 +31,9 @@ export class StaffTabComponent implements OnInit, OnDestroy{
   photoError: string = '';
   isDragOver: boolean = false;
   private maxFileSize = 5 * 1024 * 1024;
+  private minImageWidth = 200; // px
+  private minImageHeight = 200; // px
+  private allowedFileTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
   newStaff: {
   name: string;
@@ -117,6 +120,7 @@ export class StaffTabComponent implements OnInit, OnDestroy{
         this.staffList = this.staffList.filter(
           s => s.id !== this.staffToDelete!.id
         );
+        this.toast.show('Employee deleted successfully', 'success');
         this.cancelDelete();
         this.isDeleting = false;
       },
@@ -143,6 +147,54 @@ export class StaffTabComponent implements OnInit, OnDestroy{
     this.isDragOver = false;
   }
 
+  private validateImage(file: File): Promise<boolean> {
+    return new Promise((resolve) => {
+      // validate file type
+      if (!this.allowedFileTypes.includes(file.type)) {
+        this.photoError = 'Only image files allowed: JPG, PNG, WebP, GIF';
+        this.toast.show(this.photoError, 'error');
+        resolve(false);
+        return;
+      }
+
+      // validate file size
+      if (file.size > this.maxFileSize) {
+        this.photoError = `File size must be less than 5MB (yours: ${(file.size / 1024 / 1024).toFixed(2)}MB)`;
+        this.toast.show(this.photoError, 'error');
+        resolve(false);
+        return;
+      }
+
+      // validate image dimensions
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          if (img.width < this.minImageWidth || img.height < this.minImageHeight) {
+            this.photoError = `Image must be at least ${this.minImageWidth}×${this.minImageHeight}px (yours: ${img.width}×${img.height}px)`;
+            this.toast.show(this.photoError, 'error');
+            resolve(false);
+            return;
+          }
+          this.photoError = '';
+          resolve(true);
+        };
+        img.onerror = () => {
+          this.photoError = 'Failed to load image';
+          this.toast.show(this.photoError, 'error');
+          resolve(false);
+        };
+        img.src = e.target?.result as string;
+      };
+      reader.onerror = () => {
+        this.photoError = 'Failed to read file';
+        this.toast.show(this.photoError, 'error');
+        resolve(false);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   onDrop(event: DragEvent): void {
   event.preventDefault();
   event.stopPropagation();
@@ -151,30 +203,16 @@ export class StaffTabComponent implements OnInit, OnDestroy{
   const files = event.dataTransfer?.files;
   if (files && files.length > 0) {
     const file = files[0];
-
-    if (!file.type.startsWith('image/')) {
-      this.photoError = 'Please select an image file';
-      this.toast.show(this.photoError, 'error');
-      return;
-    }
-
-    if (file.size > this.maxFileSize) {
-      this.photoError = 'File size must be less than 5MB';
-      this.toast.show(this.photoError, 'error');
-      return;
-    }
-
-    this.newStaff.photoFile = file;
-
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      this.photoPreview = e.target?.result as string;
-    };
-    reader.onerror = () => {
-      this.photoError = 'Failed to read file';
-      this.toast.show(this.photoError, 'error');
-    };
-    reader.readAsDataURL(file);
+    this.validateImage(file).then((isValid) => {
+      if (isValid) {
+        this.newStaff.photoFile = file;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          this.photoPreview = e.target?.result as string;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
   }
 }
 
@@ -182,80 +220,17 @@ export class StaffTabComponent implements OnInit, OnDestroy{
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
-      this.newStaff.photoFile = input.files[0]; 
-      const reader = new FileReader();
-      reader.onload = e => this.photoPreview = e.target?.result as string;
-      reader.readAsDataURL(this.newStaff.photoFile);
+      const file = input.files[0];
+      this.validateImage(file).then((isValid) => {
+        if (isValid) {
+          this.newStaff.photoFile = file;
+          const reader = new FileReader();
+          reader.onload = e => this.photoPreview = e.target?.result as string;
+          reader.readAsDataURL(file);
+        }
+      });
     }
   }
-
-
-  // private processFile(file: File): void {
-  //   this.photoError = '';
-
-  //   // validate file type
-  //   if (!file.type.startsWith('image/')) {
-  //     this.photoError = 'Please select an image file';
-  //     this.toast.show(this.photoError, 'error');
-  //     return;
-  //   }
-
-  //   // validate file size 
-  //   if (file.size > this.maxFileSize) {
-  //     this.photoError = 'File size must be less than 5MB';
-  //     this.toast.show(this.photoError, 'error');
-  //     return;
-  //   }
-
-  //   // read and validate image
-  //   const reader = new FileReader();
-  //   reader.onload = (e) => {
-  //     const img = new Image();
-  //     img.onload = () => {
-  //       // check aspect ratio (3:4)
-  //       const ratio = img.width / img.height;
-  //       const targetRatio = 3 / 4;
-  //       const tolerance = 0.1;
-
-  //       if (Math.abs(ratio - targetRatio) > tolerance) {
-  //         this.photoError = `Image ratio should be 3:4. Current ratio: ${ratio.toFixed(2)}`;
-  //         this.toast.show(this.photoError, 'error');
-  //         this.photoPreview = null;
-  //         return;
-  //       }
-
-  //       this.compressImage(img, (compressedBase64) => {
-  //         this.photoPreview = compressedBase64;
-  //         this.newStaff.photo = compressedBase64;
-  //       });
-  //     };
-  //     img.onerror = () => {
-  //       this.photoError = 'Failed to load image';
-  //       this.toast.show(this.photoError, 'error');
-  //     };
-  //     img.src = e.target?.result as string;
-  //   };
-  //   reader.onerror = () => {
-  //     this.photoError = 'Failed to read file';
-  //     this.toast.show(this.photoError, 'error');
-  //   };
-  //   reader.readAsDataURL(file);
-  // }
-
-  // private compressImage(img: HTMLImageElement, callback: (base64: string) => void): void {
-  //   const canvas = document.createElement('canvas');
-  //   const ctx = canvas.getContext('2d');
-    
-  //   // set canvas dimensions
-  //   canvas.width = 400;
-  //   canvas.height = Math.round(400*4/3);
-    
-  //   if (ctx) {
-  //     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  //     const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
-  //     callback(compressedBase64);
-  //   }
-  // }
 
   cancelAddStaff() {
     this.showAddStaff = false;
