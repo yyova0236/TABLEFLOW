@@ -107,7 +107,9 @@
             <div class="hidden sm:flex flex-col items-start">
               <span class="text-sm font-medium leading-tight">{{ getUserName() }}</span>
               <div class="flex items-center gap-1">
-                <span class="material-icons-outlined text-sm">{{ getRoleIcon() }}</span>
+                <span *ngIf="getUserRole() === 'MANAGER'" class="material-symbols-rounded text-base text-g500">monitor</span>
+                <span *ngIf="getUserRole() === 'WAITER'" class="material-symbols-rounded text-base text-g500">room_service</span>
+                <span *ngIf="getUserRole() === 'KITCHEN'" class="material-symbols-rounded text-base text-g500">skillet</span>
                 <span class="text-xs font-regular text-g500 uppercase tracking-wide">{{ getUserRole() }}</span>
               </div>
             </div>

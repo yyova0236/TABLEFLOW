@@ -54,6 +54,7 @@
             {{ staff.email }}
           </p>
           <p class="text-xs text-g600 uppercase tracking-wide flex items-center gap-1">
+            <span *ngIf="staff.role === 'manager'" class="material-symbols-rounded text-base text-g500">monitor</span>
             <span *ngIf="staff.role === 'waiter'" class="material-symbols-rounded text-base text-g500">room_service</span>
             <span *ngIf="staff.role === 'kitchen'" class="material-symbols-rounded text-base text-g500">skillet</span>
             {{ staff.role }}
