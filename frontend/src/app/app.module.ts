@@ -30,11 +30,15 @@ import { KitchenComponent } from './pages/kitchen/kitchen.component';
 import { LoginComponent } from './auth/login/login.component';
 import { ManagerComponent } from './pages/manager/manager.component';
 import { StaffTabComponent } from './pages/manager/staff-tab/staff-tab.component';
+// <<<<<<< Updated upstream
 import { OrdersManagerComponent } from './pages/manager/ordersManager/ordersManager.component';
 import { ManagerSettingsComponent } from './pages/manager/settings/settings.component';
 import { ManagerTablesComponent } from './pages/manager/tables/tables.component';
 import { ManagerStatsComponent } from './pages/manager/stats/stats.component';
 import { ManagerMenuComponent } from './pages/manager/manager-menu/manager-menu.component';
+// =======
+import { WaiterComponent } from './pages/waiter/waiter.component';
+// >>>>>>> Stashed changes
 
 @NgModule({
   declarations: [
@@ -51,11 +55,15 @@ import { ManagerMenuComponent } from './pages/manager/manager-menu/manager-menu.
     KitchenComponent,
     ManagerComponent,
     StaffTabComponent,
+// <<<<<<< Updated upstream
     OrdersManagerComponent,
     ManagerSettingsComponent,
     ManagerTablesComponent,
     ManagerStatsComponent,
-    ManagerMenuComponent
+    ManagerMenuComponent,
+// =======
+    WaiterComponent,
+// >>>>>>> Stashed changes
   ],
   imports: [
     BrowserModule,

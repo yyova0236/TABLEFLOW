@@ -1,0 +1,48 @@
+<div class="container mx-auto p-4 md:p-8">
+  <div class="bg-white p-6 rounded-lg shadow-md max-w-md mx-auto">
+    <!-- Header -->
+    <h1 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+      Waiter Dashboard
+    </h1>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="isLoading" class="text-center">
+      <p>Loading profile...</p>
+    </div>
+
+    <!-- Profile Information -->
+    <div *ngIf="!isLoading && waiterProfile" class="text-center">
+      <h2 class="text-xl font-semibold text-gray-700">
+        Welcome, {{ waiterProfile.user.name }}
+      </h2>
+      <p class="text-gray-500 mb-4">{{ waiterProfile.user.email }}</p>
+
+      <!-- Status Badge -->
+      <div class="my-4">
+        <span [ngClass]="{
+            'bg-green-100 text-green-800': waiterProfile.isWorking,
+            'bg-red-100 text-red-800': !waiterProfile.isWorking,
+          }" class="px-3 py-1 text-sm font-semibold rounded-full">
+          {{ waiterProfile.isWorking ? "Currently Working" : "Not Working" }}
+        </span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex justify-center space-x-4 mt-6">
+        <button (click)="onStartWork()" [disabled]="waiterProfile.isWorking"
+          class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded disabled:bg-gray-400">
+          Start Work
+        </button>
+        <button (click)="onFinishWork()" [disabled]="!waiterProfile.isWorking"
+          class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded disabled:bg-gray-400">
+          Finish Work
+        </button>
+      </div>
+    </div>
+
+    <!-- Feedback Message -->
+    <div *ngIf="feedbackMessage" class="mt-6 p-3 text-center bg-gray-100 text-gray-700 rounded-md">
+      {{ feedbackMessage }}
+    </div>
+  </div>
+</div>

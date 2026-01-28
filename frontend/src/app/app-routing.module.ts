@@ -13,25 +13,30 @@ import { ReviewComponent } from './pages/guest/review/review.component';
 import { SuccessComponent } from './pages/guest/success/success.component';
 
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
+// <<<<<<< Updated upstream
 import { OrdersManagerComponent } from './pages/manager/ordersManager/ordersManager.component';
 import { StaffTabComponent } from './pages/manager/staff-tab/staff-tab.component';
 import { ManagerSettingsComponent } from './pages/manager/settings/settings.component';
 import { ManagerTablesComponent } from './pages/manager/tables/tables.component';
 import { ManagerStatsComponent } from './pages/manager/stats/stats.component';
 import { ManagerMenuComponent } from './pages/manager/manager-menu/manager-menu.component';
+// =======
+import { ManagerComponent } from "./pages/manager/manager.component";
+import { WaiterComponent } from './pages/waiter/waiter.component';
+// >>>>>>> Stashed changes
 
 const routes: Routes = [
   { path: '', redirectTo: '/guest/home', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
-  
+
   // guest routes
-  { 
+  {
     path: 'guest',
     children: [
       { path: 'home', component: HomeComponent },
       { path: 'menu', component: MenuComponent },
-      { 
-        path: 'reservation', 
+      {
+        path: 'reservation',
         children: [
           { path: '', component: ReservationComponent },
           { path: 'review', component: ReviewComponent },
@@ -52,18 +57,17 @@ const routes: Routes = [
   { path: 'contacts', redirectTo: '/guest/contacts', pathMatch: 'full' },
   { path: 'cancel-reservation', redirectTo: '/guest/cancel-reservation', pathMatch: 'full' },
 
-  // waiter routes
-  { 
-    path: 'waiter',
-    canActivate: [RoleGuard],
-    data: { role: 'waiter' },
-    children: [
-      { path: 'dashboard', component: HomeComponent }
-    ]
-  },
-
+    // waiter routes
+    {
+      path: 'waiter',
+      canActivate: [RoleGuard],
+      data: { role: 'waiter' },
+      children: [
+        { path: '', component: WaiterComponent }
+      ]
+    },
   // manager routes
-  { 
+  {
     path: 'manager',
     canActivate: [RoleGuard],
     data: { role: 'manager' },
@@ -79,7 +83,7 @@ const routes: Routes = [
   },
 
   // kitchen routes
-  { 
+  {
     path: 'kitchen',
     canActivate: [RoleGuard],
     data: { role: 'kitchen' },
