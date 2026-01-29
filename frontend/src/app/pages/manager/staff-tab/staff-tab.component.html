@@ -34,7 +34,7 @@
   <div class="staff-list space-y-3" *ngIf="!isLoading">
     <div
       *ngFor="let staff of filteredStaff"
-      class="flex items-center justify-between gap-4 p-4 transition-all"
+      class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border border-stroke rounded-lg bg-white hover:shadow-sm transition cursor-pointer"
     >
 
       <div class="flex items-center gap-4 min-w-0">

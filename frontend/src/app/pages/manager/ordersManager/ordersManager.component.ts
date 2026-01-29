@@ -89,11 +89,11 @@ export class OrdersManagerComponent {
       case 'preparing':
         return 'bg-bg-warning text-accent-warning rounded-2xl px-3 py-1 font-medium';
       case 'ready':
-        return 'bg-success text-accent-success rounded-xl px-3 py-1 font-medium';
+        return 'bg-success text-accent-success rounded-2xl px-3 py-1 font-medium';
       case 'served':
-        return 'bg-info text-accent-info rounded-xl px-3 py-1 font-medium';
+        return 'bg-bg-info text-accent-info rounded-2xl px-3 py-1 font-medium';
       case 'cancelled':
-        return 'bg-error text-accent-error rounded-xl px-3 py-1 font-medium';
+        return 'bg-bg-error text-accent-error rounded-2xl px-3 py-1 font-medium';
       default:
         return '';
     }
