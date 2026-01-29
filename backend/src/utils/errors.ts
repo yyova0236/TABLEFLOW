@@ -91,3 +91,19 @@ export class HasOpenTablesError extends Error {
     this.name = "HasOpenedTablesError";
   }
 }
+
+
+
+export class NotFoundError extends Error {
+  constructor(message = 'Data were not found') {
+    super(message);
+    this.name = 'NotFoundError';
+  }
+}
+
+export class ResourceIsBusyError extends Error {
+  constructor(message = 'Resource is in use') {
+    super(message);
+    this.name = 'ResourceIsBusyError';
+  }
+}

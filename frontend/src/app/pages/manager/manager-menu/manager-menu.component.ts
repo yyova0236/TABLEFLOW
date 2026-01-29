@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { MenuService, DishDTO } from '../../../services/menu.service';
+import { ToastService } from '@/app/shared/services/toast.service';
+
 
 interface EditableDish extends DishDTO {
   editing?: boolean;
@@ -25,7 +27,10 @@ export class ManagerMenuComponent implements OnInit {
   categories: EditableCategory[] = [];
   isLoading = true;
 
-  constructor(private menuService: MenuService) {}
+  constructor(
+    private menuService: MenuService,
+    private toast: ToastService
+  ) {}
 
   ngOnInit() {
     this.loadMenu();
@@ -35,9 +40,8 @@ export class ManagerMenuComponent implements OnInit {
     this.isLoading = true;
     try {
       const categoryResponse = await firstValueFrom(this.menuService.getCategories());
-      this.categories = categoryResponse.categories.map((name, index) => ({
-        id: this.slug(name) || `category-${index}`,
-        name,
+      this.categories = categoryResponse.categories.map(c => ({
+        ...c,
         dishes: [],
         editing: false
       }));
@@ -64,15 +68,22 @@ export class ManagerMenuComponent implements OnInit {
   }
 
   addCategory() {
-    const newCategory: EditableCategory = {
-      id: `temp-${Date.now()}`,
-      name: 'New category',
-      dishes: [],
-      editing: true,
-      isNew: true
-    };
-
-    this.categories = [...this.categories, newCategory];
+    this.menuService.createCategory({ name: 'New category' }).subscribe({
+      next: (res) => {
+        console.log(res.message || "New category created");
+        const newCategory = {
+          ...res.category,
+          dishes: [],
+          editing: true,
+          isNew: true
+        };
+        this.categories = [...this.categories, newCategory];
+      },
+      error: (err) => {
+        const msg = err?.error?.message || 'Failed to create category';
+        this.toast.show(msg, 'error');
+      }
+    });
   }
 
   startEditCategory(category: EditableCategory) {
@@ -80,12 +91,30 @@ export class ManagerMenuComponent implements OnInit {
   }
 
   stopEditCategory(category: EditableCategory) {
-    category.editing = false;
-    category.isNew = false;
+    this.menuService.updateCategory(category.id, { name: category.name }).subscribe({
+      next: (res) => {
+        console.log(res.message || "Category updated");
+        category.editing = false;
+        category.isNew = false;
+      },
+      error: (err) => {
+        const msg = err?.error?.message || 'Failed to update category';
+        this.toast.show(msg, 'error');
+      }
+    });
   }
 
   deleteCategory(category: EditableCategory) {
-    this.categories = this.categories.filter(c => c.id !== category.id);
+    this.menuService.deleteCategory(category.id).subscribe({
+      next: (res) => {
+        this.toast.show(res.message || 'Category deleted', 'success');
+        this.categories = this.categories.filter(c => c.id !== category.id);
+      },
+      error: (err) => {
+        const msg = err?.error?.message || 'Failed to delete category';
+        this.toast.show(msg, 'error');
+      }
+    });
   }
 
   addDish(category: EditableCategory) {
@@ -114,7 +143,15 @@ export class ManagerMenuComponent implements OnInit {
   }
 
   deleteDish(category: EditableCategory, dish: EditableDish) {
-    category.dishes = category.dishes.filter(d => d.id !== dish.id);
+    this.menuService.deleteDish(dish.id).subscribe({
+      next: (res) => {
+        this.toast.show(res.message || `${dish.name} deleted`, 'success');
+        category.dishes = category.dishes.filter(d => d.id !== dish.id);      },
+      error: (err) => {
+        const msg = err?.error?.message || 'Failed to delete the dish';
+        this.toast.show(msg, 'error');
+      }
+    });
   }
 
   updateDishTags(dish: EditableDish, event: Event) {
@@ -142,12 +179,5 @@ export class ManagerMenuComponent implements OnInit {
       top: document.body.scrollHeight,
       behavior: 'smooth'
     });
-  }
-
-  private slug(value: string): string {
-    return value
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, '-');
   }
 }

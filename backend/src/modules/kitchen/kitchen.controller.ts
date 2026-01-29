@@ -8,7 +8,6 @@ export default class KitchenController {
     async getOrdersToPrepare(req: Request, res: Response) {
         try { 
             const itemsToPrepare = await this.service.getPreparingItems();
-            console.log("orders: ", itemsToPrepare);
 
             const ordersToPrepare = await Promise.all(
                 itemsToPrepare.map(async (item) => {
@@ -26,9 +25,6 @@ export default class KitchenController {
                 }
             })
             )
-
-            console.log("orders: ", ordersToPrepare);
-
             res.status(200).json({orders: ordersToPrepare});
             
         } catch(err: any) {

@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { interval, Subject } from 'rxjs';
+import { startWith, switchMap, takeUntil } from 'rxjs/operators';
 import { OrdersService, OrderData } from '../../../services/orders.service';
 import { AuthService } from '@/app/auth/auth.service';
 
@@ -40,41 +42,65 @@ export class OrdersManagerComponent {
 
   constructor(private ordersService: OrdersService, private authService: AuthService) {}
 
+  private destroy$ = new Subject<void>();
+  
   ngOnInit() {
-    this.start();
-    // update prep time every second
-    setInterval(() => {
-      this.currentTime = Date.now();
-    }, 1000);
-  }
+  interval(15000).pipe(
+    startWith(0),
+    switchMap(() => this.ordersService.getOrdersForManager()),
+    takeUntil(this.destroy$)
+  ).subscribe({
+    next: (response: any) => {
+      this.orders = (response.orders ?? []).map((order: any) => ({
+        id: order.id,
+        quantity: order.quantity,
+        status: order.status,
+        dishName: order.dishName,
+        table: order.tableName ?? order.table,
+        orderTime: order.orderedAt ? new Date(order.orderedAt).getTime() : order.orderTime,
+        serveTime: order.serveTime,
+        prepTimeMinutes: order.preparationTime ?? order.prepTimeMinutes ?? 0
+      }));
+      this.isLoading = false;
+    },
+    error: (err: any) => {
+      console.error('Failed to load orders:', err);
+      this.isLoading = false;
+    }
+  });
+}
 
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
   // polling for real-time order retrieval
-  start() {
-    const intervalId = setInterval(async () => {
-      this.ordersService.getOrders().subscribe({
-        next: (response: any) => {
-          console.log('Orders from API:', response.orders);
-          this.orders = (response.orders ?? []).map((order: any) => ({
-            id: order.id,
-            quantity: order.quantity,
-            status: order.status,
-            dishName: order.dishName,
-            table: order.tableName ?? order.table,
-            orderTime: order.orderedAt ? new Date(order.orderedAt).getTime() : order.orderTime,
-            serveTime: order.serveTime,
-            prepTimeMinutes: order.preparationTime ?? order.prepTimeMinutes ?? 0
-          }));
+  // start() {
+  //   const intervalId = setInterval(async () => {
+  //     this.ordersService.getOrdersForManager().subscribe({
+  //       next: (response: any) => {
+  //         console.log('Orders from API:', response.orders);
+  //         this.orders = (response.orders ?? []).map((order: any) => ({
+  //           id: order.id,
+  //           quantity: order.quantity,
+  //           status: order.status,
+  //           dishName: order.dishName,
+  //           table: order.tableName ?? order.table,
+  //           orderTime: order.orderedAt ? new Date(order.orderedAt).getTime() : order.orderTime,
+  //           serveTime: order.serveTime,
+  //           prepTimeMinutes: order.preparationTime ?? order.prepTimeMinutes ?? 0
+  //         }));
 
-          this.isLoading = false;
-        },
-        error: (err: any) => {
-          console.error('Failed to load orders:', err);
-          this.isLoading = false;
-        }
-      });
-    }, 15000);
-  }
+  //         this.isLoading = false;
+  //       },
+  //       error: (err: any) => {
+  //         console.error('Failed to load orders:', err);
+  //         this.isLoading = false;
+  //       }
+  //     });
+  //   }, 15000);
+  // }
 
   // format timestamp to HH:MM
   formatTime(timestamp: number): string {

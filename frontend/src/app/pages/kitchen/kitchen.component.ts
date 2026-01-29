@@ -34,7 +34,7 @@ export class KitchenComponent implements OnInit {
   // Polling for real-time Order retrieval  Currently: 3 Seconds
   start() {
     const intervalId = setInterval(async () => {
-      this.ordersService.getOrders().subscribe({
+      this.ordersService.getOrdersForKitchen().subscribe({
         next: (response) => {
           this.orders = response.orders.map(order => ({
             id: order.id,

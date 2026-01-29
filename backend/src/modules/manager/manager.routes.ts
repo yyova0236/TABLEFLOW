@@ -15,4 +15,12 @@ router.post('/tables', auth, controller.createTable.bind(controller));
 router.delete('/tables/:tableId', auth, controller.deleteTable.bind(controller));
 router.put('/tables/:tableId', auth, controller.updateTable.bind(controller));
 
+router.delete('/menu/dishes/:dishId', auth, controller.deleteDish.bind(controller));
+
+router.delete('/menu/categories/:categoryId', auth, controller.deleteCategory.bind(controller));
+router.put('/menu/categories/:categoryId', auth, controller.updateCategory.bind(controller));
+router.post('/menu/categories/', auth, controller.createCategory.bind(controller));
+
+router.get('/orders/', auth, controller.getOrders.bind(controller));
+
 export default router;
