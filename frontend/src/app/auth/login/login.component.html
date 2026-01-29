@@ -30,14 +30,24 @@
           <label class="text-medium font-regular text-g600">
             Password
           </label>
-          <input
-            type="password"
-            [(ngModel)]="password"
-            name="password"
-            required
-            class="px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors"
-            placeholder="Enter your password"
-          />
+          <div class="relative">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              required
+              class="px-4 py-3 text-g600 border border-stroke rounded focus:outline-none focus:border-g600 placeholder:text-g300 transition-colors w-full pr-12"
+              placeholder="Enter your password"
+            />
+            <button type="button"
+              (click)="togglePasswordVisibility()"
+              class="absolute right-3 top-2/3 -translate-y-2/3 text-g400 hover:text-g600 focus:outline-none"
+              tabindex="-1"
+            >
+              <span class="material-symbols-rounded h-6 w-6" *ngIf="!showPassword">visibility_off</span>
+              <span class="material-symbols-rounded h-6 w-6" *ngIf="showPassword">visibility</span>
+            </button>
+          </div>
         </div>
 
         <!-- role selection -->

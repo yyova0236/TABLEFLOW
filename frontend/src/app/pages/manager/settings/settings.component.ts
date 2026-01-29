@@ -10,6 +10,9 @@ import { AuthService } from '@/app/auth/auth.service';
   styleUrls: ['./settings.component.css']
 })
 export class ManagerSettingsComponent implements OnInit {
+    showCurrentPassword: boolean = false;
+    showNewPassword: boolean = false;
+    showConfirmPassword: boolean = false;
   readonly days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
   restaurantForm: RestaurantUpdateDTO & { openingHours: Record<string, {openTime: string; closeTime: string}> } = {
@@ -163,5 +166,15 @@ export class ManagerSettingsComponent implements OnInit {
         this.savingPassword = false;
       }
     });
+  }
+
+  toggleCurrentPasswordVisibility(): void {
+    this.showCurrentPassword = !this.showCurrentPassword;
+  }
+  toggleNewPasswordVisibility(): void {
+    this.showNewPassword = !this.showNewPassword;
+  }
+  toggleConfirmPasswordVisibility(): void {
+    this.showConfirmPassword = !this.showConfirmPassword;
   }
 }
