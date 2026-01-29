@@ -8,28 +8,28 @@
       <button
         (click)="toggleDeleteMode()"
         [ngClass]="deleteMode ? 'bg-g000 hover:bg-g100 text-g600' : 'bg-accent-error hover:bg-red-600 text-white'"
-        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded transition"
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded transition"
         matRipple
       >
-        <span class="material-symbols-rounded text-[18px]">{{ deleteMode ? 'close' : 'delete' }}</span>
+        <span class="material-symbols-rounded text-[22px]">{{ deleteMode ? 'close' : 'delete' }}</span>
         <span>{{ deleteMode ? 'Cancel' : 'Delete' }}</span>
       </button>
       <button
         (click)="openAddModal()"
         *ngIf="!deleteMode"
-        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-g600 text-white hover:bg-g500 transition"
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-g600 text-white hover:bg-g500 transition"
         matRipple
       >
-        <span class="material-symbols-rounded text-[18px]">add</span>
+        <span class="material-symbols-rounded text-[18px]">add_2</span>
         <span>Add table</span>
       </button>
       <button
         (click)="deleteSelectedTables()"
         *ngIf="deleteMode && selectedTableIds.size > 0"
-        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-accent-error text-white hover:bg-red-600 transition"
+        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-accent-error text-white hover:bg-red-600 transition"
         matRipple
       >
-        <span class="material-symbols-rounded text-[18px]">delete</span>
+        <span class="material-symbols-rounded text-[20px]">delete</span>
         <span>Delete ({{ selectedTableIds.size }})</span>
       </button>
     </div>
