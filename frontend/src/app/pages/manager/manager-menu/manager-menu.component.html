@@ -70,13 +70,44 @@
         <ng-container *ngFor="let dish of category.dishes; let i = index">
           <ng-container *ngIf="dish.editing; else dishView">
             <!-- edit mode -->
-            <div class="flex flex-col gap-3 sm:gap-4 p-3 sm:p-5 rounded-lg border border-stroke">
-              <div class="flex-shrink-0 w-full sm:w-32">
-                <img
-                  [src]="dish.photoUrl || 'https://via.placeholder.com/150?text=No+Image'"
-                  [alt]="dish.name"
-                  class="w-full h-32 object-cover rounded"
-                />
+            <div class="flex flex-col gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg border border-stroke">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div class="flex-shrink-0 w-full sm:w-28 bg-g100 rounded flex items-center justify-center overflow-hidden border-0 shadow-none">
+                  <ng-container *ngIf="getDishImage(dish); else dishPhotoPlaceholder">
+                    <div class="flex-shrink-0 w-full sm:w-28 h-28 flex items-center justify-center overflow-hidden rounded border-0 shadow-none">
+                      <img
+                        [src]="getDishImage(dish)"
+                        [alt]="dish.name"
+                        class="w-full sm:w-28 h-28 object-cover rounded"
+                      />
+                    </div>
+                  </ng-container>
+                  <ng-template #dishPhotoPlaceholder>
+                    <div class="flex-shrink-0 w-full sm:w-28 h-28 bg-g100 rounded-full flex items-center justify-center overflow-hidden border-0 shadow-none">
+                      <span class="material-symbols-rounded text-g300 text-6xl">restaurant</span>
+                    </div>
+                  </ng-template>
+                </div>
+
+                <div class="flex-1 flex flex-col gap-1">
+                  <input
+                    type="file"
+                    #dishPhotoInput
+                    accept="image/*"
+                    (change)="onDishPhotoSelected(dish, $event)"
+                    class="hidden"
+                  />
+                  <button
+                    type="button"
+                    (click)="dishPhotoInput.click()"
+                    class="w-[120px] px-4 py-2 bg-g600 text-white text-sm font-regular rounded hover:bg-g500 transition-colors"
+                  >
+                    Upload photo
+                  </button>
+                  <p class="text-xs text-g400 font-regular mt-2">
+                    At least 200×200px, max. 5MB<br>PNG, JPG, WebP or GIF are allowed
+                  </p>
+                </div>
               </div>
 
               <div class="flex-1 flex flex-col gap-2">
@@ -105,12 +136,6 @@
                   rows="2"
                   placeholder="Description"
                 ></textarea>
-
-                <input
-                  [(ngModel)]="dish.photoUrl"
-                  class="w-full px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600"
-                  placeholder="Photo URL"
-                />
 
                 <div class="flex flex-col gap-1">
                   <label class="text-xs sm:text-sm text-g500">Tags (comma separated)</label>
@@ -150,7 +175,7 @@
               (click)="startEditDish(dish)"
             >
               <img
-                [src]="dish.photoUrl || 'https://via.placeholder.com/150?text=No+Image'"
+                [src]="getDishImage(dish)"
                 [alt]="dish.name"
                 class="w-full sm:w-28 h-28 flex-shrink-0 object-cover rounded"
               />
