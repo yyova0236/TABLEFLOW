@@ -1,15 +1,17 @@
 import { Request, Response } from "express";
 import { ManagerService } from "./manager.service";
+import { OrdersService } from "@/modules/orders";
 import { getServerAddress } from "@/utils";
 import { InvalideIdError, ResourceIsBusyError, UserAlreadyExistsError } from "@/utils/errors";
 
 export class ManagerController {
-    private service = new ManagerService();
+    private managerService = new ManagerService();
+    private ordersService = new OrdersService();
     private address = getServerAddress();
 
     async getStaff(req: Request, res: Response) {
         try {
-            const staffData = await this.service.getStaff();
+            const staffData = await this.managerService.getStaff();
             return res.status(200).json({staff: staffData.filter(sd => sd.id != req.user?.id)
                 .map((sd: any) => {
                 return {
@@ -28,12 +30,40 @@ export class ManagerController {
         }
     }
 
+    async getOrders(req: Request, res: Response) {
+        try { 
+            const items = await this.ordersService.getAllItems();
+
+            const orders = await Promise.all(
+                items.map(async (item) => {
+                const dish = await this.ordersService.getDishById(item.dishId.toString());
+                const booking = await this.ordersService.getBookingById(item.bookingId.toString());
+                const table = await this.ordersService.getTableById(booking.tableId.toString());
+                return {
+                    id: item.id,
+                    dishName: dish.name,
+                    tableName: table.name,
+                    quantity: item.quantity,
+                    status: item.status,
+                    preparationTime: dish.prepTimeMinutes,
+                    orderedAt: item.createdAt.toISOString(),
+                }
+            })
+            )
+            res.status(200).json({orders: orders});
+            
+        } catch(err: any) {
+            console.error(err);
+            res.status(500).json({message: err.message ?? "Internal server error" })
+        }
+    }
+
     async deleteStaff(req: Request, res: Response) {
         try {
             const { staffId } = req.params;
             if (!staffId) return res.status(400).json({message: "Staff id is needed to delete staff member"});
             if (staffId === req.user?.id) return res.status(403).json({message: "You can not delete your own account"});
-            await this.service.deleteStaff(staffId);
+            await this.managerService.deleteStaff(staffId);
             return res.status(200).json({message: "Staff memner succesfully deleted"});
         } catch (err) {
             console.log(err);
@@ -51,7 +81,7 @@ export class ManagerController {
             if (!id) return res.status(401).json({message: "Authorisation failed"});
             if (!name || !email || !role) return res.status(400).json({message: "User data is incomplete."});
 
-            const staff = await this.service.createStaff(id, {name, email, role, ...(photoUrl ? { photoUrl } : {})});
+            const staff = await this.managerService.createStaff(id, {name, email, role, ...(photoUrl ? { photoUrl } : {})});
             
             // map response with full photoUrl
             return res.status(200).json({
@@ -74,7 +104,7 @@ export class ManagerController {
 
     async getTables(req: Request, res: Response) {
         try {
-            const tables = await this.service.getTables();
+            const tables = await this.managerService.getTables();
             return res.status(200).json({tables});
         } catch (err) {
             console.log(err);
@@ -88,7 +118,7 @@ export class ManagerController {
             const {name, seats, label} = req.body;
             if (!name || !seats) 
                 return res.status(400).json({ message: "Necessary data were not provided" });
-            const table = await this.service.createTable({name, seats, label});
+            const table = await this.managerService.createTable({name, seats, label});
             return res.status(200).json({ table, message: "The new table has been created successfully!" });
         } catch (err) {
             console.log(err);
@@ -101,7 +131,7 @@ export class ManagerController {
         try {
             const {name} = req.body;
             if (!name) return res.status(400).json({ message: "Necessary data were not provided" });
-            const category = await this.service.createCategory({name});
+            const category = await this.managerService.createCategory({name});
             return res.status(200).json({ category, message: "The new category has been created successfully!" });
         } catch (err) {
             console.log(err);
@@ -114,7 +144,7 @@ export class ManagerController {
         try {
             const { tableId } = req.params;
             if (!tableId) return res.status(400).json({message: "Table id is needed to delete the table"});
-            await this.service.deleteTable(tableId);
+            await this.managerService.deleteTable(tableId);
             return res.status(200).json({ message: "The table has been deleted successfully!" });
         } catch (err) {
             console.log(err);
@@ -128,7 +158,7 @@ export class ManagerController {
         try {
             const { categoryId } = req.params;
             if (!categoryId) return res.status(400).json({message: "Category id is needed to delete the category"});
-            await this.service.deleteCategory(categoryId);
+            await this.managerService.deleteCategory(categoryId);
             return res.status(200).json({ message: "The category has been deleted successfully!" });
         } catch (err) {
             console.log(err);
@@ -143,7 +173,7 @@ export class ManagerController {
         try {
             const { dishId } = req.params;
             if (!dishId) return res.status(400).json({message: "Dish id is needed to delete the dish"});
-            await this.service.deleteDish(dishId);
+            await this.managerService.deleteDish(dishId);
             return res.status(200).json({ message: "The dish has been deleted successfully!" });
         } catch (err) {
             console.log(err);
@@ -160,7 +190,7 @@ export class ManagerController {
             const {name, seats, label} = req.body;
 
             if (!tableId) return res.status(400).json({message: "Table id is needed to update the table"});
-            const table = await this.service.updateTable({id: tableId, name, seats, label});
+            const table = await this.managerService.updateTable({id: tableId, name, seats, label});
             return res.status(200).json({ table, message: "The table has been updated successfully!" });
         } catch (err) {
             console.log(err);
@@ -178,7 +208,7 @@ export class ManagerController {
             if (!categoryId) return res.status(400).json({message: "Category id is needed to update the category"});
             if (!name) return res.status(400).json({message: "Data to update must be specified"});
             
-            const category = await this.service.updateCategory({id: categoryId, name});
+            const category = await this.managerService.updateCategory({id: categoryId, name});
             return res.status(200).json({ category, message: "The category has been updated successfully!" });
         } catch (err) {
             console.log(err);

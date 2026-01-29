@@ -34,12 +34,19 @@ export interface OrderDataToUse {
   providedIn: 'root'
 })
 export class OrdersService {
-  private baseUrl = `${environment.apiUrl}/kitchen`;
+  private kitchenBaseUrl = `${environment.apiUrl}/kitchen`;
+  private managerBaseUrl = `${environment.apiUrl}/manager`;
 
   constructor(private http: HttpClient) {}
 
-  // Returns Array with all items of "orderItems"
-  getOrders(): Observable<{ orders: OrderData[] }> {
-    return this.http.get<{ orders: OrderData[] }>(`${this.baseUrl}/orders`);
+  // Returns Array with all items of "orderItems" that have status preparing
+  getOrdersForKitchen(): Observable<{ orders: OrderData[] }> {
+    return this.http.get<{ orders: OrderData[] }>(`${this.kitchenBaseUrl}/orders`, { withCredentials: true });
   }
+
+  // Returns Array with all items of "orderItems"
+  getOrdersForManager(): Observable<{ orders: OrderData[] }> {
+    return this.http.get<{ orders: OrderData[] }>(`${this.managerBaseUrl}/orders`, { withCredentials: true });
+  }
+
 }

@@ -21,4 +21,6 @@ router.delete('/menu/categories/:categoryId', auth, controller.deleteCategory.bi
 router.put('/menu/categories/:categoryId', auth, controller.updateCategory.bind(controller));
 router.post('/menu/categories/', auth, controller.createCategory.bind(controller));
 
+router.get('/orders/', auth, controller.getOrders.bind(controller));
+
 export default router;
