@@ -97,6 +97,19 @@ export class ManagerController {
         }
     }
 
+    async createCategory(req: Request, res: Response) {
+        try {
+            const {name} = req.body;
+            if (!name) return res.status(400).json({ message: "Necessary data were not provided" });
+            const category = await this.service.createCategory({name});
+            return res.status(200).json({ category, message: "The new category has been created successfully!" });
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            return res.status(500).json({message});
+        }
+    }
+
     async deleteTable(req: Request, res: Response) {
         try {
             const { tableId } = req.params;
@@ -111,14 +124,60 @@ export class ManagerController {
         }
     }
 
+    async deleteCategory(req: Request, res: Response) {
+        try {
+            const { categoryId } = req.params;
+            if (!categoryId) return res.status(400).json({message: "Category id is needed to delete the category"});
+            await this.service.deleteCategory(categoryId);
+            return res.status(200).json({ message: "The category has been deleted successfully!" });
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            if (err instanceof InvalideIdError) return res.status(400).json({message});
+            return res.status(500).json({message});
+        }
+    }
+
+    async deleteDish(req: Request, res: Response) {
+        try {
+            const { dishId } = req.params;
+            if (!dishId) return res.status(400).json({message: "Dish id is needed to delete the dish"});
+            await this.service.deleteDish(dishId);
+            return res.status(200).json({ message: "The dish has been deleted successfully!" });
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            if (err instanceof InvalideIdError) return res.status(400).json({message});
+            return res.status(500).json({message});
+        }
+    }
+
     async updateTable(req: Request, res: Response) {
         try {
             const { tableId } = req.params;
             const {name, seats, label} = req.body;
 
-            if (!tableId) return res.status(400).json({message: "Table id is needed to delete the table"});
+            if (!tableId) return res.status(400).json({message: "Table id is needed to update the table"});
             const table = await this.service.updateTable({id: tableId, name, seats, label});
             return res.status(200).json({ table, message: "The table has been updated successfully!" });
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            if (err instanceof InvalideIdError) return res.status(400).json({message});
+            return res.status(500).json({message});
+        }
+    }
+
+    async updateCategory(req: Request, res: Response) {
+        try {
+            const { categoryId } = req.params;
+            const {name} = req.body;
+
+            if (!categoryId) return res.status(400).json({message: "Category id is needed to update the category"});
+            if (!name) return res.status(400).json({message: "Data to update must be specified"});
+            
+            const category = await this.service.updateCategory({id: categoryId, name});
+            return res.status(200).json({ category, message: "The category has been updated successfully!" });
         } catch (err) {
             console.log(err);
             const message = err instanceof Error ? err.message : 'Unknown error';

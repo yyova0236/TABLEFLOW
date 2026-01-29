@@ -5,10 +5,12 @@ import {Dish, Dish_DishTag, MenuCategory} from "@/types";
 export class MenuService {
   private repo = new MenuRepo();
 
-  async getCategories(): Promise<string[]> {
-    const categories: MenuCategory[] = await this.repo.getCategories();
-    categories.sort((a, b) => a.sortOrder - b.sortOrder);
-    return categories.map(category => category.name);
+  async getCategories(): Promise<{ id: string; name: string }[]> {
+    const categories = await this.repo.getCategories();
+
+  return categories
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map(c => ({ id: c.id, name: c.name  }));
   }
 
   private async getDishTags(dishId: string): Promise<string[]> {

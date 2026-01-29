@@ -32,3 +32,15 @@ export interface UpdateTableRequest {
     seats?: number;
     label?: string;
 }
+
+// ======================== CATEGORIES =======================
+
+
+export interface CreateCategoryRequest {
+    name: string;
+}
+
+export interface UpdateCategoryRequest {
+    id: string;
+    name: string;
+}
