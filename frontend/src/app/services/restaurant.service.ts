@@ -40,7 +40,7 @@ export class RestaurantService {
   }
 
   getManagerRestaurantInfo(): Observable<RestaurantDTO> {
-    return this.http.get<RestaurantDTO>(this.managerBaseUrl);
+    return this.http.get<RestaurantDTO>(this.managerBaseUrl, {withCredentials: true});
   }
 
   updateRestaurantInfo(payload: RestaurantUpdateDTO): Observable<{message: string}> {

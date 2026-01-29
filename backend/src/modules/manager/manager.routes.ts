@@ -23,4 +23,6 @@ router.post('/menu/categories/', auth, controller.createCategory.bind(controller
 
 router.get('/orders/', auth, controller.getOrders.bind(controller));
 
+router.get('/restaurant-info', auth, controller.getRestaurantInfo.bind(controller));
+
 export default router;

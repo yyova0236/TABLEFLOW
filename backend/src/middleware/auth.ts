@@ -9,6 +9,7 @@ export const auth = async (req: Request, res: Response, next: NextFunction) => {
     req.user = {id: payload.id};
     return next();
   } catch (err) {
+    console.log("Unauthorized", err)
     return res.status(401).json({ message: "Unauthorized" });
   }
 };

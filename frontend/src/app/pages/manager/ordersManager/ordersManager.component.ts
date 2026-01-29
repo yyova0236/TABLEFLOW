@@ -75,33 +75,6 @@ export class OrdersManagerComponent {
     this.destroy$.complete();
   }
 
-  // polling for real-time order retrieval
-  // start() {
-  //   const intervalId = setInterval(async () => {
-  //     this.ordersService.getOrdersForManager().subscribe({
-  //       next: (response: any) => {
-  //         console.log('Orders from API:', response.orders);
-  //         this.orders = (response.orders ?? []).map((order: any) => ({
-  //           id: order.id,
-  //           quantity: order.quantity,
-  //           status: order.status,
-  //           dishName: order.dishName,
-  //           table: order.tableName ?? order.table,
-  //           orderTime: order.orderedAt ? new Date(order.orderedAt).getTime() : order.orderTime,
-  //           serveTime: order.serveTime,
-  //           prepTimeMinutes: order.preparationTime ?? order.prepTimeMinutes ?? 0
-  //         }));
-
-  //         this.isLoading = false;
-  //       },
-  //       error: (err: any) => {
-  //         console.error('Failed to load orders:', err);
-  //         this.isLoading = false;
-  //       }
-  //     });
-  //   }, 15000);
-  // }
-
   // format timestamp to HH:MM
   formatTime(timestamp: number): string {
     const date = new Date(timestamp);

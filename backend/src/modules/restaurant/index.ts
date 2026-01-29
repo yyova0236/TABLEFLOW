@@ -1,3 +1,4 @@
 import restaurantRouter from "./restaurant.routes";
+import { RestaurantService } from "./restaurant.service";
 
-export { restaurantRouter };
+export { restaurantRouter, RestaurantService };

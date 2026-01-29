@@ -54,6 +54,7 @@ export class ManagerSettingsComponent implements OnInit {
     this.restaurantService.getManagerRestaurantInfo().subscribe({
       next: (data) => {
         this.applyRestaurantInfo(data);
+        console.log(data);
         this.loading = false;
       },
       error: () => {
@@ -65,8 +66,13 @@ export class ManagerSettingsComponent implements OnInit {
 
   private applyRestaurantInfo(data: RestaurantDTO): void {
     const openingHours = this.getEmptyOpeningHours();
-    Object.entries(data.openingHours || {}).forEach(([day, hours]) => {
-      if (openingHours[day]) openingHours[day] = {...openingHours[day], ...hours};
+    Object.entries(data.openingHours || {}).forEach(([day, hours]: any) => {
+      if (!openingHours[day]) return;
+
+      openingHours[day] = {
+        openTime: this.isoToTime(hours.openTime),
+        closeTime: this.isoToTime(hours.closeTime),
+      };
     });
 
     this.restaurantForm = {
@@ -82,6 +88,11 @@ export class ManagerSettingsComponent implements OnInit {
       email: data.email || '',
       openingHours
     };
+  }
+
+  private isoToTime(value: string): string {
+    if (!value) return '';
+    return value.slice(11, 16); // "HH:mm"
   }
 
   saveChanges(): void {
