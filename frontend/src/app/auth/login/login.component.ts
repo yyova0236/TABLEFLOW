@@ -19,6 +19,7 @@ export class LoginComponent {
   selectedRole: Role | null = null;
   showRoleError: boolean = false;
   isLoading: boolean = false;
+  showPassword: boolean = false;
 
   roles: Role[] = [
     { id: 'manager', name: 'manager'},
@@ -45,6 +46,13 @@ export class LoginComponent {
 
     if (!this.email || !this.password) {
       this.toastService.show('Please fill in all fields', 'error');
+      return;
+    }
+
+    // Email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(this.email)) {
+      this.toastService.show('Please enter a valid email address', 'error');
       return;
     }
 
@@ -82,5 +90,9 @@ export class LoginComponent {
         this.toastService.show(error.message || 'Login failed. Please try again.', 'error');
       }
     });
+  }
+
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
   }
 }
