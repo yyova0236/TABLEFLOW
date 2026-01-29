@@ -7,6 +7,8 @@ import { ToastService } from '@/app/shared/services/toast.service';
 interface EditableDish extends DishDTO {
   editing?: boolean;
   isNew?: boolean;
+  photoFile?: File | null;
+  photoPreview?: string | null;
 }
 
 interface EditableCategory {
@@ -56,7 +58,9 @@ export class ManagerMenuComponent implements OnInit {
         if (response?.dishes) {
           this.categories[index].dishes = response.dishes.map(dish => ({
             ...dish,
-            editing: false
+            editing: false,
+            photoFile: null,
+            photoPreview: null
           }));
         }
       });
@@ -120,14 +124,16 @@ export class ManagerMenuComponent implements OnInit {
   addDish(category: EditableCategory) {
     const newDish: EditableDish = {
       id: `temp-${Date.now()}`,
-      name: 'New dish',
+      name: '',
       price: 0,
       photoUrl: '',
       category: category.name,
       tags: [],
       description: '',
       editing: true,
-      isNew: true
+      isNew: true,
+      photoFile: null,
+      photoPreview: null
     };
 
     category.dishes = [...category.dishes, newDish];
@@ -162,6 +168,47 @@ export class ManagerMenuComponent implements OnInit {
       .filter(tag => tag.length > 0);
   }
 
+  onDishPhotoSelected(dish: EditableDish, event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+
+    if (!file) {
+      dish.photoFile = null;
+      dish.photoPreview = null;
+      return;
+    }
+
+    if (!file.type.startsWith('image/')) {
+      this.toast.show('Only image files are allowed', 'error');
+      input.value = '';
+      dish.photoFile = null;
+      dish.photoPreview = null;
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.toast.show('File size must be less than 5MB', 'error');
+      input.value = '';
+      dish.photoFile = null;
+      dish.photoPreview = null;
+      return;
+    }
+
+    dish.photoFile = file;
+    const reader = new FileReader();
+    reader.onload = () => {
+      dish.photoPreview = typeof reader.result === 'string' ? reader.result : null;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  getDishImage(dish: EditableDish): string {
+    return (
+      dish.photoPreview ||
+      dish.photoUrl
+    );
+  }
+
   isDishValid(dish: EditableDish): boolean {
     return !!(
       dish.name &&
@@ -169,8 +216,7 @@ export class ManagerMenuComponent implements OnInit {
       dish.price > 0 &&
       dish.description &&
       dish.description.trim().length > 0 &&
-      dish.photoUrl &&
-      dish.photoUrl.trim().length > 0
+      ((dish.photoUrl && dish.photoUrl.trim().length > 0) || dish.photoFile)
     );
   }
 
