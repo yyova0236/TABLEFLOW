@@ -24,10 +24,7 @@ export class MenuComponent implements OnInit {
   loadCategories() {
     this.menuService.getCategories().subscribe({
       next: (response) => {
-        this.categories = response.categories.map(name => ({
-          id: this.categoryNameToId(name),
-          name: name
-        }));
+        this.categories = response.categories;
         
         if (this.categories.length > 0) {
           this.activeCategory = this.categories[0].id;

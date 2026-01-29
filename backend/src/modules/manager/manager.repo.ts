@@ -1,7 +1,8 @@
-import { Staff, StaffModel, Table, TableModel } from "@/db";
+import { Dish, DishModel, IDish, MenuCategoryModel, Staff, StaffModel, Table, TableModel } from "@/db";
 import mongoose from 'mongoose';
-import {InvalideIdError, UserDoesNotExistError} from "@/utils/errors";
-import { CreateTableRequest, CreateUserData, UpdateTableRequest } from "./manager.types";
+import {InvalideIdError, UserDoesNotExistError, NotFoundError} from "@/utils/errors";
+import { CreateCategoryRequest, CreateTableRequest, CreateUserData, UpdateCategoryRequest, UpdateTableRequest } from "./manager.types";
+import { Z_FINISH } from "zlib";
 
 export class ManagerRepo {
     async getAllStaff(): Promise<(Staff & { id: string })[]> {
@@ -23,6 +24,19 @@ export class ManagerRepo {
         return result;
     }
 
+    async findDishesByCategory(id: string): Promise<(Dish & {id: string})[]> {
+        const rows = await DishModel
+            .find({ categoryId: id })
+            .lean()
+            .exec();
+
+        return rows.map(r => ({
+            ...r,
+            id: r._id.toString(),
+        }));
+    }
+
+
     async findByEmail(email: string) {
         const rows = await StaffModel.find({email}).exec();
         const result = rows.map(r => r.toObject());
@@ -39,12 +53,32 @@ export class ManagerRepo {
         }
     }
 
+    async deleteOneDish(id: string) {
+        try {
+            await DishModel.findByIdAndDelete(id).exec();
+        } catch (err) {
+            if (err instanceof mongoose.Error.CastError) 
+                throw new InvalideIdError('Invalid dish id');
+            throw err;
+        }
+    }
+
     async deleteOneTable(id: string) {
         try {
             await TableModel.findByIdAndDelete(id).exec();
         } catch (err) {
             if (err instanceof mongoose.Error.CastError) 
                 throw new InvalideIdError('Invalid table id');
+            throw err;
+        }
+    }
+
+    async deleteOneCategory(id: string) {
+        try {
+            await MenuCategoryModel.findByIdAndDelete(id).exec();
+        } catch (err) {
+            if (err instanceof mongoose.Error.CastError) 
+                throw new InvalideIdError('Invalid category id');
             throw err;
         }
     }
@@ -59,6 +93,11 @@ export class ManagerRepo {
         return table._id.toString();
     }
 
+    async createCategory(data: CreateCategoryRequest) {
+        const category = await MenuCategoryModel.create(data);
+        return category._id.toString();
+    }
+
     async updateTable(data: UpdateTableRequest) {
         const update: Partial<{ name: string; seats: number; label: string }> = {};
 
@@ -68,5 +107,10 @@ export class ManagerRepo {
 
         const table = await TableModel.findByIdAndUpdate(data.id, update, { new: true });
         return table;
+    }
+
+    async updateCategory(data: UpdateCategoryRequest) {
+        const category = await MenuCategoryModel.findByIdAndUpdate(data.id, {name: data.name}, {new: true});
+        return category;
     }
 }

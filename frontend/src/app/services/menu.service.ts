@@ -21,19 +21,36 @@ export interface DishDetailsDTO {
   providedIn: 'root'
 })
 export class MenuService {
-  private baseUrl = `${environment.apiUrl}/menu`;  // environment.apiUrl вже має /api
+  private menuBaseUrl = `${environment.apiUrl}/menu`;  // environment.apiUrl вже має /api
+  private managerBaseUrl = `${environment.apiUrl}/manager/menu`; 
 
   constructor(private http: HttpClient) {}
 
-  getCategories(): Observable<{ categories: string[] }> {
-    return this.http.get<{ categories: string[] }>(`${this.baseUrl}/categories`);
+  getCategories(): Observable<{ categories: {id: string, name: string}[] }> {
+    return this.http.get<{ categories: {id: string, name: string}[] }>(`${this.menuBaseUrl}/categories`);
   }
 
   getDishes(category: string): Observable<{ dishes: DishDTO[] }> {
-    return this.http.get<{ dishes: DishDTO[] }>(`${this.baseUrl}/dishes?category=${category}`);
+    return this.http.get<{ dishes: DishDTO[] }>(`${this.menuBaseUrl}/dishes?category=${category}`);
   }
 
   getDishDetails(id: string): Observable<{ details: DishDetailsDTO }> {
-    return this.http.get<{ details: DishDetailsDTO }>(`${this.baseUrl}/dishes/${id}`);
+    return this.http.get<{ details: DishDetailsDTO }>(`${this.menuBaseUrl}/dishes/${id}`);
+  }
+
+  deleteCategory(id: string): Observable<{ message: string }> {
+    return this.http.delete<{ message: string }>(`${this.managerBaseUrl}/categories/${id}`, { withCredentials: true });
+  }
+
+  deleteDish(id: string): Observable<{message: string}> {
+    return this.http.delete<{ message: string }>(`${this.managerBaseUrl}/dishes/${id}`, { withCredentials: true });
+  }
+
+  updateCategory(id: string, data: { name: string }): Observable<{message: string, category: {id: string, name: string}}> {
+    return this.http.put<{ message: string, category: {id: string, name: string} }>(`${this.managerBaseUrl}/categories/${id}`, data, { withCredentials: true });
+  }
+
+  createCategory(data: {name: string}): Observable<{message: string, category: {id: string, name: string}}> {
+    return this.http.post<{ message: string, category: {id: string, name: string} }>(`${this.managerBaseUrl}/categories/`, data, { withCredentials: true });
   }
 }
