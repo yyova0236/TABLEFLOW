@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import { ManagerRepo } from "./manager.repo";
 import { generateRandomeCode } from "@/utils/generator";
 import { CreateTableRequest, CreateUserRequest, CreateUserResponse, UpdateTableRequest, UpdateCategoryRequest, CreateCategoryRequest } from "./manager.types";
-import { UserAlreadyExistsError } from "@/utils/errors";
+import { UserAlreadyExistsError, ResourceIsBusyError } from "@/utils/errors";
 import {MailerController} from "@/modules/mailer";
 
 export class ManagerService {
@@ -79,15 +79,22 @@ export class ManagerService {
     }
 
     async deleteCategory(id: string) {
-        await this.repo.deleteOneCategory(id);
         const dishes = await this.repo.findDishesByCategory(id);
         for (const dish of dishes) {
-            try { await this.deleteDish(dish.id); }
-            catch (err) { console.log(err); }
+            const inUse = await this.repo.isDishInOrderItems(dish.id);
+            if (inUse) throw new ResourceIsBusyError(`Dish ${dish.name} is in orders and cannot be deleted`);
         }
+
+        const dishIds = dishes.map(d => d.id);
+        await this.repo.deleteManyDishes(dishIds);
+
+        await this.repo.deleteOneCategory(id);
     }
 
+
     async deleteDish(id: string) {
+        const inUse = await this.repo.isDishInOrderItems(id);
+        if (inUse) throw new ResourceIsBusyError("Dish has been ordered and can not be deleted right now");
         return await this.repo.deleteOneDish(id);
     }
 }

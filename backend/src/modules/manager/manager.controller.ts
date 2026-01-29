@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { ManagerService } from "./manager.service";
 import { getServerAddress } from "@/utils";
-import { InvalideIdError, UserAlreadyExistsError } from "@/utils/errors";
+import { InvalideIdError, ResourceIsBusyError, UserAlreadyExistsError } from "@/utils/errors";
 
 export class ManagerController {
     private service = new ManagerService();
@@ -134,6 +134,7 @@ export class ManagerController {
             console.log(err);
             const message = err instanceof Error ? err.message : 'Unknown error';
             if (err instanceof InvalideIdError) return res.status(400).json({message});
+            if (err instanceof ResourceIsBusyError) return res.status(400).json({message});
             return res.status(500).json({message});
         }
     }
@@ -148,6 +149,7 @@ export class ManagerController {
             console.log(err);
             const message = err instanceof Error ? err.message : 'Unknown error';
             if (err instanceof InvalideIdError) return res.status(400).json({message});
+            if (err instanceof ResourceIsBusyError) return res.status(400).json({message});
             return res.status(500).json({message});
         }
     }

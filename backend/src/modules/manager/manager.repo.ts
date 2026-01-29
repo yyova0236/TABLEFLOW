@@ -1,10 +1,14 @@
-import { Dish, DishModel, IDish, MenuCategoryModel, Staff, StaffModel, Table, TableModel } from "@/db";
-import mongoose from 'mongoose';
+import { Dish, DishModel, IDish, MenuCategoryModel, OrderItemsModel, Staff, StaffModel, Table, TableModel } from "@/db";
+import mongoose, {ClientSession} from 'mongoose';
 import {InvalideIdError, UserDoesNotExistError, NotFoundError} from "@/utils/errors";
 import { CreateCategoryRequest, CreateTableRequest, CreateUserData, UpdateCategoryRequest, UpdateTableRequest } from "./manager.types";
-import { Z_FINISH } from "zlib";
 
 export class ManagerRepo {
+
+    async startSession() {
+        return mongoose.startSession();
+    }
+
     async getAllStaff(): Promise<(Staff & { id: string })[]> {
         const rows = await StaffModel.find().exec();
         const result = rows.map(r => ({ ...r.toObject(), id: r._id.toString() }));
@@ -24,9 +28,10 @@ export class ManagerRepo {
         return result;
     }
 
-    async findDishesByCategory(id: string): Promise<(Dish & {id: string})[]> {
+    async findDishesByCategory(id: string, session?: ClientSession): Promise<(Dish & {id: string})[]> {
         const rows = await DishModel
             .find({ categoryId: id })
+            .session(session ?? null)
             .lean()
             .exec();
 
@@ -36,6 +41,10 @@ export class ManagerRepo {
         }));
     }
 
+    async isDishInOrderItems(id: string): Promise<boolean> {
+        const count = await OrderItemsModel.countDocuments({ dishId: id });
+        return count > 0;
+    }
 
     async findByEmail(email: string) {
         const rows = await StaffModel.find({email}).exec();
@@ -63,6 +72,11 @@ export class ManagerRepo {
         }
     }
 
+    async deleteManyDishes(dishIds: string[], session?: ClientSession) {
+        if (!dishIds || dishIds.length === 0) return;
+        await DishModel.deleteMany({ _id: { $in: dishIds } }).session(session || null);
+    }
+
     async deleteOneTable(id: string) {
         try {
             await TableModel.findByIdAndDelete(id).exec();
@@ -73,9 +87,9 @@ export class ManagerRepo {
         }
     }
 
-    async deleteOneCategory(id: string) {
+    async deleteOneCategory(id: string, session?: ClientSession) {
         try {
-            await MenuCategoryModel.findByIdAndDelete(id).exec();
+            await MenuCategoryModel.findByIdAndDelete(id).session(session ?? null).exec();
         } catch (err) {
             if (err instanceof mongoose.Error.CastError) 
                 throw new InvalideIdError('Invalid category id');

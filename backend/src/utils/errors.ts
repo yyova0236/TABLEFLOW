@@ -100,3 +100,10 @@ export class NotFoundError extends Error {
     this.name = 'NotFoundError';
   }
 }
+
+export class ResourceIsBusyError extends Error {
+  constructor(message = 'Resource is in use') {
+    super(message);
+    this.name = 'ResourceIsBusyError';
+  }
+}
