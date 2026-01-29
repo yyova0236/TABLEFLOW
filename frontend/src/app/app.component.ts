@@ -14,6 +14,7 @@ export class AppComponent implements OnInit {
   isLoginPage = false;
   isKitchenPage = false;
   isManagerPage = false;
+  isWaiterPage = false;
 
   constructor(
     private translate: TranslateService,
@@ -21,7 +22,7 @@ export class AppComponent implements OnInit {
   ) {
     this.translate.addLangs(['en', 'ua', 'de']);
     this.translate.setDefaultLang('en');
-    
+
     this.checkCurrentPage();
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
@@ -39,5 +40,6 @@ export class AppComponent implements OnInit {
     this.isLoginPage = this.router.url === '/login';
     this.isKitchenPage = this.router.url.includes('/kitchen');
     this.isManagerPage = this.router.url.includes('/manager');
+    this.isWaiterPage = this.router.url.includes('/waiter');
   }
 }

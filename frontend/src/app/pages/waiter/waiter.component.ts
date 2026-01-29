@@ -26,25 +26,18 @@ export class WaiterComponent implements OnInit {
     });
   }
 
-  onStartWork(): void {
-    this.waiterService.startWork().subscribe({
-      next: (res) => {
-        this.feedbackMessage = res.message;
-        this.loadProfile(); // Refresh profile to show new status
-      },
-      error: (err) => {
-        this.feedbackMessage = err.error.message || 'An error occurred.';
-      },
-    });
-  }
+  onToggleWorkStatus(): void {
+    this.feedbackMessage = ''; // Clear previous feedback
+    const action = this.waiterProfile.isWorking
+      ? this.waiterService.finishWork()
+      : this.waiterService.startWork();
 
-  onFinishWork(): void {
-    this.waiterService.finishWork().subscribe({
-      next: (res) => {
+    action.subscribe({
+      next: (res: any) => {
         this.feedbackMessage = res.message;
-        this.loadProfile(); // Refresh profile to show new status
+        this.loadProfile(); // Refresh profile to show the updated status
       },
-      error: (err) => {
+      error: (err: any) => {
         this.feedbackMessage = err.error.message || 'An error occurred.';
       },
     });

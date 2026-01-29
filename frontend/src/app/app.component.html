@@ -1,10 +1,10 @@
 <div class="min-h-screen flex flex-col">
   <app-navbar class="sticky top-0 z-50"></app-navbar>
-  
+
   <main class="flex-1">
     <router-outlet></router-outlet>
   </main>
-  
-  <app-footer *ngIf="!isLoginPage && !isKitchenPage && !isManagerPage"></app-footer>
+
+  <app-footer *ngIf="!isLoginPage && !isKitchenPage && !isManagerPage && !isWaiterPage"></app-footer>
   <app-toast></app-toast>
 </div>

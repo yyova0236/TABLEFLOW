@@ -14,7 +14,7 @@
             TABLEFLOW
           </a>
         </ng-template>
-        
+
           <div *ngIf="!(isLoginPage || isKitchenPage)" class="hidden md:flex items-center gap-6">
            <!-- manager navigation -->
            <ng-container *ngIf="isManager()">
@@ -44,7 +44,18 @@
               Stats
             </a>
            </ng-container>
-          
+
+          <!-- waiter navigation -->
+          <ng-container *ngIf="isWaiter()">
+            <a routerLink="/waiter"
+              routerLinkActive="font-semibold"
+              class="text-g600 hover:text-g500 font-regular text-lg
+              transition-colors uppercase inline-block min-w-fit">
+              Menu
+            </a>
+            <!-- Add more waiter specific links here if needed -->
+          </ng-container>
+
           <!-- guest navigation -->
           <ng-container *ngIf="isGuest()">
             <a routerLink="/guest/home"
@@ -126,7 +137,7 @@
               <span>Settings</span>
             </a>
             <div
-               class="bg-g100 flex-shrink-0 self-stretch" 
+               class="bg-g100 flex-shrink-0 self-stretch"
                style="height: 0.6px;"></div>
             <button
               (click)="logout()"
@@ -149,8 +160,8 @@
     </div>
 
     <!-- mobile -->
-    <div 
-      *ngIf="menuOpen && !(isLoginPage || isKitchenPage)" 
+    <div
+      *ngIf="menuOpen && !(isLoginPage || isKitchenPage)"
       class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-stroke shadow-lg z-30 flex flex-col gap-2 px-6 py-4">
       <!-- manager navigation -->
       <ng-container *ngIf="isManager()">
@@ -185,7 +196,18 @@
           Stats
         </a>
       </ng-container>
-      
+
+      <!-- waiter navigation -->
+      <ng-container *ngIf="isWaiter()">
+        <a (click)="closeMenu()"
+          routerLink="/waiter"
+          routerLinkActive="font-semibold"
+          class="block w-full text-left px-4 py-3 rounded-lg text-g600
+          font-regular uppercase tracking-wide">
+          Dashboard
+        </a>
+      </ng-container>
+
       <!-- Guest navigation -->
       <ng-container *ngIf="isGuest()">
         <a (click)="closeMenu()"

@@ -45,7 +45,7 @@ export class NavbarComponent {
     this.isHomePage = this.currentUrl === '/home' || this.currentUrl === '/';
     this.isLoginPage = this.currentUrl === '/login';
     this.isKitchenPage = this.currentUrl === '/kitchen';
-    
+
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
@@ -59,7 +59,7 @@ export class NavbarComponent {
     if (storedLang) this.translate.use(storedLang);
 
     this.currentLang = this.translate.currentLang || 'en';
-    
+
     this.translate.onLangChange.subscribe(event => {
       this.currentLang = event.lang;
     });
@@ -91,10 +91,15 @@ export class NavbarComponent {
     return role === 'manager' && this.currentUrl.startsWith('/manager');
   }
 
+  isWaiter(): boolean {
+    const role = this.authService.getUserRole();
+    return role === 'waiter' && this.currentUrl.startsWith('/waiter');
+  }
+
   isGuest(): boolean {
     const role = this.authService.getUserRole();
-    const onGuestRoute = this.currentUrl === '/' 
-      || this.currentUrl.startsWith('/home') 
+    const onGuestRoute = this.currentUrl === '/'
+      || this.currentUrl.startsWith('/home')
       || this.currentUrl.startsWith('/guest')
       || this.currentUrl.startsWith('/cancel-reservation');
     return onGuestRoute || !role || (role !== 'manager' && role !== 'waiter' && role !== 'kitchen');
@@ -103,8 +108,8 @@ export class NavbarComponent {
   getUserName(): string {
     const user = this.authService.getCurrentUser();
     if (!user) return '';
-    return user.firstName && user.lastName 
-      ? `${user.firstName} ${user.lastName}` 
+    return user.firstName && user.lastName
+      ? `${user.firstName} ${user.lastName}`
       : user.email;
   }
 
