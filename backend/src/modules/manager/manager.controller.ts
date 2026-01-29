@@ -1,12 +1,15 @@
 import { Request, Response } from "express";
 import { ManagerService } from "./manager.service";
 import { OrdersService } from "@/modules/orders";
+import { RestaurantService } from "@/modules/restaurant";
 import { getServerAddress } from "@/utils";
 import { InvalideIdError, ResourceIsBusyError, UserAlreadyExistsError } from "@/utils/errors";
+import { rmSync } from "fs";
 
 export class ManagerController {
     private managerService = new ManagerService();
     private ordersService = new OrdersService();
+    private restaurantService = new RestaurantService();
     private address = getServerAddress();
 
     async getStaff(req: Request, res: Response) {
@@ -23,6 +26,18 @@ export class ManagerController {
                     isWorking: sd.isWorking, 
                 }
             })})
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            return res.status(500).json({message});
+        }
+    }
+
+    async getRestaurantInfo(req: Request, res: Response) {
+        try {
+            const info = await this.restaurantService.getRestaurantInfo();
+            const openingHours = await this.restaurantService.getOpeningHours();
+            return res.status(200).json({...info, openingHours});
         } catch (err) {
             console.log(err);
             const message = err instanceof Error ? err.message : 'Unknown error';
