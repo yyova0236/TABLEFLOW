@@ -8,14 +8,14 @@ import {IOpeningHours} from "@/db";
 // --- Restaurant data ---
 export const restaurantData: Partial<IRestaurant> = {
   name: "Restaurant",
-  description: "Restaurant description",
-  street: "Street street",
-  houseNumber: "67B",
-  postalCode: "45378",
-  city: "City",
-  country: "Great Britain",
-  fax: "34241/2423",
-  phone: "23422/3434",
+  description: "Welcome to TableFlow – your premier dining destination in Aachen! Enjoy a diverse menu inspired by Mediterranean flavors, Italian classics, and beloved German dishes. Whether you're here for an intimate dinner, a business meeting, or a special celebration, our team is dedicated to making your experience unforgettable with fresh ingredients, warm hospitality and a cozy atmosphere.",
+  street: "Ahornstraße",
+  houseNumber: "55",
+  postalCode: "52074",
+  city: "Aachen",
+  country: "Germany",
+  fax: "+49 241 765 4321",
+  phone: "+49 241 123 4567",
   email: "restaurant@example.com"
 }
 
