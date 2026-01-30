@@ -33,11 +33,11 @@ export const categories: Partial<IMenuCategory>[] = [
 
 // --- Tables ---
 export const tables: Partial<ITable>[] = [
-  { name: "T1", seats: 2, label: "High comfort chairs" },
-  { name: "T2", seats: 4, label: "Balcony" },
-  { name: "T3", seats: 6 },
-  { name: "T4", seats: 2 },
-  { name: "T5", seats: 4 },
+  { name: "1", seats: 2, label: "High comfort chairs" },
+  { name: "2", seats: 4, label: "Balcony" },
+  { name: "3", seats: 6 },
+  { name: "4", seats: 2 },
+  { name: "5", seats: 4 },
 ];
 
 // --- DishTags ---

@@ -371,11 +371,11 @@ async function seed() {
 
 
   // --- Bookings ---
-  const t1 = await TableModel.findOne({ name: "T1" });
-  const t2 = await TableModel.findOne({ name: "T2" });
+  const t1 = await TableModel.findOne({ name: "1" });
+  const t2 = await TableModel.findOne({ name: "2" });
 
   if (!t1 || !t2) {
-    throw new Error("Tables T1 or T2 not found. Seed aborted.");
+    throw new Error("Tables 1 or 2 not found. Seed aborted.");
   }
 
   const bookings = [
