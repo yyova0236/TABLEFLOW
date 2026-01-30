@@ -24,5 +24,5 @@ router.post('/menu/categories/', auth, controller.createCategory.bind(controller
 router.get('/orders/', auth, controller.getOrders.bind(controller));
 
 router.get('/restaurant-info', auth, controller.getRestaurantInfo.bind(controller));
-
+router.put('/restaurant-info', auth, controller.updateRestaurantInfo.bind(controller));
 export default router;

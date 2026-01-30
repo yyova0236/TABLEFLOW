@@ -44,6 +44,6 @@ export class RestaurantService {
   }
 
   updateRestaurantInfo(payload: RestaurantUpdateDTO): Observable<{message: string}> {
-    return this.http.put<{message: string}>(this.managerBaseUrl, payload);
+    return this.http.put<{message: string}>(this.managerBaseUrl, payload, {withCredentials: true});
   }
 }
