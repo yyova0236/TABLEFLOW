@@ -92,7 +92,11 @@ export class ManagerSettingsComponent implements OnInit {
 
   private isoToTime(value: string): string {
     if (!value) return '';
-    return value.slice(11, 16); // "HH:mm"
+    const date = new Date(value);
+    if (!date) return '';
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes}`; // "HH:mm"
   }
 
   saveChanges(): void {

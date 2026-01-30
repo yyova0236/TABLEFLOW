@@ -1,5 +1,5 @@
 import {OpeningHours, OpeningHoursModel, RestaurantModel} from "@/db";
-import {RestaurantInfo} from "./restaurant.types";
+import {OpeningHoursUpdateRequest, RestaurantInfo, RestaurantUpdateRequest, WeekOpeningHours} from "./restaurant.types";
 import {DayOfWeek} from "@/types";
 
 export class RestaurantRepo {
@@ -14,5 +14,21 @@ export class RestaurantRepo {
     const result = await OpeningHoursModel.findOne({dayOfWeek: day}).lean().exec();
     if (!result) throw new Error("Opening Hours not found");
     return result;
+  }
+
+  async updateRestaurantInfo(data: RestaurantUpdateRequest) {
+    const update = Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined));
+    if (Object.keys(update).length === 0) return await RestaurantModel.findOne();
+    return await RestaurantModel.findOneAndUpdate({}, { $set: update }, { new: true });
+  }
+
+
+  async updateOpeningHours(hours: OpeningHoursUpdateRequest) {
+    const updates = Object.entries(hours).map(
+      ([dayOfWeek, interval]) => OpeningHoursModel.findOneAndUpdate({ dayOfWeek }, interval)
+    );
+
+    await Promise.all(updates);
+    return OpeningHoursModel.find();
   }
 }
