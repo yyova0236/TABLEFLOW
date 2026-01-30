@@ -127,10 +127,12 @@
                   <span class="material-icons-outlined text-base">chair_alt</span>
                   {{ t.seats | translate }}: {{ table.seats }}
                 </span>
-                <span class="flex items-center gap-1">
-                  <span class="material-icons-outlined text-base">article</span>
-                  {{ table.details }}
-                </span>
+                <ng-container *ngIf="table.details">
+                  <span class="flex items-center gap-1">
+                    <span class="material-icons-outlined text-base">article</span>
+                    {{ table.details }}
+                  </span>
+                </ng-container>
               </div>
             </div>
           </div>
