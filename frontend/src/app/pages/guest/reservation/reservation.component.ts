@@ -58,6 +58,23 @@ export class ReservationComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    const saved = this.reservationService.getReservation();
+    if (saved) {
+      this.name = saved.name;
+      this.email = saved.email;
+      this.guests = saved.guests;
+      this.date = saved.date;
+      this.time = saved.time;
+      this.selectedTable = {
+        id: saved.tableId,
+        number: saved.tableNumber,
+        seats: saved.seats,
+        details: saved.tableDetails
+      };
+      this.setMinDate();
+      this.updateMinTime();
+      return;
+    }
     this.initializeDateTime();
   }
 
