@@ -76,23 +76,20 @@
         <!-- Container with fixed height and scroll -->
         <div class="mb-6 h-64 sm:h-80 lg:h-[400px] overflow-y-auto pr-2 custom-scrollbar">
           
+          <!-- Error state -->
+          <div *ngIf="!showTables && !loading && error" class="flex flex-col items-center justify-center h-full">
+            <span class="material-icons-outlined text-red-500 text-[60px] sm:text-[82px]">error_outline</span>
+            <p class="text-red-500 text-center mt-4 px-2 text-sm sm:text-base">{{ error }}</p>
+          </div>
           <!-- Placeholder with icon -->
-          <div *ngIf="!showTables" class="flex flex-col items-center justify-center h-full">
+          <div *ngIf="!showTables && !loading && !error" class="flex flex-col items-center justify-center h-full">
             <span class="material-icons-outlined text-g200 animate-float text-[100px] sm:text-[120px]">
               restaurant_menu
             </span>
             <p class="text-g400 text-center mt-4 px-2 text-sm sm:text-base">{{ t.fillDetails | translate }}</p>
           </div>
-
-          <!-- Loading state -->
-          <div *ngIf="loading" class="flex items-center justify-center h-full">
+          <div *ngIf="!showTables && loading" class="flex items-center justify-center h-full">
             <app-loading-animation></app-loading-animation>
-          </div>
-
-          <!-- Error state -->
-          <div *ngIf="error && !loading" class="flex flex-col items-center justify-center h-full">
-            <span class="material-icons-outlined text-red-500 text-[50px] sm:text-[60px]">error_outline</span>
-            <p class="text-red-500 text-center mt-4 px-2 text-sm sm:text-base">{{ error }}</p>
           </div>
 
           <!-- Available tables list -->

@@ -59,7 +59,6 @@ export class ReservationComponent implements OnInit {
 
   ngOnInit() {
     this.initializeDateTime();
-    this.loadNearestTables();
   }
 
   getOpeningTimeForDate(dateStr: string): string {
@@ -270,30 +269,46 @@ export class ReservationComponent implements OnInit {
   onGuestsChange() {
     const value = Number(this.guests);
     if (!Number.isFinite(value) || value < 1) {
-      this.guests = 1;
+      this.showTables = false;
+      return;
     } else {
       this.guests = Math.floor(value);
+      if (this.date && this.time) {
+        this.checkDateAndTimeComplete();
+      }
     }
-    this.checkDateAndTimeComplete();
   }
 
   checkDateAndTimeComplete() {
+    if (!(this.name && this.email && this.guests > 0 && this.date && this.time)) {
+      this.showTables = false;
+      return;
+    }
+
     if (this.date && this.isRestaurantClosed(this.date)) {
       if (this.lastClosedToastDate !== this.date) {
         this.toastService.show('Restaurant is closed on this date. Please choose another date.', 'error');
         this.lastClosedToastDate = this.date;
       }
       this.showTables = false;
+      this.error = 'Restaurant is closed on this date.';
       return;
     } else {
       this.lastClosedToastDate = null;
     }
 
-    if (this.date && this.time) {
-      this.loadAvailableTables();
-    } else {
+    // check if time within working hours
+    const openTime = this.getOpeningTimeForDate(this.date);
+    const closeTime = this.getClosingTimeForDate(this.date);
+    if (this.time < openTime || this.time >= closeTime) {
+      this.toastService.show('Restaurant is closed at this time. Please choose another time.', 'error');
       this.showTables = false;
+      this.error = 'Restaurant is closed at this time.';
+      return;
     }
+
+    this.error = '';
+    this.loadAvailableTables();
   }
 
   checkFormComplete() {
@@ -321,28 +336,34 @@ export class ReservationComponent implements OnInit {
     this.reservationService.getAvailableBookings(datetime).subscribe({
       next: (response) => {
         console.log('Available bookings response:', response);
-        
         // group tables
         const uniqueTables = new Map<string, Table>();
-        
         response.bookings.forEach((slot: AvailabilityWindow) => {
           if (slot.table.id && !uniqueTables.has(slot.table.id)) {
             uniqueTables.set(slot.table.id, slot.table);
           }
         });
-        
-        this.availableTables = Array.from(uniqueTables.values());
+        this.availableTables = Array.from(uniqueTables.values()).filter(table => table.seats >= this.guests);
         this.showTables = true;
         this.loading = false;
-        
         if (this.availableTables.length === 0) {
           this.error = 'No available tables for this time';
+          this.showTables = false;
+        } else {
+          this.error = '';
         }
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         this.loading = false;
         this.availableTables = [];
         this.showTables = false;
+        if (err.status === 400) {
+          const message = err.error?.error || err.error?.message || 'Restaurant is closed at the selected time.';
+          this.error = message;
+        } else {
+          this.toastService.show('Something went wrong. Please try again.', 'error');
+          this.error = 'Something went wrong. Please try again.';
+        }
       }
     });
   }
