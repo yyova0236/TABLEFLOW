@@ -39,7 +39,9 @@ export class ManagerTablesComponent implements OnInit {
     this.loading = true;
     this.tableService.getTables().subscribe({
       next: (res) => {
-        this.tables = res.tables.map(t => ({ ...t, isEditing: false }));
+        this.tables = res.tables
+          .map(t => ({ ...t, isEditing: false }))
+          .sort((a, b) => Number(a.name) - Number(b.name));
         this.loading = false;
       },
       error: (err) => {

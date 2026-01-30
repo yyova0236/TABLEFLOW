@@ -152,10 +152,16 @@ export class ManagerMenuComponent implements OnInit {
   }
 
   deleteDish(category: EditableCategory, dish: EditableDish) {
+    if (dish.id.startsWith('temp-')) {
+      category.dishes = category.dishes.filter(d => d.id !== dish.id);
+      this.toast.show(`${dish.name || 'Dish'} removed`, 'success');
+      return;
+    }
     this.menuService.deleteDish(dish.id).subscribe({
       next: (res) => {
         this.toast.show(res.message || `${dish.name} deleted`, 'success');
-        category.dishes = category.dishes.filter(d => d.id !== dish.id);      },
+        category.dishes = category.dishes.filter(d => d.id !== dish.id);
+      },
       error: (err) => {
         const msg = err?.error?.message || 'Failed to delete the dish';
         this.toast.show(msg, 'error');
