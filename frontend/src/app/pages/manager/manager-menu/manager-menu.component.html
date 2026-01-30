@@ -118,16 +118,27 @@
                     placeholder="Dish name"
                   />
                   <div class="flex items-center gap-1 w-full sm:w-auto sm:flex-shrink-0 sm:justify-end">
-                    <input
-                      type="number"
-                      [(ngModel)]="dish.price"
-                      class="flex-1 sm:flex-none sm:w-[100px] px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                      min="0"
-                      step="0.5"
-                      placeholder="Price"
-                    />
-                    <span class="material-icons-outlined text-g500 text-lg flex-shrink-0">euro</span>
-                  </div>
+                      <input
+                        type="number"
+                        [(ngModel)]="dish.prepTimeMinutes"
+                        class="flex-1 sm:flex-none sm:w-[120px] px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        min="1"
+                        step="1"
+                        placeholder="Prep time (min)"
+                      />
+                      <span class="material-icons-outlined text-g500 text-lg flex-shrink-0">timer</span>
+                    </div>
+                    <div class="flex items-center gap-1 w-full sm:w-auto sm:flex-shrink-0 sm:justify-end">
+                      <input
+                        type="number"
+                        [(ngModel)]="dish.price"
+                        class="flex-1 sm:flex-none sm:w-[60px] px-3 py-2 rounded border border-stroke text-sm focus:outline-none focus:ring-[0.6px] focus:ring-g600 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        min="0"
+                        step="0.5"
+                        placeholder="Price"
+                      />
+                      <span class="material-icons-outlined text-g500 text-lg flex-shrink-0">euro</span>
+                    </div>
                 </div>
               
                 <textarea
@@ -181,7 +192,13 @@
               />
               <div class="flex-1 flex flex-col gap-2 md:gap-1 justify-center">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-                  <p class="text-md font-medium text-g600 truncate">{{ dish.name || 'No name' }}</p>
+                  <p class="text-md font-medium text-g600 truncate">
+                    <span>{{ (dish.name || 'No name') }}</span>
+                    <ng-container *ngIf="dish.prepTimeMinutes">
+                      <span class="text-g600" style="margin-left: 0.5rem; margin-right: 0.5rem;">|</span>
+                      <span class="text-g600">{{ dish.prepTimeMinutes }} min</span>
+                    </ng-container>
+                  </p>
                   <span class="text-sm sm:text-md text-g600 font-medium flex-shrink-0">{{ dish.price | number:'1.2-2' }} €</span>
                 </div>
                 <p class="text-xs sm:text-sm font-regular text-g500 line-clamp-2">

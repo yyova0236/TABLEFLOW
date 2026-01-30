@@ -6,6 +6,7 @@ export type DishDTO = {
   category: string;
   tags: string[];
   description: string;
+  prepTimeMinutes: number;
 }
 
 export type DishDetailsDTO = {
