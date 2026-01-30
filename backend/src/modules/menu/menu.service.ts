@@ -39,6 +39,7 @@ export class MenuService {
       category: categoryName,
       tags,
       description: dish.description,
+      prepTimeMinutes: dish.prepTimeMinutes
     };
   }
 

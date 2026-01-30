@@ -11,6 +11,7 @@ export interface DishDTO {
   category: string;
   tags: string[];
   description: string;
+  prepTimeMinutes?: number;
 }
 
 export interface DishDetailsDTO {
@@ -21,7 +22,7 @@ export interface DishDetailsDTO {
   providedIn: 'root'
 })
 export class MenuService {
-  private menuBaseUrl = `${environment.apiUrl}/menu`;  // environment.apiUrl вже має /api
+  private menuBaseUrl = `${environment.apiUrl}/menu`;
   private managerBaseUrl = `${environment.apiUrl}/manager/menu`; 
 
   constructor(private http: HttpClient) {}

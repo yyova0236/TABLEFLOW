@@ -9,6 +9,7 @@ interface EditableDish extends DishDTO {
   isNew?: boolean;
   photoFile?: File | null;
   photoPreview?: string | null;
+  prepTimeMinutes?: number;
 }
 
 interface EditableCategory {
@@ -58,6 +59,7 @@ export class ManagerMenuComponent implements OnInit {
         if (response?.dishes) {
           this.categories[index].dishes = response.dishes.map(dish => ({
             ...dish,
+            prepTimeMinutes: dish.prepTimeMinutes,
             editing: false,
             photoFile: null,
             photoPreview: null
@@ -130,6 +132,7 @@ export class ManagerMenuComponent implements OnInit {
       category: category.name,
       tags: [],
       description: '',
+      prepTimeMinutes: 10,
       editing: true,
       isNew: true,
       photoFile: null,
