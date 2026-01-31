@@ -2,7 +2,7 @@
   
   <!-- category nav -->
   <div class="sticky bg-white top-[76px] sm:top-[92px] z-40">
-    <div class="max-w-[1200px] mx-auto py-4 px-6 lg:px-0">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-8 py-4">
       <div class="flex gap-4 pr-2 overflow-x-auto scrollbar-hide">
         <button 
           *ngFor="let category of categories"
@@ -23,7 +23,7 @@
   </div>
 
   <!-- menu -->
-  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto pt-6 pb-10 px-6 lg:px-0">
+  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto px-4 sm:px-8 pt-6 pb-10">
     
     <!-- categories navigation -->
     <section *ngFor="let category of categories" [id]="category.id" class="scroll-mt-[140px]">
