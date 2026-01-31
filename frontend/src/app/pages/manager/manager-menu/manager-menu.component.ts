@@ -50,6 +50,7 @@ export class ManagerMenuComponent implements OnInit {
         if (response?.dishes) {
           this.categories[index].dishes = response.dishes.map(dish => ({
             ...dish,
+            prepTimeMinutes: dish.prepTimeMinutes,
             editing: false,
             photoFile: null,
             photoPreview: null
@@ -122,6 +123,7 @@ export class ManagerMenuComponent implements OnInit {
       category: category.name,
       tags: [],
       description: '',
+      prepTimeMinutes: 10,
       editing: true,
       isNew: true,
       photoFile: null,
@@ -150,10 +152,16 @@ export class ManagerMenuComponent implements OnInit {
   }
 
   deleteDish(category: EditableCategory, dish: EditableDish) {
+    if (dish.id.startsWith('temp-')) {
+      category.dishes = category.dishes.filter(d => d.id !== dish.id);
+      this.toast.show(`${dish.name || 'Dish'} removed`, 'success');
+      return;
+    }
     this.menuService.deleteDish(dish.id).subscribe({
       next: (res) => {
         this.toast.show(res.message || `${dish.name} deleted`, 'success');
-        category.dishes = category.dishes.filter(d => d.id !== dish.id);      },
+        category.dishes = category.dishes.filter(d => d.id !== dish.id);
+      },
       error: (err) => {
         const msg = err?.error?.message || 'Failed to delete the dish';
         this.toast.show(msg, 'error');

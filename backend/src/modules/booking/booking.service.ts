@@ -130,6 +130,7 @@ export class BookingService {
       bookingCode,
     });
 
+    const emailLocale = 'en-US';
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; 
     const restaurant = await this.restaurantRepo.getInfo();
     const address = `${restaurant.street} ${restaurant.houseNumber}, ${restaurant.city}, ${restaurant.postalCode}, ${restaurant.country}`;
@@ -141,8 +142,8 @@ export class BookingService {
       tableName: table.name,
       tableDetails: table.label ?? undefined,
       bookingCode,
-      date: formatDate(start, locale, timeZone),
-      time: formatTime(start, locale, timeZone),
+      date: formatDate(start, emailLocale, timeZone),
+      time: formatTime(start, emailLocale, timeZone),
       restaurantAddress: address,
       url: getClientAddress()
     })
@@ -160,6 +161,8 @@ export class BookingService {
     if (!table) throw new Error("Booking contains invalid data");
     await this.repo.deleteBooking(bookingCode);
 
+    // Force English locale for email
+    const emailLocale = 'en-US';
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; 
     const restaurant = await this.restaurantRepo.getInfo();
     const address = `${restaurant.street} ${restaurant.houseNumber}, ${restaurant.city}, ${restaurant.postalCode}, ${restaurant.country}`;
@@ -171,8 +174,8 @@ export class BookingService {
       tableName: table.name,
       tableDetails: table.label ?? undefined,
       bookingCode,
-      date: formatDate(booking.start, locale, timeZone),
-      time: formatTime(booking.start, locale, timeZone),
+      date: formatDate(booking.start, emailLocale, timeZone),
+      time: formatTime(booking.start, emailLocale, timeZone),
       restaurantAddress: address,
       url: getClientAddress()
     })
