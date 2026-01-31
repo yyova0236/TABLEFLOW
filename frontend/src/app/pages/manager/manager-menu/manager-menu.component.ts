@@ -1,16 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { MenuService, DishDTO } from '../../../services/menu.service';
+import { MenuService, EditableDish } from '../../../services/menu.service';
 import { ToastService } from '@/app/shared/services/toast.service';
-
-
-interface EditableDish extends DishDTO {
-  editing?: boolean;
-  isNew?: boolean;
-  photoFile?: File | null;
-  photoPreview?: string | null;
-  prepTimeMinutes?: number;
-}
 
 interface EditableCategory {
   id: string;
@@ -147,8 +138,17 @@ export class ManagerMenuComponent implements OnInit {
   }
 
   stopEditDish(dish: EditableDish) {
-    dish.editing = false;
-    dish.isNew = false;
+    this.menuService.updateDish(dish.id, dish).subscribe({
+      next: (res) => {
+        console.log(res.message || `${dish.name} updated`);
+        dish.editing = false;
+        dish.isNew = false;
+      },
+      error: (err) => {
+        const msg = err?.error?.message || 'Failed to update the dish';
+        this.toast.show(msg, 'error');
+      }
+    });
   }
 
   deleteDish(category: EditableCategory, dish: EditableDish) {

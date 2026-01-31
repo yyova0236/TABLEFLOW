@@ -44,3 +44,30 @@ export interface UpdateCategoryRequest {
     id: string;
     name: string;
 }
+
+// ========================== DISHES =========================
+
+export interface UpdateDishRequest {
+    id: string;
+    name?: string;
+    price?: number;
+    photoUrl?: string;
+    category?: string;
+    tags?: string[];
+    description?: string;
+    prepTimeMinutes?: number;
+}
+
+export interface UpdateDishData extends Omit<UpdateDishRequest, "tags" | "category"> {
+    categoryId?: string;
+}
+
+export interface Tag {
+  id: string;
+  name: string;
+}
+
+export interface DishTag {
+  dishId: string;
+  tagId: string;
+}
