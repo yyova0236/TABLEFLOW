@@ -245,4 +245,22 @@ export class ManagerController {
             return res.status(500).json({message});
         }
     }
+
+    async updateDish(req: Request, res: Response) {
+        try {
+            const { dishId } = req.params;
+            const data = req.body;
+
+            if (!dishId) return res.status(400).json({message: "Dish id is needed to update the dish"});
+            if (!data) return res.status(400).json({message: "Data to update must be specified"});
+
+            const dish = await this.managerService.updateDish({id: dishId, ...data});
+            return res.status(200).json({ dish, message: "The dish has been updated successfully!" });
+        } catch (err) {
+            console.log(err);
+            const message = err instanceof Error ? err.message : 'Unknown error';
+            if (err instanceof InvalideIdError) return res.status(400).json({message});
+            return res.status(500).json({message});
+        }
+    }
 }

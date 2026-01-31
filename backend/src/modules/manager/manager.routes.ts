@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { ManagerController } from './manager.controller';
 import { auth } from "@/middleware/auth";
-import { uploadAvatar } from "@/middleware/upload";
+import { uploadAvatar, uploadDishPhoto } from "@/middleware/upload";
 
 const router = Router();
 const controller = new ManagerController();
@@ -19,6 +19,7 @@ router.delete('/menu/dishes/:dishId', auth, controller.deleteDish.bind(controlle
 
 router.delete('/menu/categories/:categoryId', auth, controller.deleteCategory.bind(controller));
 router.put('/menu/categories/:categoryId', auth, controller.updateCategory.bind(controller));
+router.put('/menu/dishes/:dishId', [auth, uploadDishPhoto.single("dish") as any], controller.updateDish.bind(controller));
 router.post('/menu/categories/', auth, controller.createCategory.bind(controller));
 
 router.get('/orders/', auth, controller.getOrders.bind(controller));

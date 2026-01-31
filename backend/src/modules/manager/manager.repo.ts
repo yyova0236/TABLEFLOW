@@ -1,7 +1,8 @@
-import { Dish, DishModel, IDish, MenuCategoryModel, OrderItemsModel, Staff, StaffModel, Table, TableModel } from "@/db";
+import { Dish, Dish_DishTagModel, DishModel, DishTagModel, IDish, MenuCategoryModel, OrderItemsModel, Staff, StaffModel, Table, TableModel } from "@/db";
 import mongoose, {ClientSession} from 'mongoose';
 import {InvalideIdError, UserDoesNotExistError, NotFoundError} from "@/utils/errors";
-import { CreateCategoryRequest, CreateTableRequest, CreateUserData, UpdateCategoryRequest, UpdateTableRequest } from "./manager.types";
+import { CreateCategoryRequest, CreateTableRequest, CreateUserData, UpdateCategoryRequest, UpdateDishData, UpdateTableRequest, Tag } from "./manager.types";
+import { OrderItemStatus } from "@/db/enums";
 
 export class ManagerRepo {
 
@@ -41,8 +42,22 @@ export class ManagerRepo {
         }));
     }
 
+    async findCategoryByName(name: string) {
+        const row = await MenuCategoryModel.findOne({name});
+        if (!row) return;
+        return {id: row._id.toString(), ...(row.toObject)};
+    }
+
+    async findTagsByNames(names: string[]): Promise<Tag[]> {
+        const tags = await DishTagModel.find({ name: { $in: names } }).exec();
+        return tags.map(t => ({
+            ...t.toObject(),
+            id: t._id.toString() 
+        }))
+    }
+
     async isDishInOrderItems(id: string): Promise<boolean> {
-        const count = await OrderItemsModel.countDocuments({ dishId: id });
+        const count = await OrderItemsModel.countDocuments({ dishId: id, status: OrderItemStatus.preparing });
         return count > 0;
     }
 
@@ -97,6 +112,10 @@ export class ManagerRepo {
         }
     }
 
+    async deleteAllTagsForDish(dishId: string){
+        return await Dish_DishTagModel.deleteMany({dishId});
+    }
+
     async createStaff(data: CreateUserData): Promise<string> {
         const staff = await StaffModel.create(data);
         return staff._id.toString();
@@ -110,6 +129,18 @@ export class ManagerRepo {
     async createCategory(data: CreateCategoryRequest) {
         const category = await MenuCategoryModel.create(data);
         return category._id.toString();
+    }
+
+    async createTag(name: string): Promise<string> {
+        const newTag = await DishTagModel.create({ name });
+        return newTag._id.toString();
+    }
+
+    async createTagsForDish(dishId: string, tagIds: string[]): Promise<void> {
+        if (!tagIds || tagIds.length === 0) return;
+
+        const dishTags = tagIds.map(tagId => ({ dishId, tagId }));
+        await Dish_DishTagModel.insertMany(dishTags);
     }
 
     async updateTable(data: UpdateTableRequest) {
@@ -126,5 +157,18 @@ export class ManagerRepo {
     async updateCategory(data: UpdateCategoryRequest) {
         const category = await MenuCategoryModel.findByIdAndUpdate(data.id, {name: data.name}, {new: true});
         return category;
+    }
+
+    async updateDish(data: UpdateDishData) {
+        const update: Partial<UpdateDishData> = {};
+        if (data.name !== undefined) update.name = data.name;
+        if (data.price !== undefined) update.price = data.price;
+        if (data.photoUrl !== undefined) update.photoUrl = data.photoUrl;
+        if (data.categoryId !== undefined) update.categoryId = data.categoryId;
+        if (data.description !== undefined) update.description = data.description;
+        if (data.prepTimeMinutes !== undefined) update.prepTimeMinutes = data.prepTimeMinutes;
+
+        const dish = await DishModel.findByIdAndUpdate(data.id, update, { new: true });
+        return dish;
     }
 }

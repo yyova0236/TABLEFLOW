@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
 import { ManagerRepo } from "./manager.repo";
 import { generateRandomeCode } from "@/utils/generator";
-import { CreateTableRequest, CreateUserRequest, CreateUserResponse, UpdateTableRequest, UpdateCategoryRequest, CreateCategoryRequest } from "./manager.types";
-import { UserAlreadyExistsError, ResourceIsBusyError } from "@/utils/errors";
+import { CreateTableRequest, CreateUserRequest, CreateUserResponse, UpdateTableRequest, UpdateCategoryRequest, CreateCategoryRequest, UpdateDishRequest, UpdateDishData } from "./manager.types";
+import { UserAlreadyExistsError, ResourceIsBusyError, InvalideIdError } from "@/utils/errors";
 import {MailerController} from "@/modules/mailer";
 
 export class ManagerService {
@@ -72,6 +72,37 @@ export class ManagerService {
 
     async updateCategory(data: UpdateCategoryRequest) {
         return await this.repo.updateCategory(data);
+    }
+
+    async updateDish(data: UpdateDishRequest) {
+        const inUse = await this.repo.isDishInOrderItems(data.id);
+        if (inUse) throw new ResourceIsBusyError("Dish has been ordered and can not be updated right now");
+        const { tags, category, ...dishData } = data;
+        const typedDishData = dishData as Partial<UpdateDishData>;
+
+        // category
+        if (category) {
+            const categoryObj = await this.repo.findCategoryByName(category);
+            if (!categoryObj) throw new InvalideIdError("Such category does not exist");
+            typedDishData.categoryId = categoryObj.id;
+        }
+        
+        // tags
+        if (data.tags !== undefined && data.tags.length > 0) {
+            const normalizedTags = Array.from(new Set(data.tags.map(tag => tag.trim().toLowerCase()).filter(tag => tag.length > 0)));
+            const existingTags = await this.repo.findTagsByNames(normalizedTags);
+            const tagIds: string[] = [];
+
+            for (const tagName of normalizedTags) {
+                const existing = existingTags.find(t => t.name === tagName);
+                tagIds.push(existing? existing.id:  await this.repo.createTag(tagName));
+            }
+
+            await this.repo.deleteAllTagsForDish(dishData.id);
+            if (tagIds.length > 0) await this.repo.createTagsForDish(dishData.id, tagIds);
+        }
+
+        return await this.repo.updateDish({...typedDishData, id: dishData.id});
     }
 
     async deleteTable(id: string) {

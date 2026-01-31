@@ -2,8 +2,16 @@ import multer from "multer";
 import path from "path";
 import { InvalideIdError } from "@/utils/errors";
 
-const storage = multer.diskStorage({
+const avatarStorage = multer.diskStorage({
   destination: path.join(__dirname, '..', 'public', 'uploads', 'avatars'),
+  filename: (_req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+  },
+});
+
+const dishPhotoStorage = multer.diskStorage({
+  destination: path.join(__dirname, '..', 'public', 'uploads', 'dish'),
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname);
     cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
@@ -28,9 +36,17 @@ const fileFilter: multer.Options["fileFilter"] = (_req, file, cb) => {
 };
 
 export const uploadAvatar = multer({
-  storage,
+  storage: avatarStorage,
   fileFilter,
   limits: {
     fileSize: 5 * 1024 * 1024, // 5MB
   },
 });
+
+export const uploadDishPhoto = multer({
+  storage: dishPhotoStorage,
+  fileFilter,
+  limits: {
+    fileSize: 8 * 1024 * 1024, // 8MB
+  }
+})
