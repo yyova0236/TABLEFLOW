@@ -23,6 +23,7 @@ import { ManagerMenuComponent } from './pages/manager/manager-menu/manager-menu.
 // =======
 import { ManagerComponent } from "./pages/manager/manager.component";
 import { WaiterComponent } from './pages/waiter/waiter.component';
+import { BookingsComponent } from './pages/waiter/bookings/bookings.component';
 // >>>>>>> Stashed changes
 
 const routes: Routes = [
@@ -63,7 +64,9 @@ const routes: Routes = [
       canActivate: [RoleGuard],
       data: { role: 'waiter' },
       children: [
-        { path: '', component: WaiterComponent }
+        { path: 'work-status', component: WaiterComponent },
+        { path: 'bookings', component: BookingsComponent },
+        { path: '', redirectTo: 'bookings', pathMatch: 'full' },
       ]
     },
   // manager routes

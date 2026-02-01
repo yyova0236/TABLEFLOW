@@ -148,6 +148,46 @@
           </div>
         </div>
 
+        <!-- profile menu (waiter) -->
+        <div class="relative" #profileMenu *ngIf="isWaiter() && !isLoginPage">
+          <button
+            (click)="toggleProfileMenu()"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl text-g600 transition-all duration-200">
+            <span class="material-icons-outlined text-3xl sm:text-4xl">account_circle</span>
+            <div class="hidden sm:flex flex-col items-start">
+              <span class="text-sm font-medium leading-tight">{{ getUserName() }}</span>
+              <div class="flex items-center gap-1">
+                <span *ngIf="getUserRole() === 'MANAGER'" class="material-symbols-rounded text-base text-g500">monitor</span>
+                <span *ngIf="getUserRole() === 'WAITER'" class="material-symbols-rounded text-base text-g500">room_service</span>
+                <span *ngIf="getUserRole() === 'KITCHEN'" class="material-symbols-rounded text-base text-g500">skillet</span>
+                <span class="text-xs font-regular text-g500 uppercase tracking-wide">{{ getUserRole() }}</span>
+              </div>
+            </div>
+          </button>
+
+          <div
+            *ngIf="profileOpen"
+            class="absolute right-0 mt-2 flex flex-col items-start gap-1 w-[160px] p-2 rounded-[6px] border border-stroke bg-white shadow-[2px_4px_8px_0_rgba(82,81,82,0.20)] z-20">
+            <a
+              routerLink="/waiter/work-status"
+              (click)="closeProfileMenu()"
+              class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-g500 font-regular rounded-[6px] hover:bg-g000 transition-colors">
+              <span class="material-icons-outlined text-lg">work</span>
+              <span>Work-status</span>
+            </a>
+            <div
+               class="bg-g100 flex-shrink-0 self-stretch"
+               style="height: 0.6px;"></div>
+            <button
+              (click)="logout()"
+              class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-[#E80000] font-regular rounded-[6px] hover:bg-[rgba(232,0,0,0.05)] transition-colors border-none bg-transparent cursor-pointer">
+              <span class="material-icons-outlined text-lg">logout</span>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+
         <button
           *ngIf="!isLoginPage"
           (click)="toggleMenu()"
