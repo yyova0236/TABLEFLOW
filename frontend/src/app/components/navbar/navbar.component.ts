@@ -32,6 +32,7 @@ export class NavbarComponent {
     home: 'NAV.HOME',
     menu: 'NAV.MENU',
     reservation: 'NAV.RESERVATION',
+    bookings: 'NAV.BOOKINGS',
     contacts: 'NAV.CONTACTS',
     orders: 'NAV.ORDERS'
   };

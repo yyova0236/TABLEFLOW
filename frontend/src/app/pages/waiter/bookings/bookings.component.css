@@ -1,0 +1,14 @@
+/* simple responsive styling */
+@media (min-width: 1024px) {
+  .lg\\:flex { display: flex; }
+  .lg\\:hidden { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .lg\\:flex { display: none; }
+  .lg\\:hidden { display: block; }
+}
+
+.flex-1 { flex: 1; }
+.cursor-pointer { cursor: pointer; }
+.transition { transition: all 0.2s ease-in-out; }

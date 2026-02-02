@@ -51,7 +51,13 @@
               routerLinkActive="font-semibold"
               class="text-g600 hover:text-g500 font-regular text-lg
               transition-colors uppercase inline-block min-w-fit">
-              Menu
+              {{ t.menu | translate }}
+            </a>
+            <a routerLink="/waiter/bookings"
+              routerLinkActive="font-semibold"
+              class="text-g600 hover:text-g500 font-regular text-lg
+              transition-colors uppercase inline-block min-w-fit">
+              {{ t.bookings | translate }}
             </a>
             <!-- Add more waiter specific links here if needed -->
           </ng-container>
