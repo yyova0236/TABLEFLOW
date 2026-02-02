@@ -34,11 +34,11 @@ async function seed() {
   await mongoose.connect(DATABASE);
 
   const staff: Partial<IStaff>[] = [
-    { name: "Alice", email: "alice@test.com", passwordHash: await bcrypt.hash("hash1", 10), role: StaffRole.manager },
-    { name: "Bob", email: "bob@test.com", passwordHash: await bcrypt.hash("hash2", 10), role: StaffRole.waiter },
-    { name: "Charlie", email: "charlie@test.com", passwordHash: await bcrypt.hash("hash3", 10), role: StaffRole.waiter },
-    { name: "Dave", email: "dave@test.com", passwordHash: await bcrypt.hash("hash4", 10), role: StaffRole.waiter },
-    { name: "kitchen", email: "kitchen@test.com", passwordHash: await bcrypt.hash("hash5", 10), role: StaffRole.kitchen },
+    { name: "Alice", email: "alice@test.com", passwordHash: await bcrypt.hash("hash1", 10), role: StaffRole.manager, photoUrl: "alice.jpg" },
+    { name: "Bob", email: "bob@test.com", passwordHash: await bcrypt.hash("hash2", 10), role: StaffRole.waiter, photoUrl: "bob.jpg" },
+    { name: "Charlie", email: "charlie@test.com", passwordHash: await bcrypt.hash("hash3", 10), role: StaffRole.waiter, photoUrl: "charlie.jpg" },
+    { name: "Dave", email: "dave@test.com", passwordHash: await bcrypt.hash("hash4", 10), role: StaffRole.waiter, photoUrl: "dave.jpg" },
+    { name: "kitchen", email: "kitchen@test.com", passwordHash: await bcrypt.hash("hash5", 10), role: StaffRole.kitchen, photoUrl: "kitchen.jpg" },
   ];
 
   await MenuCategoryModel.insertMany(categories);
