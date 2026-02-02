@@ -2,7 +2,7 @@
   <div class="bg-white sticky top-[77px] sm:top-[89px] z-30 shadow-sm">
     <div class="max-w-[1264px] mx-auto px-4 sm:px-8 py-4 flex flex-row items-center justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-semibold text-g600">Menu management</h1>
+        <h1 class="text-2xl font-semibold text-g600">{{ 'MANAGER.MENU_MANAGEMENT' | translate }}</h1>
       </div>
       <button
         (click)="addCategory()"
@@ -10,7 +10,7 @@
         matRipple
       >
         <span class="material-symbols-rounded text-[18px]">add_2</span>
-        <span>Add category</span>
+        <span>{{ 'MANAGER.ADD_CATEGORY' | translate }}</span>
       </button>
     </div>
   </div>
@@ -20,7 +20,7 @@
   </div>
 
   <div *ngIf="!isLoading && categories.length === 0" class="max-w-[1264px] mx-auto px-4 sm:px-8 py-16 text-center text-g500">
-    No categories yet. Add the first one to build the menu.
+    {{ 'MANAGER.NO_CATEGORIES' | translate }}
   </div>
 
   <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1264px] mx-auto px-4 sm:px-8 pt-6 pb-10">
@@ -33,7 +33,7 @@
               (blur)="stopEditCategory(category)"
               (keydown.enter)="stopEditCategory(category)"
               class="w-full text-2xl font-semibold text-g600 px-3 py-2 border-b border-stroke focus:outline-none focus:border-g600"
-              placeholder="Category name"
+              [placeholder]="'MANAGER.CATEGORY_NAME' | translate"
             />
           </ng-container>
           <ng-template #categoryTitle>
@@ -41,7 +41,7 @@
               class="text-2xl font-semibold text-g600 cursor-pointer hover:text-g500 transition"
               (click)="startEditCategory(category)"
             >
-              {{ category.name || 'No name' }}
+              {{ category.name || ('MANAGER.NO_NAME' | translate) }}
             </h2>
           </ng-template>
         </div>
@@ -49,7 +49,7 @@
           <button
             (click)="addDish(category)"
             class="w-10 h-10 flex items-center justify-center border-[0.6px] border-stroke rounded hover:bg-g100 text-g600 transition"
-            title="Add dish"
+            [title]="'MANAGER.ADD_DISH' | translate"
             matRipple
           >
             <span class="material-symbols-rounded text-[24px]">
@@ -193,7 +193,7 @@
               <div class="flex-1 flex flex-col gap-2 md:gap-1 justify-center">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
                   <p class="text-md font-medium text-g600 truncate">
-                    <span>{{ (dish.name || 'No name') }}</span>
+                    <span>{{ (dish.name || ('MANAGER.NO_NAME' | translate)) }}</span>
                     <ng-container *ngIf="dish.prepTimeMinutes">
                       <span class="text-g600" style="margin-left: 0.5rem; margin-right: 0.5rem;">|</span>
                       <span class="text-g600">{{ dish.prepTimeMinutes }} min</span>
@@ -225,7 +225,7 @@
           matRipple
         >
           <span class="material-symbols-rounded text-[24px]">add</span>
-          <span>Add dish</span>
+          <span>{{ 'MANAGER.ADD_DISH' | translate }}</span>
         </button>
       </div>
     </section>
@@ -237,7 +237,7 @@
   (click)="scrollToBottom()"
   class="w-14 h-14 flex items-center justify-center rounded-full bg-g600 text-white shadow-lg hover:bg-g500 transition-all hover:scale-110"
   style="position: fixed !important; bottom: 1.5rem !important; right: 1.5rem !important; z-index: 9999 !important;"
-  title="Scroll to bottom"
+  [title]="'MANAGER.SCROLL_TO_BOTTOM' | translate"
   matRipple
 >
   <span class="material-symbols-rounded text-[28px]">arrow_downward</span>
