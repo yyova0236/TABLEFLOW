@@ -46,16 +46,16 @@
               </td>
               <!-- ordered at -->
               <td class="px-6 py-4 text-center">
-                <span class="text-g500">{{ order.orderedAt | date:'HH:mm' }}</span>
+                <span class="text-g500">{{ formatTime(order.orderedAt) }}</span>
               </td>
               <!-- time left -->
               <td class="px-6 py-4 text-center">
                 <div class="flex items-center justify-center gap-2">
-                  <span [class.text-red-600]="order.remainingMinutes <= 0"
-                        [class.text-g500]="order.remainingMinutes > 0"
-                        [class.font-semibold]="order.remainingMinutes <= 0"
-                        [class.font-medium]="order.remainingMinutes > 0">
-                    {{ getTimeDisplay(order.remainingMinutes) }}
+                  <span [class.text-accent-error]="isOvertime(order.orderedAt, order.preparationTime)"
+                        [class.text-g500]="!isOvertime(order.orderedAt, order.preparationTime)"
+                        [class.font-semibold]="isOvertime(order.orderedAt, order.preparationTime)"
+                        [class.font-medium]="!isOvertime(order.orderedAt, order.preparationTime)">
+                    {{ getTimeElapsed(order.orderedAt, order.preparationTime) }}
                   </span>
                 </div>
               </td>
