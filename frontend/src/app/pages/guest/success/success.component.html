@@ -13,11 +13,11 @@
       </div>
 
       <!-- Title -->
-      <h1 class="text-2xl md:text-3xl font-semibold mb-2 text-center">{{ name }}, your table is booked!</h1>
+      <h1 class="text-2xl md:text-3xl font-semibold mb-2 text-center">{{ name }}, {{ 'SUCCESS.TITLE' | translate }}</h1>
       <p class="text-medium text-g500 font-regular mb-6 text-center">
-        We've sent a confirmation email with your booking code to: 
+        {{ 'SUCCESS.CONFIRMATION_TEXT' | translate }} 
         <span class="font-medium text-g600">{{ email }}</span>. 
-        <br> Please show this code when you arrive at the restaurant.
+        <br> {{ 'SUCCESS.CONFIRMATION_NOTE' | translate }}
       </p>
 
       <!-- Booking Code -->
@@ -26,7 +26,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">lock</span>
             <div>
-              <p class="text-sm text-g500">Booking code</p>
+              <p class="text-sm text-g500">{{ 'SUCCESS.BOOKING_CODE_LABEL' | translate }}</p>
               <p class="text-xl font-semibold text-g600 tracking-wider">{{ bookingCode }}</p>
             </div>
           </div>
@@ -35,13 +35,13 @@
             class="px-4 py-2 border border-stroke rounded hover:bg-hover transition-colors text-sm"
             matRipple>
             <span class="material-icons-outlined text-base align-middle">content_copy</span>
-            Copy
+            {{ 'SUCCESS.COPY_BTN' | translate }}
           </button>
         </div>
       </div>
 
       <!-- Reservation Details -->
-      <h2 class="text-lg font-semibold mb-3">Reservation details</h2>
+      <h2 class="text-lg font-semibold mb-3">{{ 'SUCCESS.RESERVATION_DETAILS' | translate }}</h2>
       <div class="mb-6">
         <div class="flex flex-col gap-4">
             
@@ -49,8 +49,8 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">table_restaurant</span>
             <div>
-              <p class="text-sm text-g500">Table</p>
-              <p class="font-medium text-g600">Table {{ tableNumber }}</p>
+              <p class="text-sm text-g500">{{ 'SUCCESS.TABLE_LABEL' | translate }}</p>
+              <p class="font-medium text-g600">{{ 'SUCCESS.TABLE_LABEL' | translate }}{{ tableNumber }}</p>
             </div>
           </div>
 
@@ -58,8 +58,8 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">chair_alt</span>
             <div>
-              <p class="text-sm text-g500">Seats</p>
-              <p class="font-medium text-g600">{{ guests }} {{ guests === 1 ? 'person' : 'people' }}</p>
+              <p class="text-sm text-g500">{{ 'SUCCESS.SEATS_LABEL' | translate }}</p>
+              <p class="font-medium text-g600">{{ guests }} {{ guests === 1 ? ('SUCCESS.PERSON' | translate) : ('SUCCESS.PEOPLE' | translate) }}</p>
             </div>
           </div>
 
@@ -67,7 +67,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">event</span>
             <div>
-              <p class="text-sm text-g500">Date</p>
+              <p class="text-sm text-g500">{{ 'SUCCESS.DATE_LABEL' | translate }}</p>
               <p class="font-medium text-g600">{{ date | date:'dd.MM.yyyy' }}</p>
             </div>
           </div>
@@ -76,7 +76,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">schedule</span>
             <div>
-              <p class="text-sm text-g500">Time</p>
+              <p class="text-sm text-g500">{{ 'SUCCESS.TIME_LABEL' | translate }}</p>
               <p class="font-medium text-g600">{{ time }}</p>
             </div>
           </div>
@@ -85,7 +85,7 @@
           <div class="flex items-center gap-3" *ngIf="tableDetails">
             <span class="material-icons-outlined text-2xl text-g600">article</span>
             <div *ngIf="tableDetails">
-              <p class="text-sm text-g500">Details</p>
+              <p class="text-sm text-g500">{{ 'SUCCESS.DETAILS_LABEL' | translate }}</p>
               <p class="font-medium text-g600">{{ tableDetails }}</p>
             </div>
           </div>
@@ -94,7 +94,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">location_on</span>
             <div>
-              <p class="text-sm text-g500">Address</p>
+              <p class="text-sm text-g500">{{ 'SUCCESS.ADDRESS_LABEL' | translate }}</p>
               <p class="font-medium text-g600">{{ restaurantAddress || 'Loading...' }}</p>
             </div>
           </div>

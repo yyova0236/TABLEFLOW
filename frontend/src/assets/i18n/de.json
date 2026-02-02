@@ -54,9 +54,53 @@
     "CANCEL_BOOKING_BTN": "Buchung stornieren",
     "NEED_HELP": "Benötigen Sie Hilfe? Kontaktieren Sie uns unter"
   },
+  "SUCCESS": {
+    "TITLE": "Ihr Tisch ist gebucht!",
+    "CONFIRMATION_TEXT": "Wir haben eine Bestätigungsemail mit Ihrem Buchungscode gesendet an:",
+    "CONFIRMATION_NOTE": "Bitte zeigen Sie diesen Code bei Ihrer Ankunft im Restaurant vor.",
+    "BOOKING_CODE_LABEL": "Buchungscode",
+    "RESERVATION_DETAILS": "Reservierungsdetails",
+    "TABLE_LABEL": "Tisch",
+    "SEATS_LABEL": "Sitze",
+    "PERSON": "Person",
+    "PEOPLE": "Personen",
+    "DATE_LABEL": "Datum",
+    "TIME_LABEL": "Uhrzeit",
+    "DETAILS_LABEL": "Details",
+    "ADDRESS_LABEL": "Adresse",
+    "COPY_BTN": "Kopieren"
+  },
+  "CONTACTS": {
+    "TITLE": "Kontaktieren Sie uns",
+    "ADDRESS_LABEL": "Adresse",
+    "PHONE_LABEL": "Telefon",
+    "EMAIL_LABEL": "E-Mail",
+    "OPENING_HOURS": "Öffnungszeiten",
+    "OPEN_IN_MAPS": "In Karten öffnen",
+    "CALL": "Anrufen",
+    "SEND_EMAIL": "E-Mail senden"
+  },
+  "MENU": {
+    "PRICE": "Preis",
+    "PREPARATION_TIME": "Zubereitungszeit",
+    "DESCRIPTION": "Beschreibung",
+    "LOADING_DESCRIPTION": "Beschreibung wird geladen..."
+  },
+  "REVIEW": {
+    "BACK": "Zurück",
+    "CONFIRM_BOOKING": "Buchung bestätigen"
+  },
   "KITCHEN": {
     "ORDERS": "Bestellungen",
-    "LOADING": "Wird geladen..."
+    "LOADING": "Wird geladen...",
+    "TITLE": "Küchenbefehle",
+    "SUBTITLE": "Eingehende Bestellungen zum Zubereiten",
+    "TABLE_HEADER": "Tisch",
+    "QUANTITY_HEADER": "Anzahl",
+    "DISH_HEADER": "Gericht",
+    "ORDERED_AT_HEADER": "Bestellt um",
+    "TIME_LEFT_HEADER": "Verstrichene Zeit",
+    "NO_ORDERS": "Keine Bestellungen"
   },
   "MANAGER": {
     "LOADING": "Wird geladen...",
@@ -75,6 +119,27 @@
     "ORDERED_AT_HEADER": "Bestellt um",
     "STATUS_HEADER": "Status",
     "TIME_LEFT_HEADER": "Verstrichene Zeit",
-    "STAFF_TITLE": "Mitarbeiterverwaltung"
+    "STAFF_TITLE": "Mitarbeiterverwaltung",
+    "SEARCH_PLACEHOLDER": "Suche nach Name oder E-Mail",
+    "ADD_EMPLOYEE": "Mitarbeiter hinzufügen",
+    "WORKING": "Arbeitet",
+    "NOT_WORKING": "Arbeitet nicht",
+    "DELETE": "Löschen",
+    "ADD_NEW_EMPLOYEE": "Neuen Mitarbeiter hinzufügen",
+    "PHOTO": "Foto",
+    "CHOOSE_PHOTO": "Foto wählen",
+    "REMOVE_PHOTO": "Foto entfernen",
+    "NAME": "Name",
+    "EMAIL": "E-Mail",
+    "ROLE": "Rolle",
+    "MANAGER": "Manager",
+    "WAITER": "Kellner",
+    "KITCHEN": "Küche",
+    "CANCEL": "Abbrechen",
+    "SAVE": "Speichern",
+    "DELETE_EMPLOYEE": "Mitarbeiter löschen",
+    "DELETE_CONFIRM": "Sind Sie sicher, dass Sie diesen Mitarbeiter löschen möchten?",
+    "EMPLOYEE_NAME": "Mitarbeitername",
+    "EMPLOYEE_ROLE": "Rolle"
   }
 }
