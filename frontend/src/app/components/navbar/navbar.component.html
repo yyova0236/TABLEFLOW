@@ -120,7 +120,8 @@
           <button
             (click)="toggleProfileMenu()"
             class="flex items-center gap-2 px-3 py-2 rounded-xl text-g600 transition-all duration-200">
-            <span class="material-icons-outlined text-3xl sm:text-4xl">account_circle</span>
+            <img *ngIf="getUserPhotoUrl()" [src]="getUserPhotoUrl()" alt="Profile" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover">
+            <span *ngIf="!getUserPhotoUrl()" class="material-icons-outlined text-3xl sm:text-4xl">account_circle</span>
             <div class="hidden sm:flex flex-col items-start">
               <span class="text-sm font-medium leading-tight">{{ getUserName() }}</span>
               <div class="flex items-center gap-1">
