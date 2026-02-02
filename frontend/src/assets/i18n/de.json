@@ -120,7 +120,7 @@
     "STATUS_HEADER": "Status",
     "TIME_LEFT_HEADER": "Verstrichene Zeit",
     "STAFF_TITLE": "Mitarbeiterverwaltung",
-    "SEARCH_PLACEHOLDER": "Suche nach Name oder E-Mail",
+    "SEARCH_PLACEHOLDER": "Suche nach Name, E-Mail oder Rolle",
     "ADD_EMPLOYEE": "Mitarbeiter hinzufügen",
     "WORKING": "Arbeitet",
     "NOT_WORKING": "Arbeitet nicht",

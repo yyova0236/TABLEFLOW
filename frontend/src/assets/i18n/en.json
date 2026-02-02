@@ -120,7 +120,7 @@
     "STATUS_HEADER": "Status",
     "TIME_LEFT_HEADER": "Time Elapsed",
     "STAFF_TITLE": "Staff Management",
-    "SEARCH_PLACEHOLDER": "Search by name or email",
+    "SEARCH_PLACEHOLDER": "Search by name, email or role",
     "ADD_EMPLOYEE": "Add employee",
     "WORKING": "Working",
     "NOT_WORKING": "Not working",

@@ -10,7 +10,7 @@
       <span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-g300 text-[20px]">search</span>
         <input
           type="text"
-          placeholder="Search by name or email"
+          [placeholder]="'MANAGER.SEARCH_PLACEHOLDER' | translate"
           [(ngModel)]="search"
           class="w-full h-[48px] pl-10 pr-4 py-3 rounded bg-white text-g600 placeholder:text-g300 border border-stroke focus:outline-none focus:border-g600 transition-colors"
         />
