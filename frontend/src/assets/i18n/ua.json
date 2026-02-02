@@ -54,9 +54,53 @@
     "CANCEL_BOOKING_BTN": "Скасувати бронювання",
     "NEED_HELP": "Потрібна допомога? Зв'яжіться з нами за адресою"
   },
+  "SUCCESS": {
+    "TITLE": "Ваш столик заброньовано!",
+    "CONFIRMATION_TEXT": "Ми надіслали лист із підтвердженням бронювання на адресу:",
+    "CONFIRMATION_NOTE": "Будь ласка, покажіть цей код під час приходу в ресторан.",
+    "BOOKING_CODE_LABEL": "Код бронювання",
+    "RESERVATION_DETAILS": "Деталі бронювання",
+    "TABLE_LABEL": "Столик",
+    "SEATS_LABEL": "Місця",
+    "PERSON": "особа",
+    "PEOPLE": "особи",
+    "DATE_LABEL": "Дата",
+    "TIME_LABEL": "Час",
+    "DETAILS_LABEL": "Деталі",
+    "ADDRESS_LABEL": "Адреса",
+    "COPY_BTN": "Копіювати"
+  },
+  "CONTACTS": {
+    "TITLE": "Зв'яжіться з нами",
+    "ADDRESS_LABEL": "Адреса",
+    "PHONE_LABEL": "Телефон",
+    "EMAIL_LABEL": "Електронна пошта",
+    "OPENING_HOURS": "Час роботи",
+    "OPEN_IN_MAPS": "Відкрити на Картах",
+    "CALL": "Дзвонити",
+    "SEND_EMAIL": "Надіслати лист"
+  },
+  "MENU": {
+    "PRICE": "Ціна",
+    "PREPARATION_TIME": "Час приготування",
+    "DESCRIPTION": "Опис",
+    "LOADING_DESCRIPTION": "Завантаження опису..."
+  },
+  "REVIEW": {
+    "BACK": "Назад",
+    "CONFIRM_BOOKING": "Підтвердити бронювання"
+  },
   "KITCHEN": {
     "ORDERS": "Замовлення",
-    "LOADING": "Завантаження..."
+    "LOADING": "Завантаження...",
+    "TITLE": "Замовлення кухні",
+    "SUBTITLE": "Вхідні замовлення для приготування",
+    "TABLE_HEADER": "Столик",
+    "QUANTITY_HEADER": "Кількість",
+    "DISH_HEADER": "Страва",
+    "ORDERED_AT_HEADER": "Замовлено",
+    "TIME_LEFT_HEADER": "Минуло",
+    "NO_ORDERS": "Немає замовлень"
   },
   "MANAGER": {
     "LOADING": "Завантаження...",
@@ -75,6 +119,27 @@
     "ORDERED_AT_HEADER": "Замовлено",
     "STATUS_HEADER": "Статус",
     "TIME_LEFT_HEADER": "Минуло",
-    "STAFF_TITLE": "Управління персоналом"
+    "STAFF_TITLE": "Управління персоналом",
+    "SEARCH_PLACEHOLDER": "Пошук за ім'ям або емейлом",
+    "ADD_EMPLOYEE": "Додати співробітника",
+    "WORKING": "Працює",
+    "NOT_WORKING": "Не працює",
+    "DELETE": "Видалити",
+    "ADD_NEW_EMPLOYEE": "Додати нового співробітника",
+    "PHOTO": "Фото",
+    "CHOOSE_PHOTO": "Вибрати фото",
+    "REMOVE_PHOTO": "Видалити фото",
+    "NAME": "Ім'я",
+    "EMAIL": "Емейл",
+    "ROLE": "Роль",
+    "MANAGER": "Менеджер",
+    "WAITER": "Офіціант",
+    "KITCHEN": "Кухня",
+    "CANCEL": "Скасувати",
+    "SAVE": "Зберегти",
+    "DELETE_EMPLOYEE": "Видалити співробітника",
+    "DELETE_CONFIRM": "Ви впевнені, що хочете видалити цього співробітника?",
+    "EMPLOYEE_NAME": "Ім'я співробітника",
+    "EMPLOYEE_ROLE": "Роль"
   }
 }

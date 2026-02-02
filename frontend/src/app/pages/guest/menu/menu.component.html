@@ -96,7 +96,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">euro</span>
             <div>
-              <p class="text-sm text-g500">Price</p>
+              <p class="text-sm text-g500">{{ 'MENU.PRICE' | translate }}</p>
               <p class="text-lg font-medium text-g600">€{{ formatPrice(selectedDish.price) }}</p>
             </div>
           </div>
@@ -105,7 +105,7 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">schedule</span>
             <div>
-              <p class="text-sm text-g500">Preparation time</p>
+              <p class="text-sm text-g500">{{ 'MENU.PREPARATION_TIME' | translate }}</p>
               <p class="text-lg font-medium text-g600">{{ formatPrepTime(selectedPreparationTime) }}</p>
             </div>
           </div>
@@ -114,9 +114,9 @@
           <div class="flex items-center gap-3">
             <span class="material-icons-outlined text-2xl text-g600">article</span>
             <div>
-              <p class="text-sm text-g500">Description</p>
+              <p class="text-sm text-g500">{{ 'MENU.DESCRIPTION' | translate }}</p>
               <p class="text-base font-regular text-g600">
-                {{ selectedDish.description || 'Loading description...' }}
+                {{ selectedDish.description || ('MENU.LOADING_DESCRIPTION' | translate) }}
               </p>
             </div>
           </div>
