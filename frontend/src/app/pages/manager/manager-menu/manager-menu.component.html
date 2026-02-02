@@ -1,6 +1,6 @@
 <div class="min-h-screen">
   <div class="bg-white sticky top-[77px] sm:top-[89px] z-30 shadow-sm">
-    <div class="max-w-[1200px] mx-auto px-6 lg:px-0 py-4 flex flex-row items-center justify-between gap-3">
+    <div class="max-w-[1264px] mx-auto px-4 sm:px-8 py-4 flex flex-row items-center justify-between gap-3">
       <div>
         <h1 class="text-2xl font-semibold text-g600">Menu management</h1>
       </div>
@@ -19,11 +19,11 @@
     <app-loading-animation></app-loading-animation>
   </div>
 
-  <div *ngIf="!isLoading && categories.length === 0" class="max-w-[1200px] mx-auto px-6 lg:px-0 py-16 text-center text-g500">
+  <div *ngIf="!isLoading && categories.length === 0" class="max-w-[1264px] mx-auto px-4 sm:px-8 py-16 text-center text-g500">
     No categories yet. Add the first one to build the menu.
   </div>
 
-  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1200px] mx-auto pt-6 pb-10 px-6 lg:px-0">
+  <div *ngIf="!isLoading" class="flex flex-col gap-12 max-w-[1264px] mx-auto px-4 sm:px-8 pt-6 pb-10">
     <section *ngFor="let category of categories" class="scroll-mt-[140px]">
       <div class="flex gap-2 sm:items-center sm:justify-between mb-6">
         <div class="flex-1">
