@@ -1,7 +1,7 @@
-<div class="max-w-[1200px] mx-auto py-6 px-6 lg:px-0 flex flex-col gap-6">
+<div class="max-w-[1264px] mx-auto px-4 sm:px-8 py-4 flex flex-col gap-6">
   <div class="flex items-center justify-between gap-3">
     <div>
-      <h1 class="text-2xl font-semibold text-g600">Settings</h1>
+      <h1 class="text-2xl font-semibold text-g600 py-2">{{ 'NAV.SETTINGS' | translate }}</h1>
     </div>
   </div>
 
@@ -13,8 +13,8 @@
     <section class="flex flex-col gap-4 pt-4 pb-12 border-b border-stroke">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <p class="text-xs uppercase text-g500 tracking-wide">General</p>
-          <h2 class="text-lg sm:text-xl font-semibold text-g600">Restaurant info</h2>
+          <p class="text-xs uppercase text-g500 tracking-wide">{{ 'SETTINGS.GENERAL' | translate }}</p>
+          <h2 class="text-lg sm:text-xl font-semibold text-g600">{{ 'SETTINGS.RESTAURANT_INFO' | translate }}</h2>
         </div>
         <button
           (click)="saveChanges()"
@@ -23,53 +23,53 @@
           matRipple
         >
           <span class="material-symbols-rounded text-[18px]">save</span>
-          <span class="text-sm">{{ saving ? 'Saving...' : 'Save' }}</span>
+          <span class="text-sm">{{ saving ? ('SETTINGS.SAVING' | translate) : ('SETTINGS.SAVE' | translate) }}</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Name</label>
-          <input [(ngModel)]="restaurantForm.name" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="Restaurant Name" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.NAME' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.name" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.NAME_PLACEHOLDER' | translate" />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Email</label>
-          <input [(ngModel)]="restaurantForm.email" type="email" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="email@example.com" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.EMAIL' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.email" type="email" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.EMAIL_PLACEHOLDER' | translate" />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Phone</label>
-          <input [(ngModel)]="restaurantForm.phone" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="+123456789" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.PHONE' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.phone" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.PHONE_PLACEHOLDER' | translate" />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Fax</label>
-          <input [(ngModel)]="restaurantForm.fax" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="+123456789" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.FAX' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.fax" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.FAX_PLACEHOLDER' | translate" />
         </div>
         <div class="sm:col-span-2 flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Description</label>
-          <textarea [(ngModel)]="restaurantForm.description" rows="3" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600 resize-none" placeholder="Short description"></textarea>
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.DESCRIPTION' | translate }}</label>
+          <textarea [(ngModel)]="restaurantForm.description" rows="3" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600 resize-none" [placeholder]="'SETTINGS.DESCRIPTION_PLACEHOLDER' | translate"></textarea>
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Street</label>
-          <input [(ngModel)]="restaurantForm.street" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="Main Street" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.STREET' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.street" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.STREET_PLACEHOLDER' | translate" />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">House number</label>
-          <input [(ngModel)]="restaurantForm.houseNumber" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="123" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.HOUSE_NUMBER' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.houseNumber" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.HOUSE_NUMBER_PLACEHOLDER' | translate" />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Postal code</label>
-          <input [(ngModel)]="restaurantForm.postalCode" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="12345" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.POSTAL_CODE' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.postalCode" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.POSTAL_CODE_PLACEHOLDER' | translate" />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">City</label>
-          <input [(ngModel)]="restaurantForm.city" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="City" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.CITY' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.city" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.CITY_PLACEHOLDER' | translate" />
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Country</label>
-          <input [(ngModel)]="restaurantForm.country" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" placeholder="Country" />
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.COUNTRY' | translate }}</label>
+          <input [(ngModel)]="restaurantForm.country" class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600" [placeholder]="'SETTINGS.COUNTRY_PLACEHOLDER' | translate" />
         </div>
       </div>
     </section>
@@ -77,8 +77,8 @@
     <section class="flex flex-col gap-4 pt-4 pb-12 border-b border-stroke">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <p class="text-xs uppercase text-g500 tracking-wide">Schedule</p>
-          <h2 class="text-lg sm:text-xl font-semibold text-g600">Opening hours</h2>
+          <p class="text-xs uppercase text-g500 tracking-wide">{{ 'SETTINGS.SCHEDULE' | translate }}</p>
+          <h2 class="text-lg sm:text-xl font-semibold text-g600">{{ 'SETTINGS.OPENING_HOURS' | translate }}</h2>
         </div>
         <button
           (click)="saveChanges()"
@@ -87,22 +87,22 @@
           matRipple
         >
           <span class="material-symbols-rounded text-[18px]">save</span>
-          <span class="text-sm">{{ saving ? 'Saving...' : 'Save' }}</span>
+          <span class="text-sm">{{ saving ? ('SETTINGS.SAVING' | translate) : ('SETTINGS.SAVE' | translate) }}</span>
         </button>
       </div>
 
       <div class="divide-y divide-g100 border border-stroke rounded-lg">
         <div class="grid grid-cols-2 sm:grid-cols-[180px,1fr,1fr] items-center px-3 sm:px-4 py-2 bg-g50 text-xs sm:text-sm font-medium text-g500">
-          <span>Day</span>
-          <span class="hidden sm:block">Open time</span>
-          <span class="hidden sm:block">Close time</span>
-          <span class="sm:hidden text-right">Hours</span>
+          <span>{{ 'SETTINGS.DAY' | translate }}</span>
+          <span class="hidden sm:block">{{ 'SETTINGS.OPEN_TIME' | translate }}</span>
+          <span class="hidden sm:block">{{ 'SETTINGS.CLOSE_TIME' | translate }}</span>
+          <span class="sm:hidden text-right">{{ 'SETTINGS.HOURS' | translate }}</span>
         </div>
         <ng-container *ngFor="let day of days">
           <div class="grid grid-cols-2 sm:grid-cols-[180px,1fr,1fr] items-center px-3 sm:px-4 py-3">
             <div class="capitalize text-sm font-medium text-g600">{{ day }}</div>
             <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
-              <label class="sm:hidden text-xs text-g500">Open</label>
+              <label class="sm:hidden text-xs text-g500">{{ 'SETTINGS.OPEN' | translate }}</label>
               <input
                 type="time"
                 [(ngModel)]="restaurantForm.openingHours[day].openTime"
@@ -110,7 +110,7 @@
               />
             </div>
             <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
-              <label class="sm:hidden text-xs text-g500 text-right">Close</label>
+              <label class="sm:hidden text-xs text-g500 text-right">{{ 'SETTINGS.CLOSE' | translate }}</label>
               <input
                 type="time"
                 [(ngModel)]="restaurantForm.openingHours[day].closeTime"
@@ -125,8 +125,8 @@
     <section class="flex flex-col gap-4 pt-4 pb-12">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <p class="text-xs uppercase text-g500 tracking-wide">Security</p>
-          <h2 class="text-lg sm:text-xl font-semibold text-g600">Change password</h2>
+          <p class="text-xs uppercase text-g500 tracking-wide">{{ 'SETTINGS.SECURITY' | translate }}</p>
+          <h2 class="text-lg sm:text-xl font-semibold text-g600">{{ 'SETTINGS.CHANGE_PASSWORD' | translate }}</h2>
         </div>
         <button
           (click)="changePassword()"
@@ -135,19 +135,19 @@
           matRipple
         >
           <span class="material-symbols-rounded text-[18px]">lock_reset</span>
-          <span class="text-sm">{{ savingPassword ? 'Saving...' : 'Change password' }}</span>
+          <span class="text-sm">{{ savingPassword ? ('SETTINGS.SAVING' | translate) : ('SETTINGS.CHANGE_PASSWORD' | translate) }}</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">Current password</label>
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.CURRENT_PASSWORD' | translate }}</label>
           <div class="relative">
             <input
               [(ngModel)]="passwordForm.currentPassword"
               [type]="showCurrentPassword ? 'text' : 'password'"
               class="w-full px-3 py-2 text-sm rounded border border-stroke placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600 pr-12"
-              placeholder="Current password"
+              [placeholder]="'SETTINGS.CURRENT_PASSWORD_PLACEHOLDER' | translate"
             />
             <button type="button"
               (click)="toggleCurrentPasswordVisibility()"
@@ -160,13 +160,13 @@
           </div>
         </div>
         <div class="flex flex-col gap-1">
-          <label class="text-sm text-g500 font-medium">New password</label>
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.NEW_PASSWORD' | translate }}</label>
           <div class="relative">
             <input
               [(ngModel)]="passwordForm.newPassword"
               [type]="showNewPassword ? 'text' : 'password'"
               class="w-full px-3 py-2 rounded border border-stroke text-sm placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600 pr-12"
-              placeholder="New password"
+              [placeholder]="'SETTINGS.NEW_PASSWORD_PLACEHOLDER' | translate"
             />
             <button type="button"
               (click)="toggleNewPasswordVisibility()"
@@ -179,13 +179,13 @@
           </div>
         </div>
         <div class="flex flex-col gap-1 sm:col-span-2">
-          <label class="text-sm text-g500 font-medium">Confirm new password</label>
+          <label class="text-sm text-g500 font-medium">{{ 'SETTINGS.CONFIRM_PASSWORD' | translate }}</label>
           <div class="relative">
             <input
               [(ngModel)]="passwordForm.confirmPassword"
               [type]="showConfirmPassword ? 'text' : 'password'"
               class="w-full px-3 py-2 rounded border border-stroke text-sm placeholder:text-sm placeholder:text-g400 placeholder:font-regular focus:outline-none focus:ring-[0.6px] focus:ring-g600 pr-12"
-              placeholder="Repeat new password"
+              [placeholder]="'SETTINGS.CONFIRM_PASSWORD_PLACEHOLDER' | translate"
             />
             <button type="button"
               (click)="toggleConfirmPasswordVisibility()"

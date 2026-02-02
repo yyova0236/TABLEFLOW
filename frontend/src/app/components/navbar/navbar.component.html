@@ -21,27 +21,27 @@
             <a routerLink="/manager/staff"
               routerLinkActive="font-semibold"
               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-              Staff
+                {{ 'NAV.STAFF' | translate }}
             </a>
             <a routerLink="/manager/orders"
               routerLinkActive="font-semibold"
               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-              Orders
+                {{ 'NAV.ORDERS' | translate }}
             </a>
             <a routerLink="/manager/tables"
               routerLinkActive="font-semibold"
               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-              Tables
+                {{ 'NAV.TABLES' | translate }}
             </a>
             <a routerLink="/manager/menu"
               routerLinkActive="font-semibold"
               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-              Menu
+                {{ 'NAV.MENU' | translate }}
             </a>
             <a routerLink="/manager/stats"
               routerLinkActive="font-semibold"
               class="text-g600 hover:text-g500 font-regular text-lg transition-colors uppercase inline-block min-w-fit">
-              Stats
+                {{ 'NAV.STATS' | translate }}
             </a>
            </ng-container>
 
@@ -140,7 +140,7 @@
               (click)="closeProfileMenu()"
               class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-g500 font-regular rounded-[6px] hover:bg-g000 transition-colors">
               <span class="material-icons-outlined text-lg">settings</span>
-              <span>Settings</span>
+              <span>{{ 'NAV.SETTINGS' | translate }}</span>
             </a>
             <div
                class="bg-g100 flex-shrink-0 self-stretch"
@@ -149,7 +149,7 @@
               (click)="logout()"
               class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-[#E80000] font-regular rounded-[6px] hover:bg-[rgba(232,0,0,0.05)] transition-colors border-none bg-transparent cursor-pointer">
               <span class="material-icons-outlined text-lg">logout</span>
-              <span>Sign Out</span>
+              <span>{{ 'NAV.SIGN_OUT' | translate }}</span>
             </button>
           </div>
         </div>
@@ -179,14 +179,14 @@
               (click)="closeProfileMenu()"
               class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-g500 font-regular rounded-[6px] hover:bg-g000 transition-colors">
               <span class="material-icons-outlined text-lg">person</span>
-              <span>Profile</span>
+              <span>{{ 'NAV.PROFILE' | translate }}</span>
             </a>
             <a
               routerLink="/waiter/work-status"
               (click)="closeProfileMenu()"
               class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-g500 font-regular rounded-[6px] hover:bg-g000 transition-colors">
               <span class="material-icons-outlined text-lg">work</span>
-              <span>Work-status</span>
+              <span>{{ 'NAV.WORK_STATUS' | translate }}</span>
             </a>
             <div
                class="bg-g100 flex-shrink-0 self-stretch"
@@ -195,7 +195,7 @@
               (click)="logout()"
               class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-[#E80000] font-regular rounded-[6px] hover:bg-[rgba(232,0,0,0.05)] transition-colors border-none bg-transparent cursor-pointer">
               <span class="material-icons-outlined text-lg">logout</span>
-              <span>Sign Out</span>
+              <span>{{ 'NAV.SIGN_OUT' | translate }}</span>
             </button>
           </div>
         </div>

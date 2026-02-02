@@ -88,9 +88,13 @@ export class StaffTabComponent implements OnInit, OnDestroy{
   }
 
   get filteredStaff() {
+    const query = this.search.toLowerCase().trim();
+    if (!query) return this.staffList;
+
     return this.staffList.filter(s =>
-      s.name.toLowerCase().includes(this.search.toLowerCase()) ||
-      s.email.toLowerCase().includes(this.search.toLowerCase())
+      s.name.toLowerCase().includes(query) ||
+      s.email.toLowerCase().includes(query) ||
+      s.role.toLowerCase().includes(query)
     );
   }
 
