@@ -169,6 +169,13 @@
             *ngIf="profileOpen"
             class="absolute right-0 mt-2 flex flex-col items-start gap-1 w-[160px] p-2 rounded-[6px] border border-stroke bg-white shadow-[2px_4px_8px_0_rgba(82,81,82,0.20)] z-20">
             <a
+              routerLink="/waiter/profile"
+              (click)="closeProfileMenu()"
+              class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-g500 font-regular rounded-[6px] hover:bg-g000 transition-colors">
+              <span class="material-icons-outlined text-lg">person</span>
+              <span>Profile</span>
+            </a>
+            <a
               routerLink="/waiter/work-status"
               (click)="closeProfileMenu()"
               class="flex h-8 px-3 py-2 items-center gap-2 w-full text-[14px] text-g500 font-regular rounded-[6px] hover:bg-g000 transition-colors">

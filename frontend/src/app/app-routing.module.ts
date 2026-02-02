@@ -22,6 +22,8 @@ import { ManagerStatsComponent } from './pages/manager/stats/stats.component';
 import { ManagerMenuComponent } from './pages/manager/manager-menu/manager-menu.component';
 // =======
 import { ManagerComponent } from "./pages/manager/manager.component";
+
+import { WaiterProfileComponent } from './pages/waiter/profile/waiter-profile.component';
 import { WaiterComponent } from './pages/waiter/waiter.component';
 import { BookingsComponent } from './pages/waiter/bookings/bookings.component';
 // >>>>>>> Stashed changes
@@ -66,6 +68,7 @@ const routes: Routes = [
       children: [
         { path: 'work-status', component: WaiterComponent },
         { path: 'bookings', component: BookingsComponent },
+        { path: 'profile', component: WaiterProfileComponent },
         { path: '', redirectTo: 'bookings', pathMatch: 'full' },
       ]
     },
