@@ -409,12 +409,51 @@ async function seed() {
 
 
   const orderItems = [
-    {bookingId: b1?._id, dishId: d1._id, guestId: g1?._id, quantity: 1, status: OrderItemStatus.preparing},
-    {bookingId: b1?._id, dishId: d1._id, guestId: g2?._id, quantity: 1, status: OrderItemStatus.preparing},
-    {bookingId: b2?._id, dishId: d4._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.cancelled},
-    {bookingId: b2?._id, dishId: d4._id, guestId: g4?._id, quantity: 2, status: OrderItemStatus.cancelled},
-    {bookingId: b2?._id, dishId: d5._id, guestId: g5?._id, quantity: 1, status: OrderItemStatus.served},
-    {bookingId: b2?._id, dishId: d10._id, guestId: g6?._id, quantity: 1, status: OrderItemStatus.served}
+    // booking 1 - John
+    {bookingId: b1?._id, dishId: d1._id, guestId: g1?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b1?._id, dishId: d4._id, guestId: g1?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b1?._id, dishId: d7._id, guestId: g1?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b1?._id, dishId: d9._id, guestId: g1?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b1?._id, dishId: d18._id, guestId: g1?._id, quantity: 2, status: OrderItemStatus.served},
+    
+    // booking 1 - Alice
+    {bookingId: b1?._id, dishId: d2._id, guestId: g2?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b1?._id, dishId: d5._id, guestId: g2?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b1?._id, dishId: d6._id, guestId: g2?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b1?._id, dishId: d10._id, guestId: g2?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b1?._id, dishId: d20._id, guestId: g2?._id, quantity: 1, status: OrderItemStatus.served},
+    
+    // booking 2 - Anna
+    {bookingId: b2?._id, dishId: d3._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d4._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d8._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d11._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d12._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b2?._id, dishId: d22._id, guestId: g3?._id, quantity: 1, status: OrderItemStatus.served},
+    
+    // booking 2 - Dina
+    {bookingId: b2?._id, dishId: d1._id, guestId: g4?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d5._id, guestId: g4?._id, quantity: 1, status: OrderItemStatus.cancelled},
+    {bookingId: b2?._id, dishId: d7._id, guestId: g4?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d9._id, guestId: g4?._id, quantity: 2, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d13._id, guestId: g4?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b2?._id, dishId: d19._id, guestId: g4?._id, quantity: 1, status: OrderItemStatus.served},
+    
+    // Booking 2 - Denis
+    {bookingId: b2?._id, dishId: d2._id, guestId: g5?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d4._id, guestId: g5?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d8._id, guestId: g5?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b2?._id, dishId: d10._id, guestId: g5?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b2?._id, dishId: d14._id, guestId: g5?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b2?._id, dishId: d21._id, guestId: g5?._id, quantity: 2, status: OrderItemStatus.served},
+    
+    // booking 2 - Merry's orders
+    {bookingId: b2?._id, dishId: d3._id, guestId: g6?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d5._id, guestId: g6?._id, quantity: 1, status: OrderItemStatus.cancelled},
+    {bookingId: b2?._id, dishId: d6._id, guestId: g6?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d11._id, guestId: g6?._id, quantity: 1, status: OrderItemStatus.served},
+    {bookingId: b2?._id, dishId: d15._id, guestId: g6?._id, quantity: 1, status: OrderItemStatus.preparing},
+    {bookingId: b2?._id, dishId: d23._id, guestId: g6?._id, quantity: 1, status: OrderItemStatus.served}
   ]
 
   await OrderItemsModel.insertMany(orderItems);

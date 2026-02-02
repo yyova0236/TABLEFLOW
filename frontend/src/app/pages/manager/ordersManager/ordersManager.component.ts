@@ -3,6 +3,7 @@ import { interval, Subject } from 'rxjs';
 import { startWith, switchMap, takeUntil } from 'rxjs/operators';
 import { OrdersService, OrderData } from '../../../services/orders.service';
 import { AuthService } from '@/app/auth/auth.service';
+import { getTimeElapsed, isOvertime, formatTime } from '@/app/shared/utils/timer.utils';
 
 
 @Component({
@@ -45,42 +46,54 @@ export class OrdersManagerComponent {
   private destroy$ = new Subject<void>();
   
   ngOnInit() {
-  interval(15000).pipe(
-    startWith(0),
-    switchMap(() => this.ordersService.getOrdersForManager()),
-    takeUntil(this.destroy$)
-  ).subscribe({
-    next: (response: any) => {
-      this.orders = (response.orders ?? []).map((order: any) => ({
-        id: order.id,
-        quantity: order.quantity,
-        status: order.status,
-        dishName: order.dishName,
-        table: order.tableName ?? order.table,
-        orderTime: order.orderedAt ? new Date(order.orderedAt).getTime() : order.orderTime,
-        serveTime: order.serveTime,
-        prepTimeMinutes: order.preparationTime ?? order.prepTimeMinutes ?? 0
-      }));
-      this.isLoading = false;
-    },
-    error: (err: any) => {
-      console.error('Failed to load orders:', err);
-      this.isLoading = false;
-    }
-  });
-}
+    // timer
+    interval(1000).pipe(
+      takeUntil(this.destroy$)
+    ).subscribe(() => {
+      this.currentTime = Date.now();
+    });
+
+    // 15 sec fetch orders
+    interval(15000).pipe(
+      startWith(0),
+      switchMap(() => this.ordersService.getOrdersForManager()),
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (response: any) => {
+        this.orders = (response.orders ?? []).map((order: any) => ({
+          id: order.id,
+          quantity: order.quantity,
+          status: order.status,
+          dishName: order.dishName,
+          table: order.tableName ?? order.table,
+          orderTime: order.orderedAt ? new Date(order.orderedAt).getTime() : order.orderTime,
+          serveTime: order.serveTime,
+          prepTimeMinutes: order.preparationTime ?? order.prepTimeMinutes ?? 0
+        }));
+        this.isLoading = false;
+      },
+      error: (err: any) => {
+        console.error('Failed to load orders:', err);
+        this.isLoading = false;
+      }
+    });
+  }
 
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  // format timestamp to HH:MM
   formatTime(timestamp: number): string {
-    const date = new Date(timestamp);
-    const hours = date.getHours().toString().padStart(2, '0');
-    const minutes = date.getMinutes().toString().padStart(2, '0');
-    return `${hours}:${minutes}`;
+    return formatTime(timestamp);
+  }
+
+  isOvertime(timestamp: number, prepTimeMinutes: number): boolean {
+    return isOvertime(timestamp, this.currentTime, prepTimeMinutes);
+  }
+
+  getTimeElapsed(timestamp: number, prepTimeMinutes: number): string {
+    return getTimeElapsed(timestamp, this.currentTime, prepTimeMinutes);
   }
 
   // get status badge class
@@ -112,55 +125,6 @@ export class OrdersManagerComponent {
         return 'MANAGER.CANCELLED';
       default:
         return status;
-    }
-  }
-
-  // check if order is overtime
-  isOvertime(timestamp: number, prepTimeMinutes: number): boolean {
-    const orderTime = new Date(timestamp).getTime();
-    const elapsedMs = this.currentTime - orderTime;
-    const targetMs = prepTimeMinutes * 60000;
-    return elapsedMs > targetMs;
-  }
-
-  // calculate remaining/overtime for preparation
-  getTimeElapsed(timestamp: number, prepTimeMinutes: number): string {
-    const orderTime = new Date(timestamp).getTime();
-    const elapsedMs = this.currentTime - orderTime;
-    const targetMs = prepTimeMinutes * 60000; // convert prep time to ms
-    const remainingMs = targetMs - elapsedMs;
-    
-    if (remainingMs > 0) {
-      // time left
-      const totalSeconds = Math.floor(remainingMs / 1000);
-      const hours = Math.floor(totalSeconds / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-      
-      if (hours > 0) {
-        return `${hours}:${minutes}:${seconds}`;
-      } else if (minutes > 0) {
-        return `${minutes}:${seconds}`;
-      } else {
-        return `${seconds} s`;
-      }
-    } else if (remainingMs === 0) {
-      return 'Ready';
-    } else {
-      // overtime
-      const overtimeMs = Math.abs(remainingMs);
-      const totalSeconds = Math.floor(overtimeMs / 1000);
-      const hours = Math.floor(totalSeconds / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-      
-      if (hours > 0) {
-        return `+${hours}:${minutes}:${seconds}`;
-      } else if (minutes > 0) {
-        return `+${minutes}:${seconds}`;
-      } else {
-        return `+${seconds} s`;
-      }
     }
   }
 }
