@@ -159,15 +159,7 @@
     "DELETE_CONFIRM": "Ви впевнені, що хочете видалити цього співробітника?",
     "EMPLOYEE_NAME": "Ім'я співробітника",
     "EMPLOYEE_ROLE": "Роль",
-    "PHOTO_REQUIREMENTS": "Мінімум 200×200px, максимум 5MB\nДозволені PNG, JPG, WebP або GIF",
-    "MENU_MANAGEMENT": "Керування меню",
-    "ADD_CATEGORY": "Додати категорію",
-    "NO_CATEGORIES": "Поки немає категорій",
-    "CATEGORY_NAME": "Назва категорії",
-    "NO_NAME": "Без назви",
-    "ADD_DISH": "Додати страву",
-    "SCROLL_TO_BOTTOM": "Прокрутити вниз",
-    "UNDER_DEVELOPMENT": "Цей розділ в розробці"
+    "PHOTO_REQUIREMENTS": "Мінімум 200×200px, максимум 5MB\nДозволені PNG, JPG, WebP або GIF"
   },
   "SETTINGS": {
     "GENERAL": "Загальні",
