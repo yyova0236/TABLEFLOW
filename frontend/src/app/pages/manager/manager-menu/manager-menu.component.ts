@@ -20,6 +20,13 @@ interface EditableCategory {
 export class ManagerMenuComponent implements OnInit {
   categories: EditableCategory[] = [];
   isLoading = true;
+  
+  // delete confirmation
+  showDeleteDish = false;
+  showDeleteCategory = false;
+  dishToDelete?: { category: EditableCategory; dish: EditableDish };
+  categoryToDelete?: EditableCategory;
+  isDeleting = false;
 
   constructor(
     private menuService: MenuService,
@@ -101,15 +108,31 @@ export class ManagerMenuComponent implements OnInit {
     });
   }
 
-  deleteCategory(category: EditableCategory) {
-    this.menuService.deleteCategory(category.id).subscribe({
+  confirmDeleteCategory(category: EditableCategory) {
+    this.categoryToDelete = category;
+    this.showDeleteCategory = true;
+  }
+
+  cancelDeleteCategory() {
+    this.showDeleteCategory = false;
+    this.categoryToDelete = undefined;
+  }
+
+  deleteCategory() {
+    if (!this.categoryToDelete) return;
+
+    this.isDeleting = true;
+    this.menuService.deleteCategory(this.categoryToDelete.id).subscribe({
       next: (res) => {
         this.toast.show(res.message || 'Category deleted', 'success');
-        this.categories = this.categories.filter(c => c.id !== category.id);
+        this.categories = this.categories.filter(c => c.id !== this.categoryToDelete!.id);
+        this.cancelDeleteCategory();
+        this.isDeleting = false;
       },
       error: (err) => {
         const msg = err?.error?.message || 'Failed to delete category';
         this.toast.show(msg, 'error');
+        this.isDeleting = false;
       }
     });
   }
@@ -151,20 +174,40 @@ export class ManagerMenuComponent implements OnInit {
     });
   }
 
-  deleteDish(category: EditableCategory, dish: EditableDish) {
+  confirmDeleteDish(category: EditableCategory, dish: EditableDish) {
+    this.dishToDelete = {category, dish};
+    this.showDeleteDish = true;
+  }
+
+  cancelDeleteDish() {
+    this.showDeleteDish = false;
+    this.dishToDelete = undefined;
+  }
+
+  deleteDish() {
+    if (!this.dishToDelete) return;
+
+    const {category, dish} = this.dishToDelete;
+
     if (dish.id.startsWith('temp-')) {
       category.dishes = category.dishes.filter(d => d.id !== dish.id);
       this.toast.show(`${dish.name || 'Dish'} removed`, 'success');
+      this.cancelDeleteDish();
       return;
     }
+
+    this.isDeleting = true;
     this.menuService.deleteDish(dish.id).subscribe({
       next: (res) => {
         this.toast.show(res.message || `${dish.name} deleted`, 'success');
         category.dishes = category.dishes.filter(d => d.id !== dish.id);
+        this.cancelDeleteDish();
+        this.isDeleting = false;
       },
       error: (err) => {
         const msg = err?.error?.message || 'Failed to delete the dish';
         this.toast.show(msg, 'error');
+        this.isDeleting = false;
       }
     });
   }
