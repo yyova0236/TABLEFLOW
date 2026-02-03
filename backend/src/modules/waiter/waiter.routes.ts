@@ -7,7 +7,7 @@ import { bookingRouter } from "@/modules/booking";
 
 const controller = new WaiterController();
 
-router.use("bookings", bookingRouter);
+router.use("/bookings", bookingRouter);
 
 router.get("/profile", auth, controller.getProfile.bind(controller));
 router.post("/start-work", auth, controller.startWork.bind(controller));
