@@ -63,6 +63,10 @@ export class BookingService {
     else return await this.repo.getAll();
   }
 
+  async getTable(id: string) {
+    return this.repo.getTableById(id);
+  }
+
   async getAvailableBookings(params: GetBookingsRequestDTO): Promise<AvailabilityWindow[]> {
     const hasDatetime = !!params.datetime;
     console.log("hasDatetime: ", hasDatetime);

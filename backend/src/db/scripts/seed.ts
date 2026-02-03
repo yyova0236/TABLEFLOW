@@ -378,12 +378,115 @@ async function seed() {
     throw new Error("Tables 1 or 2 not found. Seed aborted.");
   }
 
+  const tablesAll = await TableModel.find();
+if (tablesAll && tablesAll[0] && tablesAll[1] && tablesAll[2] && tablesAll[3] && tablesAll[4]) {
+  const now = Date.now();
+
   const bookings = [
-    { bookingCode: "B001", guestName: "John", guestEmail: "john@mail.com", guestCount: 2, start: new Date(), end: new Date(Date.now()+1800000), status: BookingStatus.availablePending, tableId: t1._id },
-    { bookingCode: "B002", guestName: "Anna", guestEmail: "anna@mail.com", guestCount: 4, start: new Date(), end: new Date(Date.now()+1800000), status: BookingStatus.accepted, tableId: t2._id },
+    {
+      bookingCode: "B001",
+      guestName: "Alice Johnson",
+      guestEmail: "alice.johnson@mail.com",
+      guestCount: 2,
+      start: new Date(now - 90 * 60 * 1000), 
+      end: new Date(now - 30 * 60 * 1000),   
+      status: BookingStatus.noShow,
+      tableId: tablesAll[0]._id
+    },
+    {
+      bookingCode: "B002",
+      guestName: "Bob Smith",
+      guestEmail: "bob.smith@mail.com",
+      guestCount: 4,
+      start: new Date(now - 30 * 60 * 1000), 
+      end: new Date(now + 30 * 60 * 1000),   
+      status: BookingStatus.inProgress,
+      tableId: tablesAll[1]._id
+    },
+    {
+      bookingCode: "B003",
+      guestName: "Charlie Brown",
+      guestEmail: "charlie.brown@mail.com",
+      guestCount: 1,
+      start: new Date(now + 30 * 60 * 1000), 
+      end: new Date(now + 90 * 60 * 1000),   
+      status: BookingStatus.accepted,
+      tableId: tablesAll[2]._id
+    },
+    {
+      bookingCode: "B004",
+      guestName: "Diana Prince",
+      guestEmail: "diana.prince@mail.com",
+      guestCount: 1,
+      start: new Date(now + 60 * 60 * 1000), 
+      end: new Date(now + 2 * 60 * 60 * 1000), 
+      status: BookingStatus.availablePending,
+      tableId: tablesAll[3]._id
+    },
+    {
+      bookingCode: "B005",
+      guestName: "Ethan Hunt",
+      guestEmail: "ethan.hunt@mail.com",
+      guestCount: 2,
+      start: new Date(now + 90 * 60 * 1000),
+      end: new Date(now + 3 * 60 * 60 * 1000), 
+      status: BookingStatus.completed,
+      tableId: tablesAll[4]._id
+    },
+    {
+      bookingCode: "B006",
+      guestName: "Fiona Gallagher",
+      guestEmail: "fiona.gallagher@mail.com",
+      guestCount: 1,
+      start: new Date(now + 15 * 60 * 1000), 
+      end: new Date(now + 75 * 60 * 1000),   
+      status: BookingStatus.availablePending,
+      tableId: tablesAll[0]._id
+    },
+    {
+      bookingCode: "B007",
+      guestName: "George Martin",
+      guestEmail: "george.martin@mail.com",
+      guestCount: 2,
+      start: new Date(now - 60 * 60 * 1000), 
+      end: new Date(now - 10 * 60 * 1000),   
+      status: BookingStatus.noShow,
+      tableId: tablesAll[1]._id
+    },
+    {
+      bookingCode: "B008",
+      guestName: "Hannah Baker",
+      guestEmail: "hannah.baker@mail.com",
+      guestCount: 1,
+      start: new Date(now + 120 * 60 * 1000), 
+      end: new Date(now + 180 * 60 * 1000),   
+      status: BookingStatus.accepted,
+      tableId: tablesAll[2]._id
+    },
+    {
+      bookingCode: "B009",
+      guestName: "Ian Malcolm",
+      guestEmail: "ian.malcolm@mail.com",
+      guestCount: 2,
+      start: new Date(now + 45 * 60 * 1000), 
+      end: new Date(now + 105 * 60 * 1000),  
+      status: BookingStatus.inProgress,
+      tableId: tablesAll[3]._id
+    },
+    {
+      bookingCode: "B010",
+      guestName: "Jane Doe",
+      guestEmail: "jane.doe@mail.com",
+      guestCount: 1,
+      start: new Date(now + 10 * 60 * 1000),  
+      end: new Date(now + 70 * 60 * 1000),  
+      status: BookingStatus.availablePending,
+      tableId: tablesAll[4]._id
+    }
   ];
 
   await BookingModel.insertMany(bookings);
+}
 
   const b1 = await BookingModel.findOne({bookingCode: "B001"});
   const b2 = await BookingModel.findOne({bookingCode: "B002"});

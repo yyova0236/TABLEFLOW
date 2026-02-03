@@ -4,6 +4,7 @@ import {AvailabilityWindow, CreateBookingRequestDTO} from "./booking.types";
 import {validateCreateBookingRequest} from "@/utils/validation";
 import { BookingNotFoundError, RestaurantIsNotWorkingError } from '@/utils/errors';
 import { BookingStatus } from '@/db/enums';
+import { start } from 'repl';
 
 export class BookingController {
   private service = new BookingService();
@@ -59,7 +60,39 @@ export class BookingController {
       const status = req.query.status as BookingStatus | undefined;
       if (status && !this.allowedBookingStatuses.includes(status)) return res.status(400).json({message: "Unknown status"})
       const bookings = await this.service.getAll(status);
-      return res.status(200).json({data: bookings});
+      return res.status(200).json({bookings: bookings});
+    } catch (err: any) {
+      console.error(err);
+      return res.status(500).json({message: err instanceof Error? err.message: "Unexpected error"});
+    }
+  }
+
+  async getForWaiter(req: Request, res: Response): Promise<Response> {
+    try {
+      const availablePendingBookings = await this.service.getAll(BookingStatus.availablePending);
+      const acceptedBookings = await this.service.getAll(BookingStatus.accepted);
+      const inProgressBookings = await this.service.getAll(BookingStatus.inProgress);
+      const bookings = await Promise.all([
+        ...availablePendingBookings,
+        ...acceptedBookings,
+        ...inProgressBookings
+      ].map(async (booking) => {
+        const table = await this.service.getTable(booking.tableId)
+        return {
+          id: booking.id,
+          guestName: booking.guestName,
+          guestEmail: booking.guestEmail,
+          guestCount: booking.guestCount,
+          bookingCode: booking.bookingCode,
+          start: booking.start,
+          end: booking.end,
+          status: booking.status,
+          tableName: table.name,
+          seats: table.seats
+        };
+      }));
+
+      return res.status(200).json({bookings: bookings});
     } catch (err: any) {
       console.error(err);
       return res.status(500).json({message: err instanceof Error? err.message: "Unexpected error"});
