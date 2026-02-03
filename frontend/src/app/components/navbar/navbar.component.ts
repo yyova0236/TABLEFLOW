@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '@/app/auth/auth.service';
 import { HostListener, ViewChild, ElementRef } from '@angular/core';
+import { environment } from '@/environments/environment';
 
 @Component({
   selector: 'app-navbar',
@@ -117,6 +118,15 @@ export class NavbarComponent {
   getUserRole(): string {
     const role = this.authService.getUserRole();
     return role ? role.toUpperCase() : '';
+  }
+
+  getUserPhotoUrl(): string {
+    const user = this.authService.getCurrentUser();
+    if (user && user.photoUrl) {
+      const baseUrl = environment.apiUrl.replace('/api/v1', '');
+      return `${baseUrl}/uploads/avatars/${user.photoUrl}`;
+    }
+    return '';
   }
 
   getRoleIcon(): string {

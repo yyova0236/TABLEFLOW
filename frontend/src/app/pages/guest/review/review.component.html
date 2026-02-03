@@ -1,4 +1,4 @@
-<div class="flex flex-col lg:flex-row max-w-[1200px] min-h-[calc(100vh-160px)] mx-auto gap-10 lg:gap-20 items-center py-6 px-6 md:px-8">
+<div class="flex flex-col lg:flex-row max-w-[1264px] min-h-[calc(100vh-160px)] mx-auto gap-10 lg:gap-20 items-center px-4 sm:px-8 py-6">
 
   <!-- left -->
   <div class="py-6 lg:py-8 w-full lg:w-2/5 hidden md:block">
@@ -84,12 +84,12 @@
         <button 
           (click)="goBack()"
           class="flex-1 bg-g100 text-g600 py-3 font-regular rounded hover:bg-hover transition-colors">
-          Back
+          {{ 'REVIEW.BACK' | translate }}
         </button>
         <button 
           (click)="confirmBooking()"
           class="flex-1 bg-g600 text-white py-3 font-regular rounded hover:bg-g500 transition-colors">
-          Confirm booking
+          {{ 'REVIEW.CONFIRM_BOOKING' | translate }}
         </button>
       </div>
 

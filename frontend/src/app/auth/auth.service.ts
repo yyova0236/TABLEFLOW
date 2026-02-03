@@ -17,6 +17,7 @@ export interface LoginResponse {
   role: string;
   firstName: string;
   lastName: string;
+  photoUrl?: string;
   [key: string]: any;
 }
 

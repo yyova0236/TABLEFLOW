@@ -288,9 +288,9 @@ export class BookingsComponent {
   }
 
   // swipe for mobile
-  @HostListener('swipeleft', ['$event'])
+  @HostListener('swipeleft')
   onSwipeLeft() { this.nextColumn(); }
 
-  @HostListener('swiperight', ['$event'])
+  @HostListener('swiperight')
   onSwipeRight() { this.prevColumn(); }
 }

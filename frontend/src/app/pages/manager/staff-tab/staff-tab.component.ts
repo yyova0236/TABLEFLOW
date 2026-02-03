@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { StaffService, StaffData } from '../../../services/staff.service';
 import { ToastService } from '../../../shared/services/toast.service';
+import { AuthService } from '../../../auth/auth.service';
 import { Subscription, interval } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
@@ -47,8 +48,19 @@ export class StaffTabComponent implements OnInit, OnDestroy{
 };
 
   private pollingSub?: Subscription;
+  private currentUserId: string | null = null;
 
-  constructor(private staffService: StaffService, private toast: ToastService) {}
+  constructor(
+    private staffService: StaffService, 
+    private toast: ToastService,
+    private authService: AuthService
+  ) {
+    // get current user's ID
+    const user = this.authService.getCurrentUser();
+    if (user) {
+      this.currentUserId = user.id;
+    }
+  }
 
   ngOnInit(): void {
     this.startPolling();
@@ -88,9 +100,16 @@ export class StaffTabComponent implements OnInit, OnDestroy{
   }
 
   get filteredStaff() {
-    return this.staffList.filter(s =>
-      s.name.toLowerCase().includes(this.search.toLowerCase()) ||
-      s.email.toLowerCase().includes(this.search.toLowerCase())
+    // filter out current user
+    const otherStaff = this.staffList.filter(s => s.id !== this.currentUserId);
+    
+    const query = this.search.toLowerCase().trim();
+    if (!query) return otherStaff;
+
+    return otherStaff.filter(s =>
+      s.name.toLowerCase().includes(query) ||
+      s.email.toLowerCase().includes(query) ||
+      s.role.toLowerCase().includes(query)
     );
   }
 
