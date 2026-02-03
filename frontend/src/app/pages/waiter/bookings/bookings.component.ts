@@ -149,25 +149,37 @@ export class BookingsComponent {
     }
   }
 
-  loadBookings() {
-  this.loading = true;
+  initialLoad = true;
 
-  this.waiterService.getBookings()
-    .pipe(takeUntil(this.destroy$))
-    .subscribe({
-      next: (result) => {
-        console.log(result.bookings);
-        this.bookings = result.bookings.map(dto =>
-          this.mapDtoToBooking(dto)
-        );
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error('Failed to load bookings', err);
-        this.loading = false;
-      }
-    });
+  loadBookings() {
+    if (this.initialLoad) {
+      this.loading = true;
+    }
+
+    this.waiterService.getBookings()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (result) => {
+          this.bookings = result.bookings.map(dto =>
+            this.mapDtoToBooking(dto)
+          );
+
+          // После первого успешного запроса больше не показываем loading
+          if (this.initialLoad) {
+            this.loading = false;
+            this.initialLoad = false;
+          }
+        },
+        error: (err) => {
+          console.error('Failed to load bookings', err);
+          if (this.initialLoad) {
+            this.loading = false;
+            this.initialLoad = false;
+          }
+        }
+      });
   }
+
 
   private mapDtoToBooking(dto: BookingDTO): Booking {
     const now = new Date();
